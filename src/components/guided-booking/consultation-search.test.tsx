@@ -6,6 +6,8 @@ import { TreatmentsStep } from "./steps/TreatmentsStep";
 
 const treatments = [
   ...backendTreatments("napa", [
+    { serviceSlug: "weight-loss-consult", displayName: "Weight Loss Phone Consultation", category: "Weight Loss", description: "" },
+    { serviceSlug: "weight-loss-follow-up", displayName: "1st Weight Loss Appt (AFTER CONSULT)", category: "Weight Loss", description: "" },
     { serviceSlug: "laser-consult", displayName: "Laser Consultation", category: "Laser", description: "Discuss treatment options." },
     { serviceSlug: "hydrafacial", displayName: "HydraFacial", category: "Facials", description: "Consult your provider about suitability." },
   ]),
@@ -50,6 +52,10 @@ describe("Napa consultation and treatment search", () => {
   it.each(["consult", "Consults", " consultation ", "consultations"])("shows actual Napa consultations for %s", search => {
     const html = render(search);
     expect(html).toContain('aria-label="Add Laser Consultation"');
+    expect(html).toContain('aria-label="Add Weight Loss Phone Consultation"');
+    expect(html.indexOf('aria-label="Add Laser Consultation"'))
+      .toBeLessThan(html.indexOf('aria-label="Add Weight Loss Phone Consultation"'));
+    expect(html).not.toContain("AFTER CONSULT");
     expect(html).not.toContain('aria-label="Add HydraFacial"');
     expect(html).not.toContain("Vacaville");
     expect(html).not.toContain("Facial package");
@@ -60,6 +66,7 @@ describe("Napa consultation and treatment search", () => {
     expect(render("")).not.toContain('aria-label="Add HydraFacial"');
     expect(render("", { expandedCategories: ["Facials"] })).toContain('aria-label="Add HydraFacial"');
     expect(render("hydra", { location: "vacaville" })).not.toContain('aria-label="Add Vacaville HydraFacial"');
+    expect(render("weight loss")).toContain('aria-label="Add 1st Weight Loss Appt (AFTER CONSULT)"');
     expect(render("no-matching-treatment")).toContain("No treatments match that search.");
   });
 

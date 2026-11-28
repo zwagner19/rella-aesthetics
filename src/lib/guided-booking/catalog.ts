@@ -100,6 +100,8 @@ export function isConsultationSearch(search: string): boolean {
   return /^(consult|consults|consultation|consultations)$/i.test(search.trim());
 }
 
+const NAPA_AESTHETIC_CONSULT_CATEGORIES = new Set(["Injectables", "Laser", "Microneedling", "Facials"]);
+
 export function treatmentsByCategory(
   locationSlug: BookingLocation,
   search = "",
@@ -109,7 +111,7 @@ export function treatmentsByCategory(
   const consultationsOnly = locationSlug === "napa" && isConsultationSearch(q);
   const treatments = listTreatmentsForLocation(locationSlug, catalog).filter((t) => {
     if (!q) return true;
-    if (consultationsOnly) return t.isConsultation;
+    if (consultationsOnly) return t.isConsultation && !/\bafter\s+consult/i.test(t.displayName);
     return (
       t.displayName.toLowerCase().includes(q) ||
       t.shortDescription.toLowerCase().includes(q) ||
@@ -117,7 +119,13 @@ export function treatmentsByCategory(
     );
   });
 
-  return [...new Set(treatments.map(t => t.category))].map((category) => ({
+  const categories = [...new Set(treatments.map(t => t.category))];
+  if (consultationsOnly) {
+    categories.sort((a, b) =>
+      Number(NAPA_AESTHETIC_CONSULT_CATEGORIES.has(b)) - Number(NAPA_AESTHETIC_CONSULT_CATEGORIES.has(a)));
+  }
+
+  return categories.map((category) => ({
     category,
     label: category,
     treatments: treatments.filter((t) => t.category === category),
