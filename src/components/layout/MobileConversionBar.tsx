@@ -42,7 +42,9 @@ export function bookingIntentForPath(pathname: string): BookingIntent {
   const [section, first, second] = pathname.split("/").filter(Boolean);
 
   if (section === "locations" && BOOKING_LOCATIONS.has(first as BookingLocation)) {
-    return { location: first as BookingLocation };
+    return first === "napa"
+      ? { location: "napa", showConsultations: true }
+      : { location: first as BookingLocation };
   }
 
   if (BOOKING_LOCATIONS.has(section as BookingLocation) && first && !second) {

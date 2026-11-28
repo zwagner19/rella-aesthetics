@@ -62,9 +62,8 @@ export function bootstrapFromIntent(
   const treatmentKey =
     location != null
       ? mapIntentToTreatmentKey({
+          ...intent,
           location,
-          service: intent.service,
-          category: intent.category,
         })
       : null;
 
@@ -85,6 +84,7 @@ export function bootstrapFromIntent(
       ...initialGuidedBookingState,
       step: "treatments",
       locationSlug: location,
+      search: intent.showConsultations ? "consult" : "",
     };
   }
 

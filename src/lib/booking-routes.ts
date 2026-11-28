@@ -18,6 +18,8 @@ export interface BookingIntent {
   location?: BookingLocation;
   service?: string;
   category?: BookingCategory;
+  /** Start the in-site menu with consultation choices visible. */
+  showConsultations?: boolean;
 }
 
 export const AESTHETICS_BOOKING_ORIGIN =

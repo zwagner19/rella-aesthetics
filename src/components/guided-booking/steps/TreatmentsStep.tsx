@@ -1,6 +1,8 @@
 "use client";
 
+import { useState } from "react";
 import {
+  isConsultationSearch,
   treatmentsByCategory,
 } from "@/lib/guided-booking";
 import type { BookingLocation } from "@/lib/booking-routes";
@@ -36,10 +38,14 @@ export function TreatmentsStep({
 }) {
   const groups = treatmentsByCategory(locationSlug, state.search, state.treatments);
   const query = state.search.trim().toLowerCase();
-  const offers = packageOfferings.filter(offering => !query || `${offering.displayName} ${offering.description}`.toLowerCase().includes(query));
+  const showSearchMatches = locationSlug === "napa" && query !== "";
+  const consultationsOnly = showSearchMatches && isConsultationSearch(query);
+  const loadingNapaMenu = locationSlug === "napa" && loading && !state.treatments?.length;
+  const [collapsedSearchCategories, setCollapsedSearchCategories] = useState<string[]>([]);
+  const offers = consultationsOnly ? [] : packageOfferings.filter(offering => !query || `${offering.displayName} ${offering.description}`.toLowerCase().includes(query));
   const showPackageActions = Boolean(onBuyPackage || onBookPackage) && (!query || offers.length > 0 || "book from my package".includes(query));
   if (showPackageActions && !groups.some(group => group.category === "Packages")) groups.push({ category: "Packages", label: "Packages", treatments: [] });
-  // Default: all Boulevard categories collapsed after location — expand on tap.
+  // Keep browsing and search disclosure separate so clearing search restores the menu.
   const expanded = new Set(state.expandedCategories);
 
   return (
@@ -59,15 +65,23 @@ export function TreatmentsStep({
         <input
           type="search"
           value={state.search}
-          onChange={(e) => onSearch(e.target.value)}
+          onChange={(e) => {
+            setCollapsedSearchCategories([]);
+            onSearch(e.target.value);
+          }}
           placeholder="Search treatments"
           className="w-full rounded-sm border border-rule/70 bg-white px-4 py-3 text-sm text-ink outline-none focus:border-ink"
         />
       </label>
 
       <div className="space-y-3">
+        {loadingNapaMenu ? (
+          <p className="text-sm text-silver" role="status">Loading treatments…</p>
+        ) : null}
         {groups.map((group) => {
-          const isOpen = expanded.has(group.category);
+          const isOpen = showSearchMatches
+            ? !collapsedSearchCategories.includes(group.category)
+            : expanded.has(group.category);
           const consults = group.treatments.filter((t) => t.isConsultation);
           const rest = group.treatments.filter((t) => !t.isConsultation);
           const ordered = [...consults, ...rest];
@@ -81,7 +95,15 @@ export function TreatmentsStep({
                 type="button"
                 className="flex w-full items-center justify-between bg-ivory px-4 py-3 text-left"
                 aria-expanded={isOpen}
-                onClick={() => onToggleCategory(group.category)}
+                onClick={() => {
+                  if (!showSearchMatches) {
+                    onToggleCategory(group.category);
+                    return;
+                  }
+                  setCollapsedSearchCategories(categories => isOpen
+                    ? [...categories, group.category]
+                    : categories.filter(category => category !== group.category));
+                }}
               >
                 <span className="text-[0.6875rem] font-bold uppercase tracking-[0.16em] text-ink">
                   {group.label}
@@ -140,7 +162,7 @@ export function TreatmentsStep({
             </section>
           );
         })}
-        {groups.length === 0 ? (
+        {groups.length === 0 && !loadingNapaMenu ? (
           <p className="text-sm text-silver" role="status">{loading ? "Loading treatments…" : "No treatments match that search."}</p>
         ) : null}
       </div>
