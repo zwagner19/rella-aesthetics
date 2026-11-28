@@ -85,6 +85,7 @@ export interface GuidedBookingIntent {
   location?: BookingLocation;
   service?: string;
   category?: BookingCategory;
+  showConsultations?: boolean;
 }
 
 export interface GuidedVisitItem {
