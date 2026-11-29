@@ -1,5 +1,7 @@
 import { expect, it } from "vitest";
 import { clinicBookingEntry, requestClinicBookingEntry } from "./clinic-booking-entry";
+import { backendTreatments, mapIntentToTreatmentKey } from "./guided-booking";
+import { NAPA_DIRECT_TREATMENTS } from "./napa-direct-treatment";
 
 it.each(["experiencerella.com", "www.experiencerella.com"])("restores the existing Linktree booking anchor on %s", host => {
   const entry = clinicBookingEntry(`https://${host}/?utm_source=referral&utm_medium=referral#book-now`);
@@ -74,4 +76,42 @@ it("consumes a ready entry once without navigating to a query-supplied destinati
   requestClinicBookingEntry(controller, runtime);
   expect(opened).toEqual([{ location: "napa" }]);
   expect(href).toBe("https://www.experiencerella.com/locations/napa/?redirect=https%3A%2F%2Fexample.com");
+});
+
+it.each(Object.entries(NAPA_DIRECT_TREATMENTS))("hands off %s to the exact active Napa treatment", (slug, definition) => {
+  const entry = clinicBookingEntry(`https://experiencerella.com/locations/napa?booking=open&napa_treatment=${slug}&utm_source=referral`);
+  expect(entry?.intent).toEqual({ location: "napa", napaDirectTreatment: slug });
+  expect(entry?.cleanHref).toBe("https://experiencerella.com/locations/napa?utm_source=referral");
+  if (!entry) throw new Error("Missing booking entry");
+  const service = { category: definition.category, description: "", displayName: definition.name, serviceSlug: "fixture-key" };
+  const napa = backendTreatments("napa", [service]);
+  const vacaville = backendTreatments("vacaville", [service]);
+  expect(mapIntentToTreatmentKey(entry.intent)).toBeNull();
+  expect(mapIntentToTreatmentKey({ ...entry.intent, treatments: [...napa, ...vacaville] })).toBe("napa/fixture-key");
+  expect(mapIntentToTreatmentKey({ ...entry.intent, treatments: vacaville })).toBeNull();
+  expect(mapIntentToTreatmentKey({ ...entry.intent, treatments: [...napa, ...napa] })).toBeNull();
+  expect(mapIntentToTreatmentKey({ ...entry.intent, treatments: [{ ...napa[0], category: "Packages" }] })).toBeNull();
+});
+
+it.each([
+  "https://experiencerella.com/locations/vacaville?booking=open&napa_treatment=universal-peel",
+  "https://experiencerella.com/locations/napa?booking=open&napa_treatment=constructor",
+  "https://experiencerella.com/locations/napa?booking=open&napa_treatment=universal-peel&napa_treatment=rf-microneedling",
+])("refuses an invalid Napa treatment handoff: %s", href => {
+  expect(clinicBookingEntry(href)).toBeNull();
+});
+
+it("does not open a stale treatment after the cookie choice resumes", () => {
+  let href = "https://experiencerella.com/locations/napa?booking=open&napa_treatment=universal-peel";
+  let resume: (() => void) | undefined;
+  const opened: unknown[] = [];
+  requestClinicBookingEntry({ guardBookingNavigation: (_, action) => { resume = action; return true; } }, {
+    currentHref: () => href,
+    replaceHref: next => { href = next; },
+    open: intent => { opened.push(intent); },
+  });
+  href = "https://experiencerella.com/locations/napa?booking=open&napa_treatment=rf-microneedling";
+  resume?.();
+  expect(opened).toEqual([]);
+  expect(href).toContain("rf-microneedling");
 });

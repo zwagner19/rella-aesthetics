@@ -1,4 +1,4 @@
-import type { BookingCategory, BookingLocation } from "@/lib/booking-routes";
+import type { BookingIntent, BookingLocation } from "@/lib/booking-routes";
 
 export type GuidedBookingStep =
   | "location"
@@ -81,12 +81,7 @@ export interface GuidedSlot {
   label: string;
 }
 
-export interface GuidedBookingIntent {
-  location?: BookingLocation;
-  service?: string;
-  category?: BookingCategory;
-  showConsultations?: boolean;
-}
+export type GuidedBookingIntent = BookingIntent;
 
 export interface GuidedVisitItem {
   treatmentKey: string;
