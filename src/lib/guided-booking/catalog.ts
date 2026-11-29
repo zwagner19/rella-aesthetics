@@ -1,4 +1,5 @@
-import type { BookingCategory, BookingLocation } from "@/lib/booking-routes";
+import type { BookingCategory, BookingIntent, BookingLocation } from "@/lib/booking-routes";
+import { NAPA_DIRECT_TREATMENTS } from "@/lib/napa-direct-treatment";
 import { treatmentBookingNotes, treatmentDescription } from "./description";
 import type {
   GuidedLocation,
@@ -136,15 +137,20 @@ export function treatmentsByCategory(
  * Map website CTA intent onto a catalog treatment when the mapping is known.
  * Unknown services fail closed (null) — never invent a booking target.
  */
-export function mapIntentToTreatmentKey(input: {
-  location?: BookingLocation;
-  service?: string;
-  category?: BookingCategory;
-  showConsultations?: boolean;
+export function mapIntentToTreatmentKey(input: BookingIntent & {
   treatments?: readonly GuidedTreatment[];
 }): string | null {
   const location = input.location;
   if (!location || input.showConsultations) return null;
+
+  if (input.napaDirectTreatment) {
+    if (location !== "napa") return null;
+    const { category, name } = NAPA_DIRECT_TREATMENTS[input.napaDirectTreatment];
+    const matches = input.treatments?.filter(treatment =>
+      treatment.locationSlug === "napa" && treatment.onlineHandoff &&
+      treatment.category === category && treatment.displayName.trim().toLowerCase() === name.toLowerCase());
+    return matches?.length === 1 ? matches[0].key : null;
+  }
 
   const service = (input.service ?? "")
     .toLowerCase()

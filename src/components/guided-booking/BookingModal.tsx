@@ -80,6 +80,7 @@ export function BookingModal({
   );
   const [times, setTimes] = useState<GuidedSlot[]>([]);
   const [loadingMeta, setLoadingMeta] = useState(false);
+  const [directNapaStatus, setDirectNapaStatus] = useState<"loading" | "ready" | "unavailable">("loading");
   const allProvidersChosen = providersComplete(state);
 
   useEffect(() => {
@@ -98,9 +99,11 @@ export function BookingModal({
     }
     if (!state.locationSlug || !backend.listTreatments) return;
     const location = state.locationSlug;
+    const directNapa = location === "napa" && Boolean(intent.napaDirectTreatment);
     if (skipOwnedMenuLoad.current === location) { skipOwnedMenuLoad.current = null; return; }
     let cancelled = false;
     setLoadingMeta(true);
+    if (directNapa) setDirectNapaStatus("loading");
     setState(prev => ({ ...prev, treatments: [], selectedTreatmentKeys: [], providerIds: {}, schedule: undefined,
       reservationExpiresAt: undefined, quote: undefined, date: "", slot: null, availabilityUnverified: true, error: null }));
     backend.listTreatments(location).then(treatments => {
@@ -110,10 +113,16 @@ export function BookingModal({
         return;
       }
       const key = mapIntentToTreatmentKey({ ...intent, location, treatments });
-      setState(prev => prev.locationSlug !== location ? prev : ({ ...prev, treatments,
-        selectedTreatmentKeys: key ? [key] : [], step: key ? "review" : "treatments" }));
+      if (directNapa) setDirectNapaStatus(key ? "ready" : "unavailable");
+      setState(prev => {
+        if (prev.locationSlug !== location || (directNapa && !key)) return prev;
+        if (directNapa && prev.step === "location") return { ...prev, treatments };
+        return { ...prev, treatments, selectedTreatmentKeys: key ? [key] : [], step: key ? "review" : "treatments" };
+      });
     }).catch(error => {
-      if (!cancelled) setState(prev => ({ ...prev, error: error instanceof Error ? error.message : "The booking menu could not load. Please call Rella." }));
+      if (cancelled) return;
+      if (directNapa) setDirectNapaStatus("unavailable");
+      setState(prev => ({ ...prev, error: error instanceof Error ? error.message : "The booking menu could not load. Please call Rella." }));
     }).finally(() => { if (!cancelled) setLoadingMeta(false); });
     return () => { cancelled = true; };
   }, [backend, state.locationSlug, intent]);
@@ -345,6 +354,8 @@ export function BookingModal({
   }
 
   const primaryLabel = state.step === "complete" ? null : "Continue";
+  const showDirectNapaStatus = state.step === "treatments" && state.locationSlug === "napa" &&
+    Boolean(intent.napaDirectTreatment) && directNapaStatus !== "ready";
   const selectedTreatments = state.selectedTreatmentKeys.flatMap(key => {
     const treatment = state.treatments?.find(item => item.key === key);
     return treatment ? [treatment] : [];
@@ -426,7 +437,16 @@ export function BookingModal({
                   onSelect={(slug) => patch(selectLocation(state, slug))}
                 />
               ) : null}
-              {state.step === "treatments" && state.locationSlug ? (
+              {showDirectNapaStatus ? (
+                directNapaStatus === "loading" ? (
+                  <p className="text-sm text-silver" role="status">Loading your Napa treatment…</p>
+                ) : (
+                  <p className="text-sm text-rose" role="alert">
+                    {state.error ?? "This treatment could not be verified for online booking in Napa. Please call Rella for help."}
+                  </p>
+                )
+              ) : null}
+              {state.step === "treatments" && state.locationSlug && !showDirectNapaStatus ? (
                 <TreatmentsStep
                   locationSlug={state.locationSlug}
                   state={state}
@@ -490,7 +510,7 @@ export function BookingModal({
                 />
                 </>
               ) : null}
-              {state.error ? (
+              {state.error && !showDirectNapaStatus ? (
                 <p className="mt-4 text-sm text-rose" role="alert">
                   {state.error}
                 </p>
@@ -552,7 +572,7 @@ export function BookingModal({
               <button
                 type="button"
                 onClick={primaryAction}
-                disabled={loadingMeta || state.busy || (state.step === "datetime" && reservationUncertain)}
+                disabled={showDirectNapaStatus || loadingMeta || state.busy || (state.step === "datetime" && reservationUncertain)}
                 className="rella-cta-rect rella-cta-rect--filled"
               >
                 {primaryLabel}

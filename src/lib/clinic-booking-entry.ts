@@ -1,5 +1,6 @@
 import { isApprovedAestheticsPage } from "./aesthetics-attribution";
 import { resolveBookingHref, type BookingIntent } from "./booking-routes";
+import { isNapaDirectTreatment } from "./napa-direct-treatment";
 
 export function clinicBookingEntry(href: string): {
   intent: BookingIntent;
@@ -22,6 +23,13 @@ export function clinicBookingEntry(href: string): {
   ) return null;
 
   const intent: BookingIntent = location ? { location: location as "napa" | "vacaville" } : {};
+  const requestedTreatments = url.searchParams.getAll("napa_treatment");
+  if (requestedTreatments.length) {
+    const [treatment] = requestedTreatments;
+    if (location !== "napa" || requestedTreatments.length !== 1 || !isNapaDirectTreatment(treatment)) return null;
+    intent.napaDirectTreatment = treatment;
+    url.searchParams.delete("napa_treatment");
+  }
   url.searchParams.delete("booking");
   if (legacyChooser) url.hash = "";
   return { intent, bookingHref: resolveBookingHref(intent), cleanHref: url.href };
@@ -39,7 +47,8 @@ export function requestClinicBookingEntry(
   if (!entry) return;
   const open = () => {
     const current = clinicBookingEntry(runtime.currentHref());
-    if (!current || current.intent.location !== entry.intent.location) return;
+    if (!current || current.intent.location !== entry.intent.location ||
+      current.intent.napaDirectTreatment !== entry.intent.napaDirectTreatment) return;
     // Consume only after the consent boundary resumes booking. A pending choice
     // must survive effect replay, and navigation away must cancel the opener.
     runtime.replaceHref(current.cleanHref);
