@@ -30,6 +30,8 @@ describe("generated sitemap contract", () => {
     expect(locations).not.toContain("/napa/botox/");
     expect(locations).toContain("/napa/facials");
     expect(locations).toContain("/napa/microneedling");
+    expect(locations).toContain("/napa/chemical-peel");
+    expect(locations).not.toContain("/napa/chemical-peel/");
     expect(locations).not.toContain("/services/weight-loss");
     expect(locations).not.toContain("/blog");
     expect(locations).toContain("/blog/botox-cost-napa");
@@ -67,6 +69,9 @@ describe("generated sitemap contract", () => {
     const napaMicroneedling = await transform(config, "/napa/microneedling");
     expect(napaMicroneedling).toMatchObject({ loc: "/napa/microneedling", priority: 0.9 });
     expect(napaMicroneedling).not.toHaveProperty("trailingSlash");
+    const napaPeel = await transform(config, "/napa/chemical-peel");
+    expect(napaPeel).toMatchObject({ loc: "/napa/chemical-peel", priority: 0.9 });
+    expect(napaPeel).not.toHaveProperty("trailingSlash");
   });
 
   it("excludes noindex records, retired URLs, Studio, and the legacy booking launcher", () => {

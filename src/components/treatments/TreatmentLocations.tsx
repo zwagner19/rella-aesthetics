@@ -6,7 +6,7 @@ import type { BookingLocation } from "@/lib/booking-routes";
 import { locations } from "@/lib/data";
 
 const localTreatmentPages: Record<string, Partial<Record<BookingLocation, string>>> = {
-  "chemical-peels": { vacaville: "/vacaville/chemical-peels" },
+  "chemical-peels": { vacaville: "/vacaville/chemical-peels", napa: "/napa/chemical-peel" },
   facials: { vacaville: "/vacaville/facials", napa: "/napa/facials" },
   hydrafacial: { vacaville: "/vacaville/hydrafacial" },
   "laser-treatments": { vacaville: "/vacaville/laser" },

@@ -19,6 +19,7 @@ describe("EditorialTreatmentPage propagation", () => {
   it("links the existing clinic names to matching local treatment details while retaining booking", () => {
     const localPages = [
       ["chemical-peels", "/vacaville/chemical-peels", "Vacaville"],
+      ["chemical-peels", "/napa/chemical-peel", "Napa House"],
       ["facials", "/vacaville/facials", "Vacaville"],
       ["facials", "/napa/facials", "Napa House"],
       ["hydrafacial", "/vacaville/hydrafacial", "Vacaville"],
