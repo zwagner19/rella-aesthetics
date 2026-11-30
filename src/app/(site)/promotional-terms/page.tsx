@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { holidayEventPromotionalTerms } from "@/lib/holiday-event-promotional-terms";
 
 export const metadata: Metadata = {
   title: "Promotional Terms & Conditions",
@@ -133,6 +134,16 @@ export default function PromotionalTermsPage() {
             <p>{"At Rella Aesthetics, we love offering our patients exclusive promotions, special pricing, giveaways, and limited-time opportunities. To ensure transparency, consistency, and the highest standards of patient care, the following terms and conditions apply to promotional offers issued by Rella Aesthetics unless otherwise stated in the specific promotion."}</p>
             <p>{"By participating in or purchasing an eligible promotion, patients acknowledge the applicable terms and conditions."}</p>
           </div>
+          <section aria-labelledby="holiday-event-promotional-terms">
+            <h2 id="holiday-event-promotional-terms" className="mb-5 text-xl font-medium leading-snug text-ink md:text-2xl">
+              {holidayEventPromotionalTerms.heading}
+            </h2>
+            <div className="space-y-5">
+              {holidayEventPromotionalTerms.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+          </section>
           {sections.map((section, index) => (
             <section key={section.heading} aria-labelledby={`promotional-section-${index + 1}`}>
               <h2 id={`promotional-section-${index + 1}`} className="mb-5 text-xl font-medium leading-snug text-ink md:text-2xl">
@@ -149,7 +160,7 @@ export default function PromotionalTermsPage() {
               </div>
             </section>
           ))}
-          <p className="text-sm text-silver">Last Updated: October 28, 2026</p>
+          <p className="text-sm text-silver">Last Updated: November 29, 2026</p>
         </div>
       </div>
     </article>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { holidayEventPromotionalTerms } from "@/lib/holiday-event-promotional-terms";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions",
@@ -15,7 +16,7 @@ export default function TermsPage() {
         </h1>
         <div className="prose prose-lg text-silver max-w-none space-y-6">
           <p>
-            <strong className="text-silver-dark">Last Updated:</strong> September 2026
+            <strong className="text-silver-dark">Last Updated:</strong> November 29, 2026
           </p>
           <p>
             By accessing and using the Rella Aesthetics website, you agree to be bound by these
@@ -41,6 +42,13 @@ export default function TermsPage() {
             </a>
             .
           </p>
+
+          <h2 id="holiday-event-promotional-terms" className="font-medium text-xl text-silver-dark mt-8">
+            {holidayEventPromotionalTerms.heading}
+          </h2>
+          {holidayEventPromotionalTerms.paragraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
 
           <h2 className="font-medium text-xl text-silver-dark mt-8">Intellectual Property</h2>
           <p>
