@@ -62,6 +62,29 @@ test("Napa Botox is served from the Next.js origin, not WordPress", async () => 
   assert.equal(io.calls[0].url, `https://${ORIGIN}/napa/botox?utm_source=fixture`);
   assert.equal(result.headers.get("X-Robots-Tag"), null);
 });
+for (const host of ["experiencerella.com", "www.experiencerella.com"]) {
+  test(`old Napa HydraFacial slash URL on ${host} 301s to the Next.js canonical with its query`, async () => {
+    const io = fixture();
+    const result = await handleRequest(new Request(`https://${host}/napa/hydrafacial/?utm_source=email&gclid=TEST`), env, io.fetcher);
+    assert.equal(result.status, 301);
+    assert.equal(result.headers.get("Location"), "https://experiencerella.com/napa/hydrafacial?utm_source=email&gclid=TEST");
+    assert.equal(result.headers.get("Cache-Control"), "no-store");
+    assert.equal(io.calls.length, 0);
+  });
+}
+test("old Napa HydraFacial slash URL refuses a body instead of redirecting it", async () => {
+  const io = fixture();
+  const result = await handleRequest(new Request("https://experiencerella.com/napa/hydrafacial/", { method: "POST", body: "synthetic" }), env, io.fetcher);
+  assert.equal(result.status, 405); assert.equal(result.headers.get("Location"), null); assert.equal(io.calls.length, 0);
+});
+test("Napa HydraFacial is served from the Next.js origin, not WordPress", async () => {
+  assert.equal(WORDPRESS_LANDINGS.includes("/napa/hydrafacial"), false);
+  const io = fixture(page("/napa/hydrafacial"));
+  const result = await handleRequest(new Request("https://experiencerella.com/napa/hydrafacial?utm_source=fixture"), env, io.fetcher);
+  assert.equal(result.status, 200); assert.equal(io.calls.length, 1);
+  assert.equal(io.calls[0].url, `https://${ORIGIN}/napa/hydrafacial?utm_source=fixture`);
+  assert.equal(result.headers.get("X-Robots-Tag"), null);
+});
 for (const path of WORDPRESS_LANDINGS) for (const slash of ["", "/"]) {
   test(`preserves WordPress landing ${path}${slash} and its query without following or rewriting`, async () => {
     const input = new Request(`https://experiencerella.com${path}${slash}?gclid=TEST-readonly&utm_source=fixture`);

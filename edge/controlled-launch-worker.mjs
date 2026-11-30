@@ -5,7 +5,7 @@
 export const SITE_ORIGIN_MARKER = "next-controlled-launch-v1";
 export const PUBLIC_ORIGIN = "https://experiencerella.com";
 export const WORDPRESS_LANDINGS = Object.freeze([
-  "/napa/laser", "/napa/filler", "/napa/hydrafacial", "/napa/hyperhidrosis",
+  "/napa/laser", "/napa/filler", "/napa/hyperhidrosis",
 ]);
 const PUBLIC_HOSTS = new Set(["experiencerella.com", "www.experiencerella.com"]);
 const WP_PREFIXES = ["/wp-content", "/wp-includes", "/wp-json", "/wp-admin"];
@@ -93,6 +93,13 @@ export async function handleRequest(request, env = {}, fetcher = fetch) {
     if (!read) return failure(405);
     const canonical = new URL(publicUrl); canonical.protocol = "https:";
     canonical.hostname = "experiencerella.com"; canonical.pathname = "/napa/botox";
+    return new Response(null, { status: 301, headers: { Location: canonical.href, "Cache-Control": "no-store" } });
+  }
+  // Napa HydraFacial moved from WordPress to the Next.js page the same way.
+  if (publicUrl.pathname === "/napa/hydrafacial/") {
+    if (!read) return failure(405);
+    const canonical = new URL(publicUrl); canonical.protocol = "https:";
+    canonical.hostname = "experiencerella.com"; canonical.pathname = "/napa/hydrafacial";
     return new Response(null, { status: 301, headers: { Location: canonical.href, "Cache-Control": "no-store" } });
   }
   if (publicUrl.protocol !== "https:") {
