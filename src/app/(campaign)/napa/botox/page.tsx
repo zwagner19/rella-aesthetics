@@ -180,7 +180,8 @@ export default function NapaBotoxLandingPage() {
                 Botox&reg; is {PRICING.botoxPerUnit}/unit and Dysport {PRICING.dysportPerUnit}/unit. With the
                 2026 Tox Membership &mdash; {PRICING.membershipMonthly}/month, a {PRICING.membershipCommitment}{" "}
                 commitment &mdash; Botox is {PRICING.memberBotoxPerUnit}/unit and Dysport{" "}
-                {PRICING.memberDysportPerUnit}/unit. Treatment is priced by the unit at your visit, separately
+                {PRICING.memberDysportPerUnit}/unit. Treatment is{" "}
+                <a href="https://experiencerella.com/blog/botox-cost-napa" style={{ display: "inline", textDecoration: "underline" }}>priced by the unit</a>{" "}at your visit, separately
                 from the booking deposit.
               </p>
             </div>
