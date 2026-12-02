@@ -207,6 +207,65 @@
   border: 0;
 }
 
+.nativeForm {
+  padding: 1.1rem 1.3rem 1.4rem;
+}
+
+.nativeForm fieldset {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.nativeForm label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.nativeForm input:not([type="checkbox"]),
+.nativeForm select {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--event-line);
+  border-radius: 0.55rem;
+  background: var(--event-paper);
+  color: var(--event-ink);
+  font-size: 1rem;
+}
+
+.nativeForm .check {
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 0.6rem;
+  color: var(--event-muted);
+  font-weight: 400;
+}
+
+.check input {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.14rem;
+  accent-color: var(--event-wine);
+}
+
+.check a {
+  color: var(--event-wine);
+  text-decoration: underline;
+}
+
+.nativeForm button {
+  justify-self: start;
+  cursor: pointer;
+}
+
+.formError {
+  color: #8c2337;
+  font-size: 0.86rem;
+}
+
 .footer {
   display: flex;
   justify-content: space-between;

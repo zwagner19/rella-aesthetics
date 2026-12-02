@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { merrimentBridgeConfigured } from "@/lib/merriment-bridge";
+import EntryForm from "./entry-form";
 import styles from "./page.module.css";
 
 const responder =
@@ -21,6 +23,7 @@ export const metadata: Metadata = {
 };
 
 export default function MerrimentOnMainPage() {
+  const scratcherEnabled = merrimentBridgeConfigured();
   return (
     <div className={styles.event}>
       <header className={styles.header}>
@@ -39,9 +42,9 @@ export default function MerrimentOnMainPage() {
               <time dateTime="2026-12-01T17:00:00-08:00">Tuesday, December 1</time>
               <span>5–8 PM</span>
             </p>
-            <p className={styles.intro}>
-              Choose a prize, enter the drawing, then drop your Rella coin at our booth.
-            </p>
+            <p className={styles.intro}>{scratcherEnabled
+              ? "Enter the drawing and unlock your Rella scratch card. Drop your coin at our booth."
+              : "Choose a prize, enter the drawing, then drop your Rella coin at our booth."}</p>
             <a className={styles.primary} href="#enter">Enter the drawing <span aria-hidden="true">↓</span></a>
             <p className={styles.note}>Ages 18+ · No purchase necessary</p>
           </div>
@@ -75,14 +78,14 @@ export default function MerrimentOnMainPage() {
           <div className={styles.form}>
             <div className={styles.formHeading}>
               <h2 id="entry-title">Enter the drawing</h2>
-              <a href={responder} target="_blank" rel="noopener noreferrer">Open form in a new tab ↗</a>
+              {!scratcherEnabled && <a href={responder} target="_blank" rel="noopener noreferrer">Open form in a new tab ↗</a>}
             </div>
-            <iframe
+            {scratcherEnabled ? <EntryForm /> : <iframe
               title="Merriment on Main giveaway entry form"
               src={`${responder}?embedded=true`}
               loading="lazy"
               referrerPolicy="no-referrer"
-            />
+            />}
           </div>
         </section>
       </main>

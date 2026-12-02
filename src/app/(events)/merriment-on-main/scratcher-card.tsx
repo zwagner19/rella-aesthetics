@@ -1,0 +1,262 @@
+"use client";
+
+import { useEffect, useRef, useState, type PointerEvent } from "react";
+import Image from "next/image";
+import { merrimentPath } from "@/lib/merriment";
+import styles from "./scratcher.module.css";
+
+const symbols = {
+  diamond: { mark: "◈", label: "Diamond" },
+  star: { mark: "✦", label: "Star" },
+  dots: { mark: "⠿", label: "Dots" },
+  leaf: { mark: "❧", label: "Leaf" },
+} as const;
+
+export type ScratchSymbol = keyof typeof symbols;
+export type ScratchBoard = { tiles: ScratchSymbol[]; match: ScratchSymbol };
+export type ScratchOffer = { expiresAt: number; code: string };
+
+const pacificDate = new Intl.DateTimeFormat("en-US", {
+  timeZone: "America/Los_Angeles",
+  month: "short",
+  day: "numeric",
+  hour: "numeric",
+  minute: "2-digit",
+  timeZoneName: "short",
+});
+
+function FoilBox({ index, symbol, open, matched, locked, onOpen }: {
+  index: number;
+  symbol: ScratchSymbol;
+  open: boolean;
+  matched: boolean;
+  locked: boolean;
+  onOpen: () => void;
+}) {
+  const foil = useRef<HTMLCanvasElement>(null);
+  const stroke = useRef<{ pointer: number; x: number; y: number } | null>(null);
+
+  function paint() {
+    const canvas = foil.current;
+    const context = canvas?.getContext("2d");
+    if (!canvas || !context) return;
+    const { width, height } = canvas;
+    const shine = context.createLinearGradient(0, height, width, 0);
+    ["#d49195", "#f4beb3", "#fff0e5", "#d78b92", "#f7c8ac"]
+      .forEach((color, stop) => shine.addColorStop(stop / 4, color));
+    context.fillStyle = shine;
+    context.fillRect(0, 0, width, height);
+    context.fillStyle = "rgb(255 255 255 / 50%)";
+    for (let dot = 0; dot < 180; dot += 1) {
+      context.fillRect((dot * 137 + dot * dot) % width, (dot * 293 + dot * dot * 3) % height, 1, 1);
+    }
+    context.strokeStyle = "rgb(91 38 57 / 30%)";
+    context.strokeRect(7, 7, width - 14, height - 14);
+    context.fillStyle = "#532338";
+    context.font = "42px Georgia, serif";
+    context.textAlign = "center";
+    context.textBaseline = "middle";
+    context.fillText(String(index + 1), width / 2, height / 2 + 2);
+    canvas.dataset.painted = "true";
+  }
+
+  useEffect(paint, [index]);
+
+  function erase(event: PointerEvent<HTMLButtonElement>) {
+    const canvas = foil.current;
+    const context = canvas?.getContext("2d");
+    if (!canvas || !context || stroke.current?.pointer !== event.pointerId) return;
+    const area = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - area.left) * canvas.width / area.width;
+    const y = (event.clientY - area.top) * canvas.height / area.height;
+    context.save();
+    context.globalCompositeOperation = "destination-out";
+    context.lineWidth = 46;
+    context.lineCap = "round";
+    context.beginPath();
+    context.moveTo(stroke.current.x, stroke.current.y);
+    context.lineTo(x + 0.01, y);
+    context.stroke();
+    context.restore();
+    stroke.current = { pointer: event.pointerId, x, y };
+  }
+
+  const face = symbols[symbol];
+  const boxLabel = open ? `Box ${index + 1}, ${face.label}${matched ? ", match" : ""}` : `Scratch box ${index + 1}`;
+  return (
+    <button
+      type="button"
+      className={styles.box}
+      data-match={open && matched ? "" : undefined}
+      disabled={open || locked}
+      aria-label={boxLabel}
+      onClick={onOpen}
+      onPointerDown={(event) => {
+        if (!event.isPrimary || event.button !== 0) return;
+        const area = event.currentTarget.getBoundingClientRect();
+        stroke.current = {
+          pointer: event.pointerId,
+          x: (event.clientX - area.left) * 180 / area.width,
+          y: (event.clientY - area.top) * 135 / area.height,
+        };
+        event.currentTarget.setPointerCapture(event.pointerId);
+        erase(event);
+      }}
+      onPointerMove={erase}
+      onPointerUp={(event) => {
+        if (stroke.current?.pointer !== event.pointerId) return;
+        stroke.current = null;
+        onOpen();
+      }}
+      onLostPointerCapture={() => {
+        if (!stroke.current) return;
+        stroke.current = null;
+        paint();
+      }}
+    >
+      <span aria-hidden="true">{face.mark}</span>
+      <canvas ref={foil} width={180} height={135} aria-hidden="true" hidden={open} />
+      {!open && <span className={styles.fallbackFoil} aria-hidden="true">{index + 1}</span>}
+    </button>
+  );
+}
+
+export default function ScratcherCard({ board, cardId, initialOffer, initialTime, bookingHref }: {
+  board: ScratchBoard;
+  cardId: string;
+  initialOffer: ScratchOffer | null;
+  initialTime: number;
+  bookingHref: string;
+}) {
+  const storageKey = `rella-merriment-card-${cardId}`;
+  const [opened, setOpened] = useState(0);
+  const [offer, setOffer] = useState(initialOffer);
+  const [now, setNow] = useState(initialTime);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState(false);
+  const pending = useRef(false);
+  const revealed = useRef(0);
+  const resultHeading = useRef<HTMLHeadingElement>(null);
+  const matchCount = board.tiles.filter((symbol, index) => symbol === board.match && (opened & (1 << index))).length;
+
+  useEffect(() => {
+    try {
+      const saved = Number(localStorage.getItem(storageKey));
+      if (Number.isInteger(saved) && saved >= 0 && saved <= 511) {
+        revealed.current = saved;
+        setOpened(saved);
+      }
+    } catch {
+      // Scratching remains available when browser storage is disabled.
+    }
+  }, [storageKey]);
+
+  useEffect(() => {
+    if (!offer) return;
+    const tick = window.setInterval(() => setNow(Date.now()), 1000);
+    resultHeading.current?.focus();
+    return () => window.clearInterval(tick);
+  }, [offer]);
+
+  async function unlock(mask: number) {
+    if (pending.current || offer) return;
+    pending.current = true;
+    setSaving(true);
+    setError(false);
+    try {
+      const response = await fetch(`${merrimentPath}/api/offer`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ opened: mask }),
+      });
+      const result = await response.json();
+      if (!response.ok || !Number.isFinite(result.expiresAt) || typeof result.code !== "string") throw new Error();
+      setNow(Date.now());
+      setOffer(result);
+    } catch {
+      setError(true);
+    } finally {
+      pending.current = false;
+      setSaving(false);
+    }
+  }
+
+  function scratch(index: number) {
+    const bit = 1 << index;
+    if (offer || pending.current || (revealed.current & bit)) return;
+    const next = revealed.current | bit;
+    revealed.current = next;
+    setOpened(next);
+    try { localStorage.setItem(storageKey, String(next)); } catch { /* The board still plays. */ }
+    if (board.tiles.every((symbol, position) => symbol !== board.match || (next & (1 << position)))) {
+      void unlock(next);
+    }
+  }
+
+  const seconds = offer ? Math.max(0, Math.ceil((offer.expiresAt - now) / 1000)) : 0;
+  const time = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60]
+    .map((number) => String(number).padStart(2, "0")).join(":");
+
+  return (
+    <main className={styles.page}>
+      <section className={styles.card} aria-label="Merriment on Main scratcher">
+        <header className={styles.brand}>
+          <Image src="/brand/rella-logo-black.svg" width={108} height={37} alt="Rella Aesthetics" />
+          <span>Merriment<br />on Main</span>
+        </header>
+        <div className={styles.content}>
+          {offer ? (
+            <>
+              <p className={styles.eyebrow}>{seconds ? "Three matched" : "Booking window ended"}</p>
+              <h1 ref={resultHeading} tabIndex={-1}>
+                {seconds ? <>You unlocked <em>25% off.</em></> : <>Your offer <em>expired.</em></>}
+              </h1>
+              {seconds > 0 && (
+                <>
+                  <p className={styles.hint}>Book within 24 hours to use this offer.</p>
+                  <div className={styles.deadline}>
+                    <p className={styles.eyebrow}>Time left to book</p>
+                    <p role="timer" className={styles.clock}>{time}</p>
+                    <p className={styles.hint}>Book by {pacificDate.format(offer.expiresAt)}</p>
+                  </div>
+                  <a className={styles.action} href={bookingHref}>Call to book</a>
+                  <p className={styles.hint}>Share this code when you book.</p>
+                  <p className={styles.code}>{offer.code}</p>
+                </>
+              )}
+            </>
+          ) : (
+            <>
+              <p className={styles.eyebrow}>Entry received</p>
+              <h1>Match <em>three.</em></h1>
+              <p className={styles.hint}>Scratch or tap boxes until three symbols match.</p>
+              <div className={styles.board} role="group" aria-label="Nine scratch boxes">
+                {board.tiles.map((symbol, index) => (
+                  <FoilBox
+                    key={index}
+                    index={index}
+                    symbol={symbol}
+                    open={Boolean(opened & (1 << index))}
+                    matched={symbol === board.match}
+                    locked={saving || matchCount === 3}
+                    onOpen={() => scratch(index)}
+                  />
+                ))}
+              </div>
+              <p className={styles.progress} role="status">{matchCount} of 3 matches</p>
+              {saving && <p className={styles.hint} role="status">Unlocking your offer…</p>}
+              {matchCount === 3 && !saving && (
+                <>
+                  {error && <p className={styles.hint} role="alert">Your offer couldn’t load. Try again to unlock it.</p>}
+                  <button className={styles.action} type="button" onClick={() => void unlock(opened)}>
+                    Unlock 25% off
+                  </button>
+                </>
+              )}
+            </>
+          )}
+        </div>
+      </section>
+    </main>
+  );
+}
