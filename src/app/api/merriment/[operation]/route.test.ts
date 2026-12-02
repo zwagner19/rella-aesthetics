@@ -1,8 +1,10 @@
 import { randomUUID } from "node:crypto";
 import { NextRequest } from "next/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { merrimentApiPath } from "@/lib/merriment";
 import { MerrimentBridgeError, merrimentBridge, merrimentCookie } from "@/lib/merriment-bridge";
 import { POST } from "./route";
+import { handleRequest } from "../../../../../edge/controlled-launch-worker.mjs";
 
 vi.mock("@/lib/merriment-bridge", async (load) => ({
   ...await load<typeof import("@/lib/merriment-bridge")>(),
@@ -23,7 +25,7 @@ const entry = {
 function request(operation: string, body: object, options: { cookie?: string; origin?: string } = {}) {
   const headers = new Headers({ Origin: options.origin ?? origin, "Content-Type": "application/json" });
   if (options.cookie) headers.set("Cookie", options.cookie);
-  return POST(new NextRequest(`${origin}/merriment-on-main/api/${operation}`, {
+  return POST(new NextRequest(`${origin}${merrimentApiPath}/${operation}`, {
     method: "POST",
     headers,
     body: JSON.stringify(body),
@@ -35,6 +37,23 @@ describe("Merriment entry and offer boundary", () => {
 
   beforeEach(() => bridge.mockReset());
 
+  it("accepts an entry through the public edge and returns a cookie usable by the card and API", async () => {
+    bridge.mockResolvedValueOnce({ accepted: true });
+    const response = await handleRequest(new Request(`${origin}${merrimentApiPath}/entry`, {
+      method: "POST",
+      headers: { Origin: origin, "Content-Type": "application/json" },
+      body: JSON.stringify({ ...entry, token }),
+    }), { EDGE_ENABLED: "true", ORIGIN_HOST: "rella-aesthetics.vercel.app" }, async (forwarded: RequestInfo | URL, init?: RequestInit) =>
+      POST(new NextRequest(new Request(forwarded, init)), { params: Promise.resolve({ operation: "entry" }) }));
+
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({ accepted: true });
+    expect(response.headers.get("Set-Cookie")).toContain("Path=/;");
+    expect(response.headers.get("Set-Cookie")).toContain("HttpOnly");
+    expect(response.headers.get("Cache-Control")).toBe("no-store, private");
+    expect(bridge).toHaveBeenCalledOnce();
+  });
+
   it("opens exactly one card only after a saved entry and keeps marketing optional", async () => {
     bridge.mockResolvedValueOnce({ accepted: true });
     const response = await request("entry", { ...entry, token });
@@ -43,7 +62,7 @@ describe("Merriment entry and offer boundary", () => {
     expect(bridge).toHaveBeenCalledWith({ action: "submit", entry, token });
     expect(await response.json()).toEqual({ accepted: true });
     expect(response.cookies.get(merrimentCookie)).toMatchObject({
-      value: token, httpOnly: true, path: "/merriment-on-main", sameSite: "lax",
+      value: token, httpOnly: true, path: "/", sameSite: "lax",
     });
     expect(response.headers.get("Cache-Control")).toBe("private, no-store");
   });

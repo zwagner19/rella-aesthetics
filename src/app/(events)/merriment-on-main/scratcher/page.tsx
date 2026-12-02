@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { merrimentBookingIntents, merrimentPath, validScratchBoard } from "@/lib/merriment";
+import { merrimentBookingIntents, merrimentPath, merrimentScratcherPath, validScratchBoard } from "@/lib/merriment";
 import { MerrimentBridgeError, merrimentBridge, merrimentCookie, validMerrimentToken, type MerrimentCard } from "@/lib/merriment-bridge";
 import ScratcherCard from "../scratcher-card";
 import styles from "../scratcher.module.css";
 
 export const metadata: Metadata = {
   title: "Merriment on Main Scratcher",
+  alternates: { canonical: merrimentScratcherPath },
   robots: { index: false, follow: false },
   referrer: "no-referrer",
 };

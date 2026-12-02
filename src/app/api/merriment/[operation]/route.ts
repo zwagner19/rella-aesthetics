@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { merrimentPath, type ScratchOffer } from "@/lib/merriment";
+import { type ScratchOffer } from "@/lib/merriment";
 import {
   MerrimentBridgeError, merrimentBridge, merrimentCookie, readMerrimentEntry, validMerrimentToken,
 } from "@/lib/merriment-bridge";
@@ -11,7 +11,7 @@ const noCache = { "Cache-Control": "private, no-store" };
 
 export async function POST(
   request: NextRequest,
-  { params }: RouteContext<"/merriment-on-main/api/[operation]">,
+  { params }: RouteContext<"/api/merriment/[operation]">,
 ) {
   const origin = request.headers.get("origin");
   if (origin !== request.nextUrl.origin || request.headers.get("sec-fetch-site") === "cross-site") {
@@ -43,7 +43,7 @@ export async function POST(
         httpOnly: true,
         secure: process.env.NODE_ENV === "production",
         sameSite: "lax",
-        path: merrimentPath,
+        path: "/",
         maxAge: 7 * 24 * 60 * 60,
       });
       return response;

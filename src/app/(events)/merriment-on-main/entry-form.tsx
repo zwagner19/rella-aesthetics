@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
-import { merrimentChoices, merrimentPath, merrimentScratcherPath } from "@/lib/merriment";
+import { merrimentApiPath, merrimentChoices, merrimentScratcherPath } from "@/lib/merriment";
 import styles from "./page.module.css";
 
 const attemptKey = "rella-merriment-pending-entry";
@@ -27,7 +27,7 @@ export default function EntryForm() {
     setSubmitting(true);
     setError("");
     try {
-      const response = await fetch(`${merrimentPath}/api/entry`, {
+      const response = await fetch(`${merrimentApiPath}/entry`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
