@@ -2,7 +2,7 @@
 
 The branded website validates the entry and posts it to the existing Google Form through the event owner's Apps Script. Google Form responses remain the entry record. The covered card opens only after the response is confirmed. The offer log records the code, Google Forms response ID, category, and booking deadline.
 
-Each new card has twelve squares with four 25%-off tiles for the entry's choice, two for each of the other three giveaway choices, and two Rella hearts. The card states that the 25% bonus is guaranteed and the entry determines the offer. The third matching discount tile unlocks the bonus and starts a fixed 24-hour booking deadline. All tiles then uncover. Previously issued nine-square cards retain their board and offer.
+Each new card has nine squares with three 25%-off tiles for the entry's choice and two for each of the other three giveaway choices. The card states that the 25% bonus is guaranteed and the entry determines the offer. The third matching discount tile unlocks the bonus and starts a fixed 24-hour booking deadline. All tiles then uncover. Previously issued cards retain their board and offer.
 
 ## Connect the existing form
 

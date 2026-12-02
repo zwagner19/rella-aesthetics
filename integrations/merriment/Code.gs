@@ -142,8 +142,7 @@ function matches_(response, fields, input) {
 }
 
 function newBoard_(choice) {
-  const tiles = Object.keys(SYMBOLS).flatMap((key) => Array(key === choice ? 4 : 2).fill(SYMBOLS[key]));
-  tiles.push("heart", "heart");
+  const tiles = Object.keys(SYMBOLS).flatMap((key) => Array(key === choice ? 3 : 2).fill(SYMBOLS[key]));
   for (let index = tiles.length - 1; index > 0; index -= 1) {
     const swap = Math.floor(Math.random() * (index + 1));
     [tiles[index], tiles[swap]] = [tiles[swap], tiles[index]];

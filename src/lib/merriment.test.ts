@@ -11,14 +11,14 @@ const choices = Object.keys(symbols) as (keyof typeof symbols)[];
 const sign = (message: string) => createHmac("sha256", secret).update(message).digest("hex");
 
 describe("Personalized Merriment scratcher", () => {
-  it.each(choices)("puts four matching offers and two of each other service on a twelve-square %s card", (choice) => {
+  it.each(choices)("puts three matching offers and two of each other service on a nine-square %s card", (choice) => {
     const context: { newBoard_: (choice: string) => string[] } = { newBoard_: () => [] };
     runInNewContext(script, context);
     const board = { tiles: context.newBoard_(choice), match: symbols[choice] } as ScratchBoard;
-    expect(board.tiles).toHaveLength(12);
+    expect(board.tiles).toHaveLength(9);
     expect(validScratchBoard(board)).toBe(true);
-    expect(board.tiles.filter((symbol) => symbol === board.match)).toHaveLength(4);
-    expect(board.tiles.filter((symbol) => symbol === "heart")).toHaveLength(2);
+    expect(board.tiles.filter((symbol) => symbol === board.match)).toHaveLength(3);
+    expect(board.tiles.filter((symbol) => symbol === "heart")).toHaveLength(0);
   });
 
   it.each(choices)("unlocks the %s offer on the third match and preserves its deadline after retries", (choice) => {
@@ -32,7 +32,7 @@ describe("Personalized Merriment scratcher", () => {
     const match = symbols[choice];
     const tiles = [
       ...choices.filter((other) => other !== choice).flatMap((other) => [symbols[other], symbols[other]]),
-      "heart", "heart", match, match, match, match,
+      match, match, match,
     ];
     const stored = JSON.stringify({ choice, tiles, responseId: "fictional-response" });
     const rows: unknown[][] = [["Code", "Unlocked at", "Book by", "Service", "Response ID", "Booked at"]];
@@ -83,23 +83,23 @@ describe("Personalized Merriment scratcher", () => {
     const board = call("card").data.board!;
     expect(board.match).toBe(match);
     expect(validScratchBoard(board)).toBe(true);
-    expect(scratchMatches(board, 1536)).toBe(2);
-    expect(call("offer", 1536).status).toBe(400);
+    expect(scratchMatches(board, 384)).toBe(2);
+    expect(call("offer", 384).status).toBe(400);
     expect(call("offer", 7).status).toBe(400);
-    expect(scratchMatches(board, 3584)).toBe(3);
-    const won = call("offer", 3584);
+    expect(scratchMatches(board, 448)).toBe(3);
+    const won = call("offer", 448);
     expect(won.status).toBe(200);
     expect(won.data.expiresAt).toBe(now + 86_400_000);
     expect(rows[1][3]).toBe(choice === "weight-loss" ? "WEIGHT LOSS" : choice.toUpperCase());
     now += 60_000;
-    expect(call("offer", 4095).data).toEqual(won.data);
+    expect(call("offer", 511).data).toEqual(won.data);
     expect(rows).toHaveLength(2);
     now += 86_400_000;
-    expect(call("offer", 3584).data).toEqual(won.data);
+    expect(call("offer", 448).data).toEqual(won.data);
   });
 
-  it("continues to recognize a previously issued nine-square card", () => {
-    const board: ScratchBoard = { match: "star", tiles: ["star", "star", "star", "dots", "dots", "leaf", "leaf", "diamond", "diamond"] };
+  it("continues to recognize a previously issued twelve-square card", () => {
+    const board: ScratchBoard = { match: "star", tiles: ["star", "star", "star", "star", "dots", "dots", "leaf", "leaf", "diamond", "diamond", "heart", "heart"] };
     expect(validScratchBoard(board)).toBe(true);
     expect(scratchMatches(board, 7)).toBe(3);
   });

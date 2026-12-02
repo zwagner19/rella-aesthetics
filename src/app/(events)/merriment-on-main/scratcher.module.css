@@ -61,7 +61,7 @@
 
 .board {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(0.4rem, 2vw, 0.65rem);
   max-width: 400px;
   margin: 1rem auto 0.7rem;
@@ -179,8 +179,4 @@
   color: #281e22;
   font: 700 0.92rem/1.5 ui-monospace, monospace;
   letter-spacing: 0.04em;
-}
-
-@media (max-width: 420px) {
-  .board { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
