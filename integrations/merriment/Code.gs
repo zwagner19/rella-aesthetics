@@ -194,7 +194,7 @@ function authorizeRellaGiveaway() {
 }
 
 function sign_(text, secret) {
-  return Utilities.computeHmacSha256Signature(text, secret)
+  return Utilities.computeHmacSha256Signature(text, secret, Utilities.Charset.UTF_8)
     .map((value) => (value & 255).toString(16).padStart(2, "0")).join("");
 }
 

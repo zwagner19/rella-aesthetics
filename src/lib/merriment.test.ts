@@ -44,7 +44,10 @@ describe("Personalized Merriment scratcher", () => {
     } = {
       Date: Clock,
       Utilities: {
-        computeHmacSha256Signature: (message: string) => [...Buffer.from(sign(message), "hex")],
+        Charset: { UTF_8: "UTF-8" },
+        computeHmacSha256Signature: (message: string, key: string, charset: string) => [
+          ...createHmac("sha256", key).update(message, charset === "UTF-8" ? "utf8" : "ascii").digest(),
+        ],
       },
       PropertiesService: { getScriptProperties: () => ({
         getProperty: (key: string) => key === "MERRIMENT_FORMS_BRIDGE_SECRET" ? secret
@@ -77,7 +80,7 @@ describe("Personalized Merriment scratcher", () => {
     };
     runInNewContext(script, context);
     function call(action: string, opened = 0) {
-      const message = JSON.stringify({ timestamp: now, token, action, opened });
+      const message = JSON.stringify({ timestamp: now, token, action, opened, probe: "Rella — Café" });
       return context.doPost({ postData: { contents: JSON.stringify({ message, signature: sign(message) }) } });
     }
     const board = call("card").data.board!;
