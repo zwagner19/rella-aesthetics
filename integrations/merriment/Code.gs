@@ -128,8 +128,11 @@ function formFields_(form, choice) {
 }
 
 function matches_(response, fields, input) {
+  const answers = new Map(response.getItemResponses().map((itemResponse) => [
+    itemResponse.getItem().getId(), itemResponse.getResponse(),
+  ]));
   function answer(item) {
-    return response.getResponseForItem(item)?.getResponse() ?? "";
+    return answers.get(item.getId()) ?? "";
   }
   return answer(fields.name) === input.name
     && answer(fields.email) === input.email

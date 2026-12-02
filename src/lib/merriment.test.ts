@@ -11,6 +11,36 @@ const choices = Object.keys(symbols) as (keyof typeof symbols)[];
 const sign = (message: string) => createHmac("sha256", secret).update(message).digest("hex");
 
 describe("Personalized Merriment scratcher", () => {
+  it("reads saved answers by item ID while handling unanswered optional fields", () => {
+    const fields = {
+      name: { getId: () => 1 }, email: { getId: () => 2 }, phone: { getId: () => 3 },
+      choice: { getId: () => 4 }, rules: { getId: () => 5 }, marketing: { getId: () => 6 },
+      choiceLabel: "HYDRAFACIAL — One Deluxe HydraFacial",
+      rulesLabel: "I meet the eligibility requirements and agree to the Official Rules.",
+      marketingLabel: "Optional email marketing",
+    };
+    const input = { name: "TEST — Merriment", email: "test@example.invalid", phone: "", choice: "hydrafacial", rules: true, marketing: false };
+    const responses = new Map<number, string | string[]>([
+      [1, input.name], [2, input.email], [4, fields.choiceLabel], [5, [fields.rulesLabel]],
+    ]);
+    const response = {
+      getItemResponses: () => [...responses].map(([id, value]) => ({
+        getItem: () => ({ getId: () => id }),
+        getResponse: () => value,
+      })),
+      getResponseForItem: () => { throw new Error("Typed item is not a generic Form item"); },
+    };
+    const context: { matches_: (saved: typeof response, items: typeof fields, entry: typeof input) => boolean } = {
+      matches_: () => false,
+    };
+    runInNewContext(script, context);
+    expect(context.matches_(response, fields, input)).toBe(true);
+    expect(context.matches_(response, fields, { ...input, name: "A different entry" })).toBe(false);
+    responses.set(6, [fields.marketingLabel]);
+    expect(context.matches_(response, fields, { ...input, marketing: true })).toBe(true);
+    expect(context.matches_(response, fields, input)).toBe(false);
+  });
+
   it.each(choices)("puts three matching offers and two of each other service on a nine-square %s card", (choice) => {
     const context: { newBoard_: (choice: string) => string[] } = { newBoard_: () => [] };
     runInNewContext(script, context);
