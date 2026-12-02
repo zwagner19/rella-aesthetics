@@ -34,13 +34,13 @@ function doPost(event) {
       || !signatureMatches_(sign_(body.message, secret), body.signature)) return respond_(403);
     const input = JSON.parse(body.message);
     const now = Date.now();
-    if (!Number.isFinite(input.timestamp) || Math.abs(now - input.timestamp) > 60_000
+    if (!Number.isFinite(input.timestamp) || Math.abs(now - input.timestamp) > 60000
       || !/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(input.token)) return respond_(400);
 
     const cardId = sign_("merriment-card:" + input.token, secret);
     const property = "entry_" + cardId;
     const lock = LockService.getScriptLock();
-    if (!lock.tryLock(8_000)) return respond_(503);
+    if (!lock.tryLock(8000)) return respond_(503);
     try {
       const existing = props.getProperty(property);
       const entry = existing ? JSON.parse(existing) : null;
@@ -177,6 +177,20 @@ function prepareOfferLog() {
   sheet.appendRow(LOG_HEADERS);
   sheet.setFrozenRows(1);
   sheet.getRange("B:C").setNumberFormat("mmm d, yyyy h:mm:ss AM/PM");
+}
+
+// Run once from the form owner's editor to authorize and prepare the connection.
+function authorizeRellaGiveaway() {
+  const props = PropertiesService.getScriptProperties();
+  const form = FormApp.openById("1l5wq1a5GM4cFZ5F7zvHi5ONMrynosdr113Aqm2IqYn0");
+  Object.keys(CHOICES).forEach((key) => formFields_(form, key));
+  props.setProperty("MERRIMENT_FORM_ID", form.getId());
+  if (!props.getProperty("MERRIMENT_OFFER_SHEET_ID")) {
+    const book = SpreadsheetApp.create("Merriment on Main 2026 — Private Offer Log");
+    book.setSpreadsheetTimeZone("America/Los_Angeles");
+    props.setProperty("MERRIMENT_OFFER_SHEET_ID", book.getId());
+  }
+  prepareOfferLog();
 }
 
 function sign_(text, secret) {

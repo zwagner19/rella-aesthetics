@@ -6,9 +6,9 @@ Each new card has nine squares with three 25%-off tiles for the entry's choice a
 
 ## Connect the existing form
 
-1. Use a Google Apps Script project owned by the same account as the event form. Copy in `Code.gs`. Use a private Google spreadsheet accessible to the event owner and the staff who verify offers.
-2. Set the script properties `MERRIMENT_FORM_ID`, `MERRIMENT_OFFER_SHEET_ID`, and `MERRIMENT_FORMS_BRIDGE_SECRET`. Generate the secret as 32 random bytes encoded as lowercase hexadecimal. Keep it out of source control and logs.
-3. The owner authorizes Forms and Sheets access in Google. Run `prepareOfferLog` in the editor to validate the original form fields and set up the offer sheet. Set the offer sheet time zone to Pacific so booking staff see the same deadline as guests.
+1. Use a Google Apps Script project owned by the same account as the event form. Copy in `Code.gs`.
+2. Choose `authorizeRellaGiveaway` in the editor and run it. The owner reviews Google's Forms and Sheets authorization request. After approval, the function validates the existing form, saves its ID, creates a private offer spreadsheet with Pacific time, and prepares the log. Existing spreadsheet configuration is reused.
+3. Set the script property `MERRIMENT_FORMS_BRIDGE_SECRET`. Generate the secret as 32 random bytes encoded as lowercase hexadecimal. Keep it out of source control and logs. Staff who verify offers need access to the private offer sheet.
 4. Deploy the script as a web app that executes as the owner. The web app accepts requests from the Rella server using the shared signature.
 5. Set `MERRIMENT_FORMS_BRIDGE_URL` to the deployed Apps Script web app URL and set `MERRIMENT_FORMS_BRIDGE_SECRET` in the Rella Vercel project. Without both settings, the event page continues serving the existing embedded entry form.
 6. On a staging deployment with a test form and private test sheet, submit an entry with marketing unchecked. Confirm it appears once in the form response list, opens one scratcher, and creates one offer after three matches. Reload the card and confirm the code and deadline are identical.
