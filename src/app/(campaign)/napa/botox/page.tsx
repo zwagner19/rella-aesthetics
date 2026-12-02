@@ -147,7 +147,8 @@ export default function NapaBotoxLandingPage() {
           <h2 id="nb-h-expect" className="nb-h2" style={{ marginTop: 10 }}>Subtle, never frozen</h2>
           <p className="nb-lede" style={{ marginTop: 16, maxWidth: "62ch" }}>
             Botox&reg; and Dysport soften the lines your expressions leave behind &mdash; forehead, frown
-            lines, crow&rsquo;s feet &mdash; while keeping every expression. Your provider builds a plan around
+            lines, crow&rsquo;s feet &mdash; while keeping every expression.{" "}
+            <a href="https://experiencerella.com/team" style={{ display: "inline", textDecoration: "underline" }}>Your provider</a>{" "}builds a plan around
             your features, not a trend.
           </p>
           <div className="nb-grid nb-grid--2" style={{ marginTop: 24 }}>
