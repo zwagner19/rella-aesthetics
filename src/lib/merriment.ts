@@ -1,3 +1,5 @@
+import type { BookingIntent } from "./booking-routes";
+
 export const merrimentPath = "/merriment-on-main";
 export const merrimentScratcherPath = `${merrimentPath}/scratcher`;
 
@@ -21,6 +23,28 @@ export const scratchSymbols = {
 export type ScratchSymbol = keyof typeof scratchSymbols;
 export type ScratchBoard = { tiles: ScratchSymbol[]; match: Exclude<ScratchSymbol, "heart"> };
 export type ScratchOffer = { expiresAt: number; code: string };
+
+export const merrimentBookingIntents = {
+  star: {
+    location: "vacaville",
+    category: "laser",
+    service: "live-981ad599db425611ac74a331",
+  },
+  dots: {
+    location: "vacaville",
+    category: "microneedling",
+    service: "live-ba24b1be5ff7bf4ddbda31a9",
+  },
+  leaf: {
+    location: "vacaville",
+    service: "weight-loss-consult",
+  },
+  diamond: {
+    location: "vacaville",
+    category: "facials",
+    service: "hydrafacial-deluxe",
+  },
+} satisfies Record<ScratchBoard["match"], BookingIntent>;
 
 export function scratchMatches(board: ScratchBoard, opened: number) {
   return board.tiles.filter((symbol, index) => symbol === board.match && (opened & (1 << index))).length;

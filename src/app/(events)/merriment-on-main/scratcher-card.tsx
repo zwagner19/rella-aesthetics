@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import Image from "next/image";
+import { BookTrigger } from "@/components/guided-booking/BookTrigger";
+import type { BookingIntent } from "@/lib/booking-routes";
 import { merrimentPath, scratchMatches, scratchSymbols, type ScratchBoard, type ScratchOffer, type ScratchSymbol } from "@/lib/merriment";
 import styles from "./scratcher.module.css";
 
@@ -115,12 +117,12 @@ function FoilBox({ index, symbol, open, matched, locked, onOpen }: {
   );
 }
 
-export default function ScratcherCard({ board, cardId, initialOffer, initialTime, bookingHref }: {
+export default function ScratcherCard({ board, cardId, initialOffer, initialTime, bookingIntent }: {
   board: ScratchBoard;
   cardId: string;
   initialOffer: ScratchOffer | null;
   initialTime: number;
-  bookingHref: string;
+  bookingIntent: BookingIntent;
 }) {
   const storageKey = `rella-merriment-card-${cardId}`;
   const [opened, setOpened] = useState(0);
@@ -249,8 +251,8 @@ export default function ScratcherCard({ board, cardId, initialOffer, initialTime
                 <p role="timer" className={styles.clock}>{time}</p>
                 <p className={styles.hint}>Book by {pacificDate.format(offer.expiresAt)}</p>
               </div>
-              <a className={styles.action} href={bookingHref}>Call to book</a>
-              <p className={styles.hint}>Share this code when you book.</p>
+              <BookTrigger className={styles.action} intent={bookingIntent}>Book now</BookTrigger>
+              <p className={styles.hint}>Save this code and show Rella to receive your offer.</p>
               <p className={styles.code}>{offer.code}</p>
             </div>
           )}

@@ -15,6 +15,8 @@ Each new card has nine squares with three 25%-off tiles for the entry's choice a
 
 ## Use an offer
 
-Look up the guest's code in **Scratcher offers**. Verify the category and whether the appointment was booked by the recorded deadline. Record the booking time in **Booked at** so staff can identify a previously used code. The guest calls Rella to book with the code.
+The guest's **Book now** button opens Rella booking with the service from their entry. The event defaults to Vacaville. Deluxe HydraFacial and SkinPen open as their exact treatments in the existing in-site booking flow. The laser choice opens full-face CoolPeel. Weight loss opens the dedicated weight-loss consultation page. The guest's offer code stays visible so staff can apply the discount.
+
+Look up the guest's code in **Scratcher offers**. Verify the category and whether the appointment was booked by the recorded deadline. Record the booking time in **Booked at** so staff can identify a previously used code.
 
 Use `/merriment-on-main` on the Rella website for QR and NFC enrollment. Direct Google Forms links end on Google's confirmation screen.

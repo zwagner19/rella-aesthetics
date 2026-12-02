@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { merrimentPath, validScratchBoard } from "@/lib/merriment";
+import { merrimentBookingIntents, merrimentPath, validScratchBoard } from "@/lib/merriment";
 import { MerrimentBridgeError, merrimentBridge, merrimentCookie, validMerrimentToken, type MerrimentCard } from "@/lib/merriment-bridge";
 import ScratcherCard from "../scratcher-card";
 import styles from "../scratcher.module.css";
@@ -38,7 +38,7 @@ export default async function ScratcherPage() {
       cardId={card.cardId}
       initialOffer={card.offer}
       initialTime={card.serverTime}
-      bookingHref="tel:+17073582928"
+      bookingIntent={merrimentBookingIntents[card.board.match]}
     />
   );
 }
