@@ -1,9 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import { merrimentPath } from "@/lib/merriment";
+import { merrimentPath, type ScratchOffer } from "@/lib/merriment";
 import {
   MerrimentBridgeError, merrimentBridge, merrimentCookie, readMerrimentEntry, validMerrimentToken,
 } from "@/lib/merriment-bridge";
-import type { ScratchOffer } from "@/app/(events)/merriment-on-main/scratcher-card";
 
 export const runtime = "nodejs";
 export const maxDuration = 25;
@@ -54,7 +53,7 @@ export async function POST(
       const token = request.cookies.get(merrimentCookie)?.value;
       const opened = input.opened;
       if (!validMerrimentToken(token)) return NextResponse.json(null, { status: 404, headers: noCache });
-      if (typeof opened !== "number" || !Number.isInteger(opened) || opened < 0 || opened > 511) {
+      if (typeof opened !== "number" || !Number.isInteger(opened) || opened < 0 || opened > 4095) {
         return NextResponse.json(null, { status: 400, headers: noCache });
       }
       const offer = await merrimentBridge<ScratchOffer>({ action: "offer", token, opened });

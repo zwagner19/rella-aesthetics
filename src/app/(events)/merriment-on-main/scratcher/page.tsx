@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { merrimentPath } from "@/lib/merriment";
+import { merrimentPath, validScratchBoard } from "@/lib/merriment";
 import { MerrimentBridgeError, merrimentBridge, merrimentCookie, validMerrimentToken, type MerrimentCard } from "@/lib/merriment-bridge";
 import ScratcherCard from "../scratcher-card";
 import styles from "../scratcher.module.css";
@@ -19,6 +19,7 @@ export default async function ScratcherPage() {
   let card: MerrimentCard;
   try {
     card = await merrimentBridge<MerrimentCard>({ action: "card", token });
+    if (!validScratchBoard(card?.board) || !Number.isFinite(card.serverTime)) throw new MerrimentBridgeError(503);
   } catch (error) {
     if (error instanceof MerrimentBridgeError && error.status === 404) redirect(`${merrimentPath}#enter`);
     return (

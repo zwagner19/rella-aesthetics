@@ -2,19 +2,8 @@
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import Image from "next/image";
-import { merrimentPath } from "@/lib/merriment";
+import { merrimentPath, scratchMatches, scratchSymbols, type ScratchBoard, type ScratchOffer, type ScratchSymbol } from "@/lib/merriment";
 import styles from "./scratcher.module.css";
-
-const symbols = {
-  diamond: { mark: "◈", label: "Diamond" },
-  star: { mark: "✦", label: "Star" },
-  dots: { mark: "⠿", label: "Dots" },
-  leaf: { mark: "❧", label: "Leaf" },
-} as const;
-
-export type ScratchSymbol = keyof typeof symbols;
-export type ScratchBoard = { tiles: ScratchSymbol[]; match: ScratchSymbol };
-export type ScratchOffer = { expiresAt: number; code: string };
 
 const pacificDate = new Intl.DateTimeFormat("en-US", {
   timeZone: "America/Los_Angeles",
@@ -56,7 +45,7 @@ function FoilBox({ index, symbol, open, matched, locked, onOpen }: {
     context.font = "42px Georgia, serif";
     context.textAlign = "center";
     context.textBaseline = "middle";
-    context.fillText(String(index + 1), width / 2, height / 2 + 2);
+    context.fillText("r", width / 2, height / 2 + 2);
     canvas.dataset.painted = "true";
   }
 
@@ -81,8 +70,9 @@ function FoilBox({ index, symbol, open, matched, locked, onOpen }: {
     stroke.current = { pointer: event.pointerId, x, y };
   }
 
-  const face = symbols[symbol];
-  const boxLabel = open ? `Box ${index + 1}, ${face.label}${matched ? ", match" : ""}` : `Scratch box ${index + 1}`;
+  const face = scratchSymbols[symbol];
+  const tileLabel = symbol === "heart" ? face.label : `25% off ${face.label}`;
+  const boxLabel = open ? `Box ${index + 1}, ${tileLabel}${matched ? ", match" : ""}` : `Scratch box ${index + 1}`;
   return (
     <button
       type="button"
@@ -97,7 +87,7 @@ function FoilBox({ index, symbol, open, matched, locked, onOpen }: {
         stroke.current = {
           pointer: event.pointerId,
           x: (event.clientX - area.left) * 180 / area.width,
-          y: (event.clientY - area.top) * 135 / area.height,
+          y: (event.clientY - area.top) * 180 / area.height,
         };
         event.currentTarget.setPointerCapture(event.pointerId);
         erase(event);
@@ -114,9 +104,13 @@ function FoilBox({ index, symbol, open, matched, locked, onOpen }: {
         paint();
       }}
     >
-      <span aria-hidden="true">{face.mark}</span>
-      <canvas ref={foil} width={180} height={135} aria-hidden="true" hidden={open} />
-      {!open && <span className={styles.fallbackFoil} aria-hidden="true">{index + 1}</span>}
+      <span className={styles.face} aria-hidden="true">
+        <span className={styles.symbol}>{face.mark}</span>
+        {symbol !== "heart" && <strong>25% off</strong>}
+        <span className={styles.tileLabel}>{face.label}</span>
+      </span>
+      <canvas ref={foil} width={180} height={180} aria-hidden="true" hidden={open} />
+      {!open && <span className={styles.fallbackFoil} aria-hidden="true">r</span>}
     </button>
   );
 }
@@ -137,19 +131,19 @@ export default function ScratcherCard({ board, cardId, initialOffer, initialTime
   const pending = useRef(false);
   const revealed = useRef(0);
   const resultHeading = useRef<HTMLHeadingElement>(null);
-  const matchCount = board.tiles.filter((symbol, index) => symbol === board.match && (opened & (1 << index))).length;
+  const matchCount = scratchMatches(board, opened);
 
   useEffect(() => {
     try {
       const saved = Number(localStorage.getItem(storageKey));
-      if (Number.isInteger(saved) && saved >= 0 && saved <= 511) {
+      if (Number.isInteger(saved) && saved >= 0 && saved < 2 ** board.tiles.length) {
         revealed.current = saved;
         setOpened(saved);
       }
     } catch {
       // Scratching remains available when browser storage is disabled.
     }
-  }, [storageKey]);
+  }, [storageKey, board.tiles.length]);
 
   useEffect(() => {
     if (!offer) return;
@@ -188,7 +182,7 @@ export default function ScratcherCard({ board, cardId, initialOffer, initialTime
     revealed.current = next;
     setOpened(next);
     try { localStorage.setItem(storageKey, String(next)); } catch { /* The board still plays. */ }
-    if (board.tiles.every((symbol, position) => symbol !== board.match || (next & (1 << position)))) {
+    if (scratchMatches(board, next) >= 3) {
       void unlock(next);
     }
   }
@@ -211,49 +205,54 @@ export default function ScratcherCard({ board, cardId, initialOffer, initialTime
               <h1 ref={resultHeading} tabIndex={-1}>
                 {seconds ? <>You unlocked <em>25% off.</em></> : <>Your offer <em>expired.</em></>}
               </h1>
-              {seconds > 0 && (
-                <>
-                  <p className={styles.hint}>Book within 24 hours to use this offer.</p>
-                  <div className={styles.deadline}>
-                    <p className={styles.eyebrow}>Time left to book</p>
-                    <p role="timer" className={styles.clock}>{time}</p>
-                    <p className={styles.hint}>Book by {pacificDate.format(offer.expiresAt)}</p>
-                  </div>
-                  <a className={styles.action} href={bookingHref}>Call to book</a>
-                  <p className={styles.hint}>Share this code when you book.</p>
-                  <p className={styles.code}>{offer.code}</p>
-                </>
-              )}
             </>
           ) : (
             <>
-              <p className={styles.eyebrow}>Entry received</p>
+              <p className={styles.eyebrow}>Your Rella bonus</p>
               <h1>Match <em>three.</em></h1>
-              <p className={styles.hint}>Scratch or tap boxes until three symbols match.</p>
-              <div className={styles.board} role="group" aria-label="Nine scratch boxes">
-                {board.tiles.map((symbol, index) => (
-                  <FoilBox
-                    key={index}
-                    index={index}
-                    symbol={symbol}
-                    open={Boolean(opened & (1 << index))}
-                    matched={symbol === board.match}
-                    locked={saving || matchCount === 3}
-                    onOpen={() => scratch(index)}
-                  />
-                ))}
-              </div>
-              <p className={styles.progress} role="status">{matchCount} of 3 matches</p>
-              {saving && <p className={styles.hint} role="status">Unlocking your offer…</p>}
-              {matchCount === 3 && !saving && (
-                <>
-                  {error && <p className={styles.hint} role="alert">Your offer couldn’t load. Try again to unlock it.</p>}
-                  <button className={styles.action} type="button" onClick={() => void unlock(opened)}>
-                    Unlock 25% off
-                  </button>
-                </>
-              )}
+              <p className={styles.hint}>Scratch or tap to match three of the same offer.</p>
             </>
+          )}
+          <div className={styles.board} role="group" aria-label={`${board.tiles.length} scratch squares`}>
+            {board.tiles.map((symbol, index) => (
+              <FoilBox
+                key={index}
+                index={index}
+                symbol={symbol}
+                open={Boolean(offer) || Boolean(opened & (1 << index))}
+                matched={symbol === board.match}
+                locked={Boolean(offer) || saving || matchCount >= 3}
+                onOpen={() => scratch(index)}
+              />
+            ))}
+          </div>
+          <p className={styles.progress} role="status">
+            {offer ? (seconds ? "Bonus unlocked" : "Booking window ended") : `${Math.min(3, matchCount)} of 3 matches`}
+          </p>
+          <p className={styles.disclosure}>
+            Your 25% bonus is guaranteed. Your entry determines the offer.
+          </p>
+          {saving && <p className={styles.hint} role="status">Unlocking your offer…</p>}
+          {!offer && matchCount >= 3 && !saving && (
+            <>
+              {error && <p className={styles.hint} role="alert">Your offer couldn’t load. Try again to unlock it.</p>}
+              <button className={styles.action} type="button" onClick={() => void unlock(opened)}>
+                Unlock 25% off
+              </button>
+            </>
+          )}
+          {offer && seconds > 0 && (
+            <div className={styles.offer}>
+              <p className={styles.hint}>Book within 24 hours to use this offer.</p>
+              <div className={styles.deadline}>
+                <p className={styles.eyebrow}>Time left to book</p>
+                <p role="timer" className={styles.clock}>{time}</p>
+                <p className={styles.hint}>Book by {pacificDate.format(offer.expiresAt)}</p>
+              </div>
+              <a className={styles.action} href={bookingHref}>Call to book</a>
+              <p className={styles.hint}>Share this code when you book.</p>
+              <p className={styles.code}>{offer.code}</p>
+            </div>
           )}
         </div>
       </section>

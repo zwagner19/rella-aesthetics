@@ -69,6 +69,20 @@ describe("Merriment entry and offer boundary", () => {
     expect(await response.json()).toEqual(offer);
   });
 
+  it("accepts the highest three squares of a twelve-square card", async () => {
+    const offer = { code: "R25-0123456789ABCDEF", expiresAt: 1796259600000 };
+    bridge.mockResolvedValueOnce(offer);
+    const response = await request("offer", { opened: 3584 }, { cookie: `${merrimentCookie}=${token}` });
+    expect(response.status).toBe(200);
+    expect(bridge).toHaveBeenCalledWith({ action: "offer", token, opened: 3584 });
+  });
+
+  it("rejects a mask that references a thirteenth square", async () => {
+    const response = await request("offer", { opened: 4096 }, { cookie: `${merrimentCookie}=${token}` });
+    expect(response.status).toBe(400);
+    expect(bridge).not.toHaveBeenCalled();
+  });
+
   it("rejects cross-site requests and requires acknowledgment", async () => {
     expect((await request("entry", { ...entry, token }, { origin: "https://example.invalid" })).status).toBe(403);
     expect((await request("entry", { ...entry, token, rules: false })).status).toBe(400);

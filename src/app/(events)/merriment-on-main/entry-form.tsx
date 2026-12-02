@@ -84,7 +84,7 @@ export default function EntryForm() {
           <input type="checkbox" name="marketing" />
           <span>Optional. Yes, email me Rella Aesthetics news and offers based on my interests. I can unsubscribe anytime. My choice does not affect my entry.</span>
         </label>
-        <p className={styles.note}>After entering, match three symbols to unlock 25% off. Book within 24 hours of unlocking the offer.</p>
+        <p className={styles.note}>Your entry includes a guaranteed 25% bonus for the offer you choose. Match three on your scratch card to unlock it, then book within 24 hours.</p>
         {error && <p className={styles.formError} role="alert">{error}</p>}
         <button className={styles.primary} type="submit">
           {submitting ? "Saving entry…" : "Submit entry"}

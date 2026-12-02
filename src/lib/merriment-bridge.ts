@@ -1,6 +1,5 @@
 import { createHmac } from "node:crypto";
-import { merrimentChoices, type MerrimentEntry } from "./merriment";
-import type { ScratchBoard, ScratchOffer } from "@/app/(events)/merriment-on-main/scratcher-card";
+import { merrimentChoices, type MerrimentEntry, type ScratchBoard, type ScratchOffer } from "./merriment";
 
 export const merrimentCookie = "rella_merriment_entry";
 

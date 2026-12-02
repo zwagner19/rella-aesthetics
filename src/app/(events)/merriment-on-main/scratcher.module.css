@@ -8,7 +8,7 @@
 }
 
 .card {
-  width: min(100%, 420px);
+  width: min(100%, 460px);
   overflow: hidden;
   border: 1px solid #e9cfcf;
   border-radius: 25px;
@@ -61,9 +61,9 @@
 
 .board {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(0.4rem, 2vw, 0.65rem);
-  max-width: 330px;
+  max-width: 400px;
   margin: 1rem auto 0.7rem;
 }
 
@@ -71,7 +71,7 @@
   position: relative;
   display: grid;
   min-height: 55px;
-  aspect-ratio: 1.33;
+  aspect-ratio: 1;
   place-items: center;
   overflow: hidden;
   border: 1px solid #e5b8bd;
@@ -83,6 +83,33 @@
 }
 
 .box:enabled { cursor: pointer; }
+
+.face {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 0.18rem;
+  padding: 0.3rem;
+}
+
+.symbol {
+  font: 400 1.3rem/1 Georgia, 'Times New Roman', serif;
+}
+
+.face strong { font: 700 0.83rem/1.05 var(--font-poppins), sans-serif; }
+
+.tileLabel {
+  font: 500 11px/1.2 var(--font-poppins), sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.disclosure {
+  max-width: 34ch;
+  margin: 0.5rem auto 0;
+  color: #5b454e;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
 
 .box[data-match] {
   border-color: #772e44;
@@ -118,6 +145,12 @@
   margin-block: 1.15rem 0.8rem;
 }
 
+.offer {
+  margin-top: 1rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid #e9cfcf;
+}
+
 .clock {
   color: #772e44;
   font-size: 1.8rem;
@@ -146,4 +179,8 @@
   color: #281e22;
   font: 700 0.92rem/1.5 ui-monospace, monospace;
   letter-spacing: 0.04em;
+}
+
+@media (max-width: 420px) {
+  .board { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

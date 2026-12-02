@@ -53,8 +53,8 @@ function doPost(event) {
       if (input.action === "card") {
         return respond_(200, { board, cardId: cardId.slice(16, 40), offer, serverTime: Date.now() });
       }
-      if (input.action !== "offer" || !Number.isInteger(input.opened) || input.opened < 0 || input.opened > 511
-        || !board.tiles.every((symbol, index) => symbol !== board.match || (input.opened & (1 << index)))) {
+      if (input.action !== "offer" || !Number.isInteger(input.opened) || input.opened < 0 || input.opened >= 2 ** board.tiles.length
+        || board.tiles.filter((symbol, index) => symbol === board.match && (input.opened & (1 << index))).length < 3) {
         return respond_(400);
       }
       if (offer) return respond_(200, offer);
@@ -142,7 +142,8 @@ function matches_(response, fields, input) {
 }
 
 function newBoard_(choice) {
-  const tiles = Object.keys(SYMBOLS).flatMap((key) => Array(key === choice ? 3 : 2).fill(SYMBOLS[key]));
+  const tiles = Object.keys(SYMBOLS).flatMap((key) => Array(key === choice ? 4 : 2).fill(SYMBOLS[key]));
+  tiles.push("heart", "heart");
   for (let index = tiles.length - 1; index > 0; index -= 1) {
     const swap = Math.floor(Math.random() * (index + 1));
     [tiles[index], tiles[swap]] = [tiles[swap], tiles[index]];

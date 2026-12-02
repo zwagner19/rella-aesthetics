@@ -10,6 +10,32 @@ export const merrimentChoices = [
 
 export type MerrimentChoice = (typeof merrimentChoices)[number]["value"];
 
+export const scratchSymbols = {
+  star: { mark: "✦", label: "Laser treatment" },
+  dots: { mark: "⠿", label: "SkinPen" },
+  leaf: { mark: "❧", label: "12-week program" },
+  diamond: { mark: "◈", label: "Deluxe HydraFacial" },
+  heart: { mark: "♡", label: "Rella love" },
+} as const;
+
+export type ScratchSymbol = keyof typeof scratchSymbols;
+export type ScratchBoard = { tiles: ScratchSymbol[]; match: Exclude<ScratchSymbol, "heart"> };
+export type ScratchOffer = { expiresAt: number; code: string };
+
+export function scratchMatches(board: ScratchBoard, opened: number) {
+  return board.tiles.filter((symbol, index) => symbol === board.match && (opened & (1 << index))).length;
+}
+
+export function validScratchBoard(board: ScratchBoard) {
+  if (!board || !Array.isArray(board.tiles) || ![9, 12].includes(board.tiles.length)
+    || !["star", "dots", "leaf", "diamond"].includes(board.match)) return false;
+  const expected: Record<ScratchSymbol, number> = {
+    star: 2, dots: 2, leaf: 2, diamond: 2, heart: board.tiles.length === 12 ? 2 : 0,
+  };
+  expected[board.match] = board.tiles.length === 12 ? 4 : 3;
+  return Object.entries(expected).every(([symbol, count]) => board.tiles.filter((tile) => tile === symbol).length === count);
+}
+
 export type MerrimentEntry = {
   name: string;
   email: string;
