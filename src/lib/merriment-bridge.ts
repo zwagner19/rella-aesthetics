@@ -61,7 +61,7 @@ export async function merrimentBridge<T>(input: BridgeRequest): Promise<T> {
     const signal = AbortSignal.timeout(18_000);
     let response = await fetch(config.url, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json; charset=utf-8" },
       body: JSON.stringify({ message, signature }),
       cache: "no-store",
       redirect: "manual",
