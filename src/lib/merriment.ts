@@ -1,6 +1,7 @@
 import type { BookingIntent } from "./booking-routes";
 
 export const merrimentPath = "/merriment-on-main";
+export const merrimentApiPath = "/api/merriment";
 export const merrimentScratcherPath = `${merrimentPath}/scratcher`;
 
 export const merrimentChoices = [

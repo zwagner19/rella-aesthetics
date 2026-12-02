@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type PointerEvent } from "react";
 import Image from "next/image";
 import { BookTrigger } from "@/components/guided-booking/BookTrigger";
 import type { BookingIntent } from "@/lib/booking-routes";
-import { merrimentPath, scratchMatches, scratchSymbols, type ScratchBoard, type ScratchOffer, type ScratchSymbol } from "@/lib/merriment";
+import { merrimentApiPath, scratchMatches, scratchSymbols, type ScratchBoard, type ScratchOffer, type ScratchSymbol } from "@/lib/merriment";
 import styles from "./scratcher.module.css";
 
 const pacificDate = new Intl.DateTimeFormat("en-US", {
@@ -160,7 +160,7 @@ export default function ScratcherCard({ board, cardId, initialOffer, initialTime
     setSaving(true);
     setError(false);
     try {
-      const response = await fetch(`${merrimentPath}/api/offer`, {
+      const response = await fetch(`${merrimentApiPath}/offer`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ opened: mask }),
