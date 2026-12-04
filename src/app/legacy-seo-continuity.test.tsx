@@ -1,5 +1,5 @@
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { Footer } from "@/components/layout/Footer";
 import { Header, navLinks } from "@/components/layout/Header";
 import { MobileNav } from "@/components/layout/MobileNav";
@@ -9,10 +9,10 @@ import GiveawayTermsPage, {
 } from "./(site)/giveaway-terms-and-conditions/page";
 import NapaLocationPage from "./(site)/locations/napa/page";
 import VacavilleLocationPage, {
-  metadata as vacavilleMetadata,
+  generateMetadata as getVacavilleMetadata,
 } from "./(site)/locations/vacaville/page";
 import PaymentPlansPage, {
-  metadata as paymentMetadata,
+  generateMetadata as getPaymentMetadata,
 } from "./(site)/payment-plans/page";
 import TermsPage, { metadata as termsMetadata } from "./(site)/terms/page";
 import { GET as getUpcomingEvents } from "./(site)/upcoming-events/route";
@@ -20,6 +20,8 @@ import LegacyBookingConfirmationPage, {
   metadata as legacyBookingMetadata,
 } from "./(site)/wpbc-booking-received/page";
 import { GET as getLocationsKml } from "./locations.kml/route";
+
+vi.mock("@/lib/website-seo", () => ({ withWebsiteSeo: (_path: string, defaults: unknown) => Promise.resolve(defaults) }));
 
 describe("preserved public records", () => {
   it("keeps legal terms canonical and aligned with the current cancellation policy", () => {
@@ -43,10 +45,10 @@ describe("preserved public records", () => {
     expect(html).toContain("up to 50 units every 3 months");
   });
 
-  it("restores the primary Payment Plans destination and Cherry information", () => {
+  it("restores the primary Payment Plans destination and Cherry information", async () => {
     const html = renderToStaticMarkup(<PaymentPlansPage />);
 
-    expect(paymentMetadata.alternates?.canonical).toBe("/payment-plans");
+    expect((await getPaymentMetadata()).alternates?.canonical).toBe("/payment-plans");
     expect(html).toContain("Payment Plans");
     expect(html).toContain("Cherry Financing");
     expect(html).toContain('id="all"');
@@ -135,7 +137,7 @@ describe("internal SEO navigation", () => {
     expect(footer).not.toContain(">Education<");
   });
 
-  it("lists Napa House offerings without linking to category or city-guide pages", () => {
+  it("links Napa House offerings to the approved local treatment pages", () => {
     const html = renderToStaticMarkup(<NapaLocationPage />);
 
     expect(html).toContain("Injectables");
@@ -148,15 +150,19 @@ describe("internal SEO navigation", () => {
     expect(html).not.toContain('href="/services/lasers"');
     expect(html).not.toContain('href="/services/iv-hydration"');
     expect(html).not.toContain('href="/services/weight-loss"');
-    expect(html).not.toContain('href="/napa/botox"');
-    expect(html).not.toContain('href="/napa/facials"');
+    expect(html).toContain('href="/napa/botox"');
+    expect(html).toContain('href="/napa/facials"');
+    expect(html).toContain('href="/napa/microneedling"');
+    expect(html).toContain('href="/napa/hydrafacial"');
+    expect(html).not.toContain('href="/napa/hydrafacial/"');
+    expect(html).toContain('href="/napa/laser/"');
   });
 
-  it("lists Vacaville care categories without linking to the older city guides", () => {
+  it("links Vacaville care categories to the approved local treatment pages", () => {
     const html = renderToStaticMarkup(<VacavilleLocationPage />);
 
-    expect(html).toContain("Injectables");
-    expect(html).toContain("Skin");
+    expect(html).toContain("Botox &amp; Dysport");
+    expect(html).toContain("Facials");
     expect(html).toContain("Lasers");
     expect(html).toContain("Wellness");
     expect(html).toContain(">Weight<");
@@ -165,19 +171,32 @@ describe("internal SEO navigation", () => {
     expect(html).toContain("Book Vacaville");
 
     for (const slug of [
-      "botox",
-      "chemical-peels",
-      "facials",
-      "filler",
-      "hydrafacial",
-      "laser",
-      "microneedling",
+      "botox", "filler", "facials", "chemical-peels", "laser", "hydrafacial", "microneedling",
     ]) {
-      expect(html).not.toContain(`href="/vacaville/${slug}"`);
+      expect(html).toContain(`href="/vacaville/${slug}"`);
     }
+    expect(html).toContain("Treatments in Vacaville");
+    for (const href of ["/services/lip-filler", "/services/co2-laser", "/services/hormone-peptide-therapy"]) {
+      expect(html).toContain(`href="${href}"`);
+    }
+    expect(html).not.toContain('href="/napa/');
   });
 
-  it("lets the root title template add the brand only once", () => {
-    expect(vacavilleMetadata.title).toBe("Vacaville Med Spa | Hours, Address & Booking");
+  it("links Napa House to every Napa treatment page without Vacaville pages", () => {
+    const html = renderToStaticMarkup(<NapaLocationPage />);
+
+    expect(html).toContain("Treatments at Napa House");
+    for (const href of [
+      "/napa/botox", "/napa/filler/", "/napa/hydrafacial", "/napa/microneedling", "/napa/laser/",
+      "/napa/hyperhidrosis/", "/services/lip-filler", "/napa/chemical-peel", "/services/co2-laser",
+      "/services/hormone-peptide-therapy",
+    ]) {
+      expect(html).toContain(`href="${href}"`);
+    }
+    expect(html).not.toContain('href="/vacaville/');
+  });
+
+  it("lets the root title template add the brand only once", async () => {
+    expect((await getVacavilleMetadata()).title).toBe("Vacaville Med Spa | Hours, Address & Booking");
   });
 });

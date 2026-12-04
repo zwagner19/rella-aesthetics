@@ -147,7 +147,8 @@ export default function NapaBotoxLandingPage() {
           <h2 id="nb-h-expect" className="nb-h2" style={{ marginTop: 10 }}>Subtle, never frozen</h2>
           <p className="nb-lede" style={{ marginTop: 16, maxWidth: "62ch" }}>
             Botox&reg; and Dysport soften the lines your expressions leave behind &mdash; forehead, frown
-            lines, crow&rsquo;s feet &mdash; while keeping every expression. Your provider builds a plan around
+            lines, crow&rsquo;s feet &mdash; while keeping every expression.{" "}
+            <a href="https://experiencerella.com/team" style={{ display: "inline", textDecoration: "underline" }}>Your provider</a>{" "}builds a plan around
             your features, not a trend.
           </p>
           <div className="nb-grid nb-grid--2" style={{ marginTop: 24 }}>
@@ -180,7 +181,8 @@ export default function NapaBotoxLandingPage() {
                 Botox&reg; is {PRICING.botoxPerUnit}/unit and Dysport {PRICING.dysportPerUnit}/unit. With the
                 2026 Tox Membership &mdash; {PRICING.membershipMonthly}/month, a {PRICING.membershipCommitment}{" "}
                 commitment &mdash; Botox is {PRICING.memberBotoxPerUnit}/unit and Dysport{" "}
-                {PRICING.memberDysportPerUnit}/unit. Treatment is priced by the unit at your visit, separately
+                {PRICING.memberDysportPerUnit}/unit. Treatment is{" "}
+                <a href="https://experiencerella.com/blog/botox-cost-napa" style={{ display: "inline", textDecoration: "underline" }}>priced by the unit</a>{" "}at your visit, separately
                 from the booking deposit.
               </p>
             </div>
@@ -295,6 +297,7 @@ export default function NapaBotoxLandingPage() {
               <a href={PUBLIC_LINKS.treatments}>Explore treatments</a>
               <a href={PUBLIC_LINKS.privacy}>Privacy Policy</a>
               <a href={PUBLIC_LINKS.terms}>Terms &amp; Conditions</a>
+              <a href={PUBLIC_LINKS.promotionalTerms}>Promotional Terms &amp; Conditions</a>
               <span style={{ color: "var(--nb-muted)" }}>&copy; 2026 Rella Aesthetics</span>
             </div>
           </div>
