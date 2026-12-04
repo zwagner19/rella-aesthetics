@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import ServicePage from "@/app/(site)/services/[slug]/page";
+import NapaChemicalPeelPage from "@/app/(site)/napa/chemical-peel/page";
 import NapaFacialsPage from "@/app/(site)/napa/facials/page";
+import NapaHydrafacialPage from "@/app/(site)/napa/hydrafacial/page";
 import NapaMicroneedlingPage from "@/app/(site)/napa/microneedling/page";
 import VacavilleChemicalPeelsPage from "@/app/(site)/vacaville/chemical-peels/page";
 import VacavilleFacialsPage from "@/app/(site)/vacaville/facials/page";
@@ -101,6 +103,68 @@ describe("local pages describe the live booking catalog", () => {
     expect(html).toContain('href="/napa/facials"');
     expect(html).toContain('"@type":"FAQPage"');
     expect(html).not.toMatch(/SkinPen|Skin Stylus|\$\d/);
+  });
+
+  it("opens the in-site Napa booking menu at HydraFacial with all three Napa tiers", () => {
+    const html = renderToStaticMarkup(<NapaHydrafacialPage />);
+    const ctas = html.match(/<a[^>]*data-cta="service-booking"[^>]*>/g) ?? [];
+
+    expect(ctas).toHaveLength(2);
+    for (const cta of ctas) {
+      expect(cta).toContain("data-guided-booking");
+      expect(cta).toContain('href="https://book.experiencerella.com/book?location=napa&amp;category=facials"');
+    }
+    expect(
+      mapIntentToTreatmentKey({
+        location: "napa",
+        service: "hydrafacial",
+        treatments: [{ key: "napa/hydrafacial" } as GuidedTreatment],
+      }),
+    ).toBe("napa/hydrafacial");
+    for (const tier of ["Signature", "Deluxe", "Platinum"]) {
+      expect(html).toContain(`${tier} HydraFacial`);
+    }
+    expect(html).toContain("HydraFacial at Napa House");
+    expect(html).toContain("1541 3rd St");
+    expect(html).toContain('href="/locations/napa"');
+    expect(html).toContain('href="/napa/facials"');
+    expect(html).toContain('"@type":"FAQPage"');
+    expect(html).toContain('"@type":"Service"');
+    expect(html).not.toContain("Vacaville");
+    // No Napa-specific HydraFacial prices are verified in the repo.
+    expect(html).not.toMatch(/\$\d/);
+  });
+
+  it("lists only the repo-confirmed Napa peels and books them in-site at Napa", () => {
+    const html = renderToStaticMarkup(<NapaChemicalPeelPage />);
+
+    expect(html).toContain("Chemical Peels in Downtown Napa");
+    for (const peel of ["MicroPeel Sensitive", "MicroPeel Plus 30", "Universal Peel"]) {
+      expect(html).toContain(`Book ${peel}`);
+    }
+    expect(html).toContain("Natalie Molina");
+    expect(html).not.toMatch(/VI Peel|TCA|Jessner|Vacaville|\$\d|90-minute/);
+    expect(html).toContain(
+      'href="https://book.experiencerella.com/book?location=napa"',
+    );
+    expect(mapIntentToTreatmentKey({ location: "napa", treatments: [{ key: "napa/universal-peel" } as GuidedTreatment] })).toBeNull();
+    const ctas = html.match(/<a[^>]*data-cta="service-booking"[^>]*>/g) ?? [];
+    expect(ctas).toHaveLength(5);
+    for (const cta of ctas) expect(cta).toContain("data-guided-booking");
+    expect(html).toContain('href="/locations/napa"');
+    expect(html).toContain('href="/services/chemical-peels"');
+    expect(html).toContain('"@type":"FAQPage"');
+    expect(html).toContain('"@id":"https://experiencerella.com/napa/chemical-peel#service"');
+    expect(html).toContain('"@type":"OfferCatalog"');
+    expect(
+      mapIntentToTreatmentKey({
+        location: "napa",
+        napaDirectTreatment: "micropeel-plus-30",
+        treatments: [
+          { key: "napa/x", locationSlug: "napa", onlineHandoff: true, category: "Peels", displayName: "MicroPeel Plus 30" } as GuidedTreatment,
+        ],
+      }),
+    ).toBe("napa/x");
   });
 
   it("includes Deluxe and Platinum in Vacaville facial discovery", () => {

@@ -123,7 +123,7 @@ export function NapaHousePage() {
             what fits, and what can wait. Treatment follows that clarity —
             unhurried, in rooms that still feel like a house. Explore our{" "}
             <a
-              href="/napa/hydrafacial/"
+              href="/napa/hydrafacial"
               className="underline underline-offset-4 hover:underline focus-visible:underline"
             >
               Napa HydraFacial options

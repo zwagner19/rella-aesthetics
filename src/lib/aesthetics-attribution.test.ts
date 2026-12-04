@@ -443,7 +443,7 @@ describe("consent-safe aesthetics capture", () => {
 
   it.each([
     ["/", "unknown"], ["/services", "unknown"], ["/contact", "unknown"],
-    ["/services/microneedling", "unknown"], ["/napa/facials", "napa"],
+    ["/services/microneedling", "unknown"], ["/napa/facials", "napa"], ["/napa/chemical-peel", "napa"],
     ["/locations/napa", "napa"], ["/vacaville/facials", "vacaville"],
     ["/locations/vacaville", "vacaville"],
   ])("captures only bounded IDs with truthful acquisition clinic at %s", async (path, location) => {

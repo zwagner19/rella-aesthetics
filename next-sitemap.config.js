@@ -10,10 +10,11 @@ const publicRoutes = [
   "/membership",
   "/napa/botox",
   "/napa/filler/",
-  "/napa/hydrafacial/",
   "/napa/hyperhidrosis/",
   "/napa/laser/",
+  "/napa/chemical-peel",
   "/napa/facials",
+  "/napa/hydrafacial",
   "/napa/microneedling",
   "/payment-plans",
   "/privacy-policy",
@@ -87,12 +88,11 @@ module.exports = {
     additionalSitemaps: [],
   },
   transform: async (config, path) => {
-    // These four treatment pages still belong to WordPress, whose canonical URLs
+    // These three treatment pages still belong to WordPress, whose canonical URLs
     // retain their slash. Normalize build-discovered Next routes to that same
     // public URL, without changing slashless URLs for the new site.
     const wordpressPath = [
-      "/napa/filler", "/napa/hydrafacial",
-      "/napa/hyperhidrosis", "/napa/laser",
+      "/napa/filler", "/napa/hyperhidrosis", "/napa/laser",
     ].includes(path.replace(/\/$/, ""));
     const canonicalPath = wordpressPath ? `${path.replace(/\/$/, "")}/` : path;
     const priorityMap = {
@@ -101,7 +101,9 @@ module.exports = {
       "/locations/napa": 0.9,
       "/locations/vacaville": 0.9,
       "/napa/botox": 0.9,
+      "/napa/chemical-peel": 0.9,
       "/napa/facials": 0.9,
+      "/napa/hydrafacial": 0.9,
       "/napa/microneedling": 0.9,
       "/vacaville/botox": 0.9,
       "/vacaville/filler": 0.9,
