@@ -23,7 +23,7 @@ describe("EditorialTreatmentPage propagation", () => {
       ["facials", "/vacaville/facials", "Vacaville"],
       ["facials", "/napa/facials", "Napa House"],
       ["hydrafacial", "/vacaville/hydrafacial", "Vacaville"],
-      ["hydrafacial", "/napa/hydrafacial/", "Napa House"],
+      ["hydrafacial", "/napa/hydrafacial", "Napa House"],
       ["laser-treatments", "/vacaville/laser", "Vacaville"],
       ["laser-treatments", "/napa/laser/", "Napa House"],
       ["microneedling", "/vacaville/microneedling", "Vacaville"],

@@ -153,6 +153,8 @@ describe("internal SEO navigation", () => {
     expect(html).toContain('href="/napa/botox"');
     expect(html).toContain('href="/napa/facials"');
     expect(html).toContain('href="/napa/microneedling"');
+    expect(html).toContain('href="/napa/hydrafacial"');
+    expect(html).not.toContain('href="/napa/hydrafacial/"');
     expect(html).toContain('href="/napa/laser/"');
   });
 

@@ -8,7 +8,7 @@ import { locations } from "@/lib/data";
 const localTreatmentPages: Record<string, Partial<Record<BookingLocation, string>>> = {
   "chemical-peels": { vacaville: "/vacaville/chemical-peels", napa: "/napa/chemical-peel" },
   facials: { vacaville: "/vacaville/facials", napa: "/napa/facials" },
-  hydrafacial: { vacaville: "/vacaville/hydrafacial" },
+  hydrafacial: { vacaville: "/vacaville/hydrafacial", napa: "/napa/hydrafacial" },
   "laser-treatments": { vacaville: "/vacaville/laser" },
   microneedling: { vacaville: "/vacaville/microneedling", napa: "/napa/microneedling" },
 };
@@ -16,7 +16,6 @@ const localTreatmentPages: Record<string, Partial<Record<BookingLocation, string
 // These open the in-site booking menu instead, preselecting the service.
 const guidedLocationBooking = new Set(["napa/microneedling"]);
 const wordpressNapaTreatmentPages: Record<string, string> = {
-  hydrafacial: "/napa/hydrafacial/",
   "laser-treatments": "/napa/laser/",
 };
 
