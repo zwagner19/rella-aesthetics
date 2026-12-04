@@ -2,12 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   napaHouseCategories,
+  napaHouseTreatmentLinks,
   napaHouseIdentity,
   napaHousePeople,
   napaHousePractical,
   napaHouseVisuals,
 } from "@/content/napa-house";
 import { NapaHouseBookCta } from "./NapaHouseBookCta";
+import { LocationTreatmentLinks } from "@/components/location/LocationTreatmentLinks";
 
 /**
  * Napa House PLACE page — hospitality × beauty editorial × Rella.
@@ -163,6 +165,13 @@ export function NapaHousePage() {
           </ul>
         </div>
       </section>
+
+      <LocationTreatmentLinks
+        id="napa-treatments-heading"
+        eyebrow="Treatment guides"
+        heading="Treatments at Napa House"
+        links={napaHouseTreatmentLinks}
+      />
 
       {/* 5. People — Wagner, Warda, Devyn equal weight */}
       <section

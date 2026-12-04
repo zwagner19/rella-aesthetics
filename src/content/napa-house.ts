@@ -32,7 +32,7 @@ export const napaHouseCategories = [
   { label: "Skin", href: "/napa/facials", ariaLabel: "Skin: Facials in Napa" },
   { label: "Microneedling", href: "/napa/microneedling", ariaLabel: "Microneedling in Napa" },
   { label: "Lasers", href: "/napa/laser/", ariaLabel: "Lasers: Laser treatments in Napa" },
-  { label: "Wellness" },
+  { label: "Wellness", href: "/services/hormone-peptide-therapy", ariaLabel: "Wellness: hormone and peptide consults in Napa" },
   { label: "Weight" },
 ] as const;
 
@@ -103,3 +103,20 @@ export const napaHouseVisuals = {
     nativeHeight: 1020,
   },
 } as const;
+
+/**
+ * Treatment pages for care offered at Napa House, linked from /locations/napa.
+ * Only treatments the repo confirms for Napa; notes are written for Napa only.
+ */
+export const napaHouseTreatmentLinks = [
+  { label: "Botox & Dysport", href: "/napa/botox", note: "Wrinkle relaxers at Napa House, planned in a consult with an injector." },
+  { label: "Dermal filler", href: "/napa/filler/", note: "Filler planned around facial balance after an injector consult." },
+  { label: "Lip filler", href: "/services/lip-filler", note: "Lip consults that start small, with swelling and aftercare explained." },
+  { label: "HydraFacial", href: "/napa/hydrafacial", note: "Signature, Deluxe and Platinum tiers in Napa's facial menu." },
+  { label: "Microneedling", href: "/napa/microneedling", note: "Standard and RF microneedling, chosen after a skin consult." },
+  { label: "Chemical peels", href: "/napa/chemical-peel", note: "MicroPeel Sensitive, MicroPeel Plus 30 and Universal Peel with our esthetician." },
+  { label: "CO2 laser & CoolPeel", href: "/services/co2-laser", note: "Resurfacing at Napa House, starting with a laser consult to set depth." },
+  { label: "Laser treatments", href: "/napa/laser/", note: "Laser and light-based options at Napa House, starting with a consult." },
+  { label: "Hyperhidrosis", href: "/napa/hyperhidrosis/", note: "Care for excessive sweating, reviewed with a provider at Napa House." },
+  { label: "Hormone & peptide therapy", href: "/services/hormone-peptide-therapy", note: "Wellness consults with Warda Harchaoui, PA-C, under physician supervision." },
+] as const;

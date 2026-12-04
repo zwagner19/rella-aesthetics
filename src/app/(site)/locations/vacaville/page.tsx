@@ -5,6 +5,7 @@ import Link from "next/link";
 import { BookTrigger } from "@/components/guided-booking/BookTrigger";
 import { locations } from "@/lib/data";
 import { localBusinessSchema } from "@/lib/schemas";
+import { LocationTreatmentLinks } from "@/components/location/LocationTreatmentLinks";
 
 const defaultMetadata: Metadata = {
   title: "Vacaville Med Spa | Hours, Address & Booking",
@@ -21,8 +22,21 @@ const categories = [
   { label: "Facials", href: "/vacaville/facials", ariaLabel: "Facials in Vacaville" },
   { label: "Chemical Peels", href: "/vacaville/chemical-peels", ariaLabel: "Chemical peels in Vacaville" },
   { label: "Lasers", href: "/vacaville/laser", ariaLabel: "Lasers: Laser treatments in Vacaville" },
-  { label: "Wellness" },
+  { label: "Wellness", href: "/services/hormone-peptide-therapy", ariaLabel: "Wellness: hormone and peptide consults in Vacaville" },
   { label: "Weight" },
+] as const;
+
+/** Treatment pages for care offered in Vacaville; notes written for Vacaville only. */
+const vacavilleTreatmentLinks = [
+  { label: "Botox & Dysport", href: "/vacaville/botox", note: "Wrinkle relaxers on Main Street, dosed after a face-mapping consult." },
+  { label: "Dermal filler", href: "/vacaville/filler", note: "Filler for cheeks, chin and jawline, planned around facial balance." },
+  { label: "Lip filler", href: "/services/lip-filler", note: "How a lip consult works, starting small and what swelling looks like." },
+  { label: "HydraFacial", href: "/vacaville/hydrafacial", note: "Compare Signature, Deluxe and Platinum before you book." },
+  { label: "Microneedling", href: "/vacaville/microneedling", note: "Collagen-focused microneedling for texture, with recovery explained." },
+  { label: "Chemical peels", href: "/vacaville/chemical-peels", note: "Peel options chosen around your skin and the downtime you can take." },
+  { label: "CO2 laser & CoolPeel", href: "/services/co2-laser", note: "CoolPeel and resurfacing from Vacaville's laser menu, after a consult." },
+  { label: "Laser treatments", href: "/vacaville/laser", note: "IPL and resurfacing, starting with an Initial Laser Consult." },
+  { label: "Hormone & peptide therapy", href: "/services/hormone-peptide-therapy", note: "Wellness consults with Warda Harchaoui, PA-C, under physician supervision." },
 ] as const;
 
 /** Primary Vacaville staff from the verified team directory. */
@@ -216,6 +230,13 @@ export default function VacavillePage() {
           </ul>
         </div>
       </section>
+
+      <LocationTreatmentLinks
+        id="vacaville-treatments-heading"
+        eyebrow="Treatment guides"
+        heading="Treatments in Vacaville"
+        links={vacavilleTreatmentLinks}
+      />
 
       <section
         className="rella-site-reveal bg-ivory py-10 md:py-16"

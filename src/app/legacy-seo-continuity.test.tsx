@@ -170,15 +170,30 @@ describe("internal SEO navigation", () => {
     expect(html).toContain("https://maps.google.com/?q=542+Main+St+Vacaville+CA+95688");
     expect(html).toContain("Book Vacaville");
 
-    for (const slug of ["botox", "filler", "facials", "chemical-peels", "laser"]) {
+    for (const slug of [
+      "botox", "filler", "facials", "chemical-peels", "laser", "hydrafacial", "microneedling",
+    ]) {
       expect(html).toContain(`href="/vacaville/${slug}"`);
     }
-    for (const slug of [
-      "hydrafacial",
-      "microneedling",
-    ]) {
-      expect(html).not.toContain(`href="/vacaville/${slug}"`);
+    expect(html).toContain("Treatments in Vacaville");
+    for (const href of ["/services/lip-filler", "/services/co2-laser", "/services/hormone-peptide-therapy"]) {
+      expect(html).toContain(`href="${href}"`);
     }
+    expect(html).not.toContain('href="/napa/');
+  });
+
+  it("links Napa House to every Napa treatment page without Vacaville pages", () => {
+    const html = renderToStaticMarkup(<NapaLocationPage />);
+
+    expect(html).toContain("Treatments at Napa House");
+    for (const href of [
+      "/napa/botox", "/napa/filler/", "/napa/hydrafacial", "/napa/microneedling", "/napa/laser/",
+      "/napa/hyperhidrosis/", "/services/lip-filler", "/napa/chemical-peel", "/services/co2-laser",
+      "/services/hormone-peptide-therapy",
+    ]) {
+      expect(html).toContain(`href="${href}"`);
+    }
+    expect(html).not.toContain('href="/vacaville/');
   });
 
   it("lets the root title template add the brand only once", async () => {
