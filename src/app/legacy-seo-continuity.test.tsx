@@ -187,8 +187,8 @@ describe("internal SEO navigation", () => {
 
     expect(html).toContain("Treatments at Napa House");
     for (const href of [
-      "/napa/botox", "/napa/filler/", "/napa/hydrafacial/", "/napa/microneedling", "/napa/laser/",
-      "/napa/hyperhidrosis/", "/services/lip-filler", "/services/chemical-peels", "/services/co2-laser",
+      "/napa/botox", "/napa/filler/", "/napa/hydrafacial", "/napa/microneedling", "/napa/laser/",
+      "/napa/hyperhidrosis/", "/services/lip-filler", "/napa/chemical-peel", "/services/co2-laser",
       "/services/hormone-peptide-therapy",
     ]) {
       expect(html).toContain(`href="${href}"`);
