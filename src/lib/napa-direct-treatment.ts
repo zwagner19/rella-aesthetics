@@ -5,6 +5,7 @@ export const NAPA_DIRECT_TREATMENTS = {
   "micropeel-sensitive": { category: "Peels", name: "MicroPeel Sensitive" },
   "micropeel-plus-30": { category: "Peels", name: "MicroPeel Plus 30" },
   "universal-peel": { category: "Peels", name: "Universal Peel" },
+  "lab-draw": { category: "Wellness Program", name: "Lab Draw" },
 } as const;
 
 export type NapaDirectTreatment = keyof typeof NAPA_DIRECT_TREATMENTS;
