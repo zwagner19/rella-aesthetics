@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { ContactForm } from "@/app/(site)/contact/ContactForm";
 import { CONTACT_INTENTS } from "@/lib/contact-intents";
 import { withWebsiteSeo } from "@/lib/website-seo";
+import { treatmentServiceSchema } from "@/lib/schemas";
 
 /**
  * Hormone & peptide wellness consult page.
@@ -121,10 +122,24 @@ const FAQS = [
 const headingClass =
   "break-words text-[clamp(1.75rem,8.5vw,1.875rem)] font-bold uppercase tracking-[0.035em] sm:text-3xl sm:tracking-[0.06em] md:text-5xl";
 
+const SERVICE_SCHEMA = treatmentServiceSchema({
+  slug: "hormone-peptide-therapy",
+  title: "Hormone and peptide therapy",
+  metaDescription:
+    "Hormone and peptide wellness consults with Warda Harchaoui, PA-C, under physician supervision at Rella Aesthetics in Vacaville and Napa. Treatment is prescribed only after an evaluation.",
+  image: "/images/team/warda-harchaoui.jpg",
+});
+
 export default function HormonePeptideTherapyPage() {
   return (
     <>
       <FaqSchema items={FAQS} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(SERVICE_SCHEMA).replace(/</g, "\\u003c"),
+        }}
+      />
 
       {/* Hero: one primary action (the consult form) and one call option. */}
       <section className="bg-white py-16 md:py-24">
