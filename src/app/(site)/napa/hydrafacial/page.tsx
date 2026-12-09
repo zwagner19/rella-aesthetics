@@ -41,21 +41,22 @@ const defaultMetadata: Metadata = {
   },
 };
 
+// Napa-specific approval and catalog evidence: docs/napa-hydrafacial-approved-facts.md.
 const tiers = [
   {
     name: "Signature",
-    timing: "45 minutes",
+    timing: "$240 · 45 minutes",
     body: "The core HydraFacial sequence: cleanse, exfoliate, extract and hydrate. Listed in Napa's live facial menu.",
   },
   {
     name: "Deluxe",
-    timing: "45 minutes",
-    body: "A second HydraFacial tier in Napa's live menu. Compare its included steps with Signature before choosing.",
+    timing: "$300 · 45 minutes",
+    body: "Signature's cleanse, exfoliate, extract and hydrate steps, plus personalized boosters and LED light therapy.",
   },
   {
     name: "Platinum",
-    timing: "Timing shown in the live menu",
-    body: "A third HydraFacial tier in Napa's live menu. Review its included steps and appointment length before you book.",
+    timing: "$390 · 75 minutes",
+    body: "Deluxe's features, including personalized boosters and LED light therapy, plus lymphatic drainage.",
   },
 ] as const;
 
@@ -87,19 +88,19 @@ const bringToVisit = [
 
 const faqs = [
   {
-    question: "Which HydraFacial tiers does Rella's Napa House offer?",
+    question: "What is the difference between Signature, Deluxe and Platinum?",
     answer:
-      "Napa House offers Signature, Deluxe and Platinum HydraFacial. Each tier is listed in Napa's live booking menu, where you can review what is included and current availability.",
+      "Signature cleanses, exfoliates, extracts and hydrates. Deluxe adds personalized boosters and LED light therapy. Platinum includes those features and lymphatic drainage. At standard Napa prices, Deluxe is $60 more than Signature and Platinum is $90 more than Deluxe. Natalie can help you choose an option based on your skin, goals and other treatments. Ask which optional add-ons, if any, would cost extra.",
   },
   {
     question: "How much is a HydraFacial in Napa?",
     answer:
-      "The price depends on the tier you choose. The live Napa booking menu shows the current details for each tier, and the team confirms your total before treatment.",
+      "Standard Napa prices are $240 for Signature, $300 for Deluxe and $390 for Platinum. Your provider will confirm your tier and any optional add-on costs before treatment.",
   },
   {
     question: "How long is a HydraFacial appointment at Napa House?",
     answer:
-      "Signature and Deluxe are listed as 45-minute services in Napa's menu. Check the Platinum listing in the live menu for its current appointment length.",
+      "The listed service times are 45 minutes for Signature and Deluxe, and 75 minutes for Platinum. These are service durations, not a guarantee of your total time at the clinic. Ask the team how much time to allow for your visit.",
   },
   {
     question: "Can I get a HydraFacial before a wedding or event in Napa?",
@@ -175,7 +176,7 @@ export default function NapaHydraFacialPage() {
               HydraFacial at Napa House
             </h1>
             <p className="mb-8 max-w-[650px] text-lg font-light leading-relaxed text-silver-dark md:text-xl">
-              Signature, Deluxe and Platinum HydraFacial on 3rd Street in downtown Napa. Pick the tier that fits your skin and your week, with a licensed professional to help you choose.
+              Signature, Deluxe and Platinum HydraFacial on 3rd Street in downtown Napa. Pick the tier that fits your skin and your week, with <Link href="/team#team-location-napa" className="underline underline-offset-4">Natalie</Link>, Napa&apos;s esthetician, to help you choose.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
               <BookTrigger intent={BOOKING_INTENT} data-cta="service-booking" className={`${CTA_CLASS} whitespace-nowrap`}>
