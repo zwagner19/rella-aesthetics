@@ -131,8 +131,10 @@ describe("local pages describe the live booking catalog", () => {
     expect(html).toContain('"@type":"FAQPage"');
     expect(html).toContain('"@type":"Service"');
     expect(html).not.toContain("Vacaville");
-    // No Napa-specific HydraFacial prices are verified in the repo.
-    expect(html).not.toMatch(/\$\d/);
+    // Napa approval/catalog evidence is recorded in docs/napa-hydrafacial-approved-facts.md.
+    for (const price of ["$240", "$300", "$390"]) {
+      expect(html).toContain(price);
+    }
   });
 
   it("lists only the repo-confirmed Napa peels and books them in-site at Napa", () => {
