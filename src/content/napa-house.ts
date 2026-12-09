@@ -32,7 +32,7 @@ export const napaHouseCategories = [
   { label: "Skin", href: "/napa/facials", ariaLabel: "Skin: Facials in Napa" },
   { label: "Microneedling", href: "/napa/microneedling", ariaLabel: "Microneedling in Napa" },
   { label: "Lasers", href: "/napa/laser/", ariaLabel: "Lasers: Laser treatments in Napa" },
-  { label: "Wellness", href: "/services/hormone-peptide-therapy", ariaLabel: "Wellness: hormone and peptide consults in Napa" },
+  { label: "Wellness" },
   { label: "Weight" },
 ] as const;
 
@@ -118,5 +118,4 @@ export const napaHouseTreatmentLinks = [
   { label: "CO2 laser & CoolPeel", href: "/services/co2-laser", note: "Resurfacing at Napa House, starting with a laser consult to set depth." },
   { label: "Laser treatments", href: "/napa/laser/", note: "Laser and light-based options at Napa House, starting with a consult." },
   { label: "Hyperhidrosis", href: "/napa/hyperhidrosis/", note: "Care for excessive sweating, reviewed with a provider at Napa House." },
-  { label: "Hormone & peptide therapy", href: "/services/hormone-peptide-therapy", note: "Wellness consults with Warda Harchaoui, PA-C, under physician supervision." },
 ] as const;

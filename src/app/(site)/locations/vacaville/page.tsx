@@ -22,7 +22,7 @@ const categories = [
   { label: "Facials", href: "/vacaville/facials", ariaLabel: "Facials in Vacaville" },
   { label: "Chemical Peels", href: "/vacaville/chemical-peels", ariaLabel: "Chemical peels in Vacaville" },
   { label: "Lasers", href: "/vacaville/laser", ariaLabel: "Lasers: Laser treatments in Vacaville" },
-  { label: "Wellness", href: "/services/hormone-peptide-therapy", ariaLabel: "Wellness: hormone and peptide consults in Vacaville" },
+  { label: "Wellness" },
   { label: "Weight" },
 ] as const;
 
@@ -36,7 +36,6 @@ const vacavilleTreatmentLinks = [
   { label: "Chemical peels", href: "/vacaville/chemical-peels", note: "Peel options chosen around your skin and the downtime you can take." },
   { label: "CO2 laser & CoolPeel", href: "/services/co2-laser", note: "CoolPeel and resurfacing from Vacaville's laser menu, after a consult." },
   { label: "Laser treatments", href: "/vacaville/laser", note: "IPL and resurfacing, starting with an Initial Laser Consult." },
-  { label: "Hormone & peptide therapy", href: "/services/hormone-peptide-therapy", note: "Wellness consults with Warda Harchaoui, PA-C, under physician supervision." },
 ] as const;
 
 /** Primary Vacaville staff from the verified team directory. */
