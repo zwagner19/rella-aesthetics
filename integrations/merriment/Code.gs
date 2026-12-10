@@ -3,17 +3,20 @@
 // as script properties. The offer sheet must be private to event staff.
 const OFFER_WINDOW_MS = 24 * 60 * 60 * 1000;
 const SYMBOLS = {
+  dysport: "syringe",
   laser: "star",
   microneedling: "dots",
   "weight-loss": "leaf",
   hydrafacial: "diamond",
 };
 const CHOICES = {
+  dysport: "DYSPORT",
   laser: "LASER",
   microneedling: "MICRONEEDLING",
   "weight-loss": "WEIGHT LOSS",
   hydrafacial: "HYDRAFACIAL",
 };
+const ACTIVE_CHOICES = ["dysport", "microneedling"];
 const FORM_ITEMS = {
   name: 1302857277,
   email: 1803095010,
@@ -77,6 +80,7 @@ function submit_(props, property, secret, input, entry) {
   const fingerprint = sign_(JSON.stringify(input), secret);
   if (entry && entry.fingerprint !== fingerprint) return respond_(409);
   if (entry && entry.responseId) return respond_(200, { accepted: true });
+  if (!ACTIVE_CHOICES.includes(input.choice)) return respond_(400);
   const form = FormApp.openById(props.getProperty("MERRIMENT_FORM_ID"));
   const formFields = formFields_(form, input.choice);
   let responseId;
@@ -145,7 +149,9 @@ function matches_(response, fields, input) {
 }
 
 function newBoard_(choice) {
-  const tiles = Object.keys(SYMBOLS).flatMap((key) => Array(key === choice ? 3 : 2).fill(SYMBOLS[key]));
+  if (!ACTIVE_CHOICES.includes(choice)) throw new Error("Inactive giveaway choice");
+  const tiles = ACTIVE_CHOICES.flatMap((key) => Array(key === choice ? 3 : 2).fill(SYMBOLS[key]));
+  tiles.push("heart", "heart", "heart", "heart");
   for (let index = tiles.length - 1; index > 0; index -= 1) {
     const swap = Math.floor(Math.random() * (index + 1));
     [tiles[index], tiles[swap]] = [tiles[swap], tiles[index]];
@@ -173,7 +179,7 @@ function readOffer_(sheet, code) {
 function prepareOfferLog() {
   const props = PropertiesService.getScriptProperties();
   const form = FormApp.openById(props.getProperty("MERRIMENT_FORM_ID"));
-  Object.keys(CHOICES).forEach((key) => formFields_(form, key));
+  ACTIVE_CHOICES.forEach((key) => formFields_(form, key));
   const book = SpreadsheetApp.openById(props.getProperty("MERRIMENT_OFFER_SHEET_ID"));
   const sheet = book.getSheetByName(LOG_TAB) || book.insertSheet(LOG_TAB);
   if (sheet.getLastRow() !== 0) return;
@@ -186,7 +192,7 @@ function prepareOfferLog() {
 function authorizeRellaGiveaway() {
   const props = PropertiesService.getScriptProperties();
   const form = FormApp.openById("1l5wq1a5GM4cFZ5F7zvHi5ONMrynosdr113Aqm2IqYn0");
-  Object.keys(CHOICES).forEach((key) => formFields_(form, key));
+  ACTIVE_CHOICES.forEach((key) => formFields_(form, key));
   props.setProperty("MERRIMENT_FORM_ID", form.getId());
   if (!props.getProperty("MERRIMENT_OFFER_SHEET_ID")) {
     const book = SpreadsheetApp.create("Merriment on Main 2026 — Private Offer Log");
@@ -213,4 +219,101 @@ function signatureMatches_(expected, received) {
 function respond_(status, data) {
   return ContentService.createTextOutput(JSON.stringify({ status, data }))
     .setMimeType(ContentService.MimeType.JSON);
+}
+
+// Owner-only setup for the December 10 event. Existing responses are retained.
+function updateDecember10Giveaway() {
+  const props = PropertiesService.getScriptProperties();
+  const form = FormApp.openById(props.getProperty("MERRIMENT_FORM_ID"));
+  const choice = form.getItemById(FORM_ITEMS.choice).asMultipleChoiceItem();
+  const previousCount = form.getResponses().length;
+  if (!props.getProperty("RELLA_DEC10_PREVIOUS_CHOICES")) {
+    props.setProperty("RELLA_DEC10_PREVIOUS_CHOICES", JSON.stringify(choice.getChoices().map((option) => option.getValue())));
+    props.setProperty("RELLA_DEC10_PREVIOUS_TITLE", form.getTitle());
+    props.setProperty("RELLA_DEC10_PREVIOUS_DESCRIPTION", form.getDescription());
+  }
+  choice.setChoiceValues(december10Labels_());
+  form.setTitle("Rella Aesthetics | December 10 Holiday Giveaway");
+  form.setDescription([
+    "Thursday, December 10, 2026 — two prizes, eight winners.",
+    "DYSPORT: Six winners receive 150 units of Dysport each.",
+    "SKINPEN MICRONEEDLING: Two winners receive one treatment each, face only.",
+    "Enter on the Rella website to unlock your bonus scratch card: https://experiencerella.com/merriment-on-main",
+    "Choose one prize and enter with your name and email. You can add a phone number for prize contact. Rella uses your information to administer the drawing and notify winners. Ages 18 and older. No purchase necessary. Marketing email is optional. Treatment prizes are subject to consultation and clinical eligibility.",
+    "Promotional terms: https://experiencerella.com/promotional-terms",
+    "Privacy policy: https://experiencerella.com/privacy-policy",
+  ].join("\n\n"));
+  form.setConfirmationMessage("You're entered for tonight's Rella giveaway. Drop your coin in the box for the prize you chose. Rella will contact winners using the information provided.");
+  form.getItemById(FORM_ITEMS.marketing).asCheckboxItem().setRequired(false);
+  form.setAcceptingResponses(true);
+  ACTIVE_CHOICES.forEach((key) => formFields_(form, key));
+  if (form.getResponses().length < previousCount) throw new Error("Response count decreased");
+
+  let destination;
+  try { destination = form.getDestinationId(); } catch { /* Not every form has a response sheet. */ }
+  if (!destination) {
+    destination = props.getProperty("RELLA_DEC10_RESPONSE_SHEET_ID");
+    const book = destination ? SpreadsheetApp.openById(destination)
+      : SpreadsheetApp.create("Rella December 10, 2026 — Giveaway Responses");
+    destination = book.getId();
+    props.setProperty("RELLA_DEC10_RESPONSE_SHEET_ID", destination);
+    book.setSpreadsheetTimeZone("America/Los_Angeles");
+    form.setDestination(FormApp.DestinationType.SPREADSHEET, destination);
+  }
+  props.setProperty("RELLA_DEC10_RESPONSE_SHEET_ID", destination);
+  SpreadsheetApp.flush();
+  refreshDecember10ResponseViews();
+  console.log(JSON.stringify({ formUpdated: true, existingResponsesRetained: true, choices: december10Labels_(),
+    responseSheet: "https://docs.google.com/spreadsheets/d/" + destination + "/edit" }));
+}
+
+function december10Labels_() {
+  return ["DYSPORT — 150 units per winner (6 winners)",
+    "MICRONEEDLING — One SkinPen microneedling treatment, face only (2 winners)"];
+}
+
+function refreshDecember10ResponseViews() {
+  const props = PropertiesService.getScriptProperties();
+  const form = FormApp.openById(props.getProperty("MERRIMENT_FORM_ID"));
+  const book = SpreadsheetApp.openById(props.getProperty("RELLA_DEC10_RESPONSE_SHEET_ID"));
+  const choiceTitle = form.getItemById(FORM_ITEMS.choice).getTitle();
+  const nameTitle = form.getItemById(FORM_ITEMS.name).getTitle();
+  const raw = book.getSheets().find((sheet) => sheet.getLastColumn() > 0
+    && sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0].includes(choiceTitle)
+    && sheet.getFormUrl());
+  if (!raw) {
+    console.log(JSON.stringify({ responseSheet: book.getUrl(), viewsPending: true }));
+    return;
+  }
+  const headers = raw.getRange(1, 1, 1, raw.getLastColumn()).getValues()[0];
+  const column = (index) => String.fromCharCode(65 + index);
+  const quoted = "'" + raw.getName().replace(/'/g, "''") + "'!";
+  const choices = quoted + column(headers.indexOf(choiceTitle)) + "2:" + column(headers.indexOf(choiceTitle));
+  const names = quoted + column(headers.indexOf(nameTitle)) + "2:" + column(headers.indexOf(nameTitle));
+  if (headers.indexOf(choiceTitle) < 0 || headers.indexOf(nameTitle) < 0 || headers.length > 26) throw new Error("Unexpected response columns");
+  const labels = december10Labels_();
+  const entries = book.getSheetByName("2026-12-10 Entries") || book.insertSheet("2026-12-10 Entries");
+  entries.getRange(1, 1, 1, headers.length).setValues([headers]);
+  entries.getRange("A2").setFormula("=IFERROR(FILTER(" + quoted + "A2:" + column(headers.length - 1)
+    + "," + quoted + "A2:A>=DATE(2026,12,10)," + quoted + "A2:A<DATE(2026,12,11),"
+    + "((" + choices + "=\"" + labels[0] + "\")+(" + choices + "=\"" + labels[1] + "\"))>0,"
+    + "LEFT(" + names + ",6)<>\"TEST —\"),\"\")");
+  entries.setFrozenRows(1);
+  entries.getRange(1, 1, 1, headers.length).setBackground("#592444").setFontColor("#FFFFFF").setFontWeight("bold");
+  entries.getRange("A:A").setNumberFormat("mmm d, yyyy h:mm:ss AM/PM");
+  entries.autoResizeColumns(1, headers.length);
+  const setup = book.getSheetByName("2026-12-10 Prizes") || book.insertSheet("2026-12-10 Prizes");
+  setup.getRange("A1:D3").setValues([
+    ["Prize", "Per winner", "Number of winners", "Eligible entries"],
+    ["Dysport", "150 units", 6, ""],
+    ["SkinPen microneedling", "One treatment, face only", 2, ""],
+  ]);
+  const prizeColumn = "'2026-12-10 Entries'!" + column(headers.indexOf(choiceTitle)) + "2:" + column(headers.indexOf(choiceTitle));
+  labels.forEach((label, index) => setup.getRange(index + 2, 4).setFormula("=COUNTIF(" + prizeColumn + ",\"" + label + "\")"));
+  setup.getRange("A1:D1").setBackground("#592444").setFontColor("#FFFFFF").setFontWeight("bold");
+  setup.setFrozenRows(1);
+  setup.autoResizeColumns(1, 4);
+  SpreadsheetApp.flush();
+  console.log(JSON.stringify({ tonightEntries: book.getUrl() + "#gid=" + entries.getSheetId(),
+    prizes: book.getUrl() + "#gid=" + setup.getSheetId(), testEntriesExcluded: true }));
 }

@@ -17,7 +17,7 @@ const entry = {
   name: "Test Entrant",
   email: "test@example.invalid",
   phone: "",
-  choice: "laser",
+  choice: "dysport",
   rules: true,
   marketing: false,
 };

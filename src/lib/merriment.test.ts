@@ -3,11 +3,13 @@ import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import { describe, expect, it } from "vitest";
 import { scratchMatches, validScratchBoard, type ScratchBoard } from "./merriment";
+import { readMerrimentEntry } from "./merriment-bridge";
 
 const script = readFileSync(new URL("../../integrations/merriment/Code.gs", import.meta.url), "utf8");
 const secret = "9".repeat(64);
-const symbols = { laser: "star", microneedling: "dots", "weight-loss": "leaf", hydrafacial: "diamond" } as const;
+const symbols = { dysport: "syringe", microneedling: "dots", laser: "star", "weight-loss": "leaf", hydrafacial: "diamond" } as const;
 const choices = Object.keys(symbols) as (keyof typeof symbols)[];
+const activeChoices = ["dysport", "microneedling"] as const;
 const sign = (message: string) => createHmac("sha256", secret).update(message).digest("hex");
 
 describe("Personalized Merriment scratcher", () => {
@@ -41,14 +43,16 @@ describe("Personalized Merriment scratcher", () => {
     expect(context.matches_(response, fields, input)).toBe(false);
   });
 
-  it.each(choices)("puts three matching offers and two of each other service on a nine-square %s card", (choice) => {
+  it.each(activeChoices)("puts the two current offers on a nine-square %s card", (choice) => {
     const context: { newBoard_: (choice: string) => string[] } = { newBoard_: () => [] };
     runInNewContext(script, context);
     const board = { tiles: context.newBoard_(choice), match: symbols[choice] } as ScratchBoard;
     expect(board.tiles).toHaveLength(9);
     expect(validScratchBoard(board)).toBe(true);
     expect(board.tiles.filter((symbol) => symbol === board.match)).toHaveLength(3);
-    expect(board.tiles.filter((symbol) => symbol === "heart")).toHaveLength(0);
+    expect(board.tiles.filter((symbol) => symbol === "heart")).toHaveLength(4);
+    expect(board.tiles.filter((symbol) => symbol !== "heart" && symbol !== board.match)).toHaveLength(2);
+    expect(board.tiles.some((symbol) => ["star", "leaf", "diamond"].includes(symbol))).toBe(false);
   });
 
   it.each(choices)("unlocks the %s offer on the third match and preserves its deadline after retries", (choice) => {
@@ -60,8 +64,11 @@ describe("Personalized Merriment scratcher", () => {
     const token = randomUUID();
     const cardId = sign("merriment-card:" + token);
     const match = symbols[choice];
+    const current = activeChoices.some((active) => active === choice);
     const tiles = [
-      ...choices.filter((other) => other !== choice).flatMap((other) => [symbols[other], symbols[other]]),
+      ...(current ? activeChoices : choices.filter((other) => other !== "dysport"))
+        .filter((other) => other !== choice).flatMap((other) => [symbols[other], symbols[other]]),
+      ...(current ? ["heart", "heart", "heart", "heart"] : []),
       match, match, match,
     ];
     const stored = JSON.stringify({ choice, tiles, responseId: "fictional-response" });
@@ -119,6 +126,7 @@ describe("Personalized Merriment scratcher", () => {
     expect(scratchMatches(board, 384)).toBe(2);
     expect(call("offer", 384).status).toBe(400);
     expect(call("offer", 7).status).toBe(400);
+    if (current) expect(call("offer", 60).status).toBe(400);
     expect(scratchMatches(board, 448)).toBe(3);
     const won = call("offer", 448);
     expect(won.status).toBe(200);
@@ -135,5 +143,12 @@ describe("Personalized Merriment scratcher", () => {
     const board: ScratchBoard = { match: "star", tiles: ["star", "star", "star", "star", "dots", "dots", "leaf", "leaf", "diamond", "diamond", "heart", "heart"] };
     expect(validScratchBoard(board)).toBe(true);
     expect(scratchMatches(board, 7)).toBe(3);
+  });
+
+  it("accepts tonight's two signup choices with marketing unchecked and rejects retired choices", () => {
+    const entry = { name: "TEST — December 10", email: "test@example.invalid", phone: "", rules: true, marketing: false };
+    for (const choice of activeChoices) expect(readMerrimentEntry({ ...entry, choice })?.choice).toBe(choice);
+    for (const choice of ["laser", "weight-loss", "hydrafacial"]) expect(readMerrimentEntry({ ...entry, choice })).toBeNull();
+    expect(validScratchBoard({ match: "dots", tiles: ["dots", "dots", "dots", "star", "star", "leaf", "leaf", "diamond", "diamond"] })).toBe(true);
   });
 });
