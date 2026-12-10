@@ -1,8 +1,10 @@
-# Merriment on Main scratcher connection
+# Rella holiday giveaway connection
 
 The branded website validates the entry and posts it to the existing Google Form through the event owner's Apps Script. Google Form responses remain the entry record. The covered card opens only after the response is confirmed. The offer log records the code, Google Forms response ID, category, and booking deadline.
 
-Each new card has nine squares with three 25%-off tiles for the entry's choice and two for each of the other three giveaway choices. The card states that the 25% bonus is guaranteed and the entry determines the offer. The third matching discount tile unlocks the bonus and starts a fixed 24-hour booking deadline. All tiles then uncover. Previously issued cards retain their board and offer.
+The December 10 drawing offers 150 units of Dysport per winner for six winners and one face-only SkinPen microneedling treatment per winner for two winners. Each new card has nine squares with three 25%-off tiles for the entry's choice, two for the other current service, and four decorative Rella love tiles. The third matching discount tile unlocks the guaranteed bonus and starts a fixed 24-hour booking deadline. All tiles then uncover. Previously issued cards retain their board and offer.
+
+Run the owner-only `updateDecember10Giveaway` function after updating the script. It updates the existing form's title, description and two prize choices, preserves existing responses and optional marketing, and connects a response spreadsheet if one is not already linked. Its dated Entries tab shows December 10 responses for the two exact current prize labels and excludes names beginning `TEST —`. The dated Prizes tab records the six Dysport and two SkinPen winners and counts entries; it does not select winners. If the native response sheet is still initializing, run `refreshDecember10ResponseViews` afterward.
 
 ## Connect the existing form
 
@@ -15,7 +17,7 @@ Each new card has nine squares with three 25%-off tiles for the entry's choice a
 
 ## Use an offer
 
-The guest's **Book now** button opens Rella booking with the service from their entry. The event defaults to Vacaville. Deluxe HydraFacial and SkinPen open as their exact treatments in the existing in-site booking flow. The laser choice opens full-face CoolPeel. Weight loss opens the dedicated weight-loss consultation page. The guest's offer code stays visible so staff can apply the discount.
+The guest's **Book now** button opens Rella booking with the service from their entry. The event defaults to Vacaville. Dysport opens the live Botox/Dysport new-client appointment; SkinPen opens SkinPen Microneedling. Legacy cards retain their existing service mappings. The guest's offer code stays visible so staff can apply the discount.
 
 Look up the guest's code in **Scratcher offers**. Verify the category and whether the appointment was booked by the recorded deadline. Record the booking time in **Booked at** so staff can identify a previously used code.
 

@@ -195,10 +195,10 @@ export default function ScratcherCard({ board, cardId, initialOffer, initialTime
 
   return (
     <main className={styles.page}>
-      <section className={styles.card} aria-label="Merriment on Main scratcher">
+      <section className={styles.card} aria-label="Rella holiday scratcher">
         <header className={styles.brand}>
           <Image src="/brand/rella-logo-black.svg" width={108} height={37} alt="Rella Aesthetics" />
-          <span>Merriment<br />on Main</span>
+          <span>Rella holiday<br />giveaway</span>
         </header>
         <div className={styles.content}>
           {offer ? (
@@ -212,7 +212,7 @@ export default function ScratcherCard({ board, cardId, initialOffer, initialTime
             <>
               <p className={styles.eyebrow}>Your Rella bonus</p>
               <h1>Match <em>three.</em></h1>
-              <p className={styles.hint}>Scratch or tap to match three of the same offer.</p>
+              <p className={styles.hint}>Scratch or tap to match three 25% off tiles.</p>
             </>
           )}
           <div className={styles.board} role="group" aria-label={`${board.tiles.length} scratch squares`}>
