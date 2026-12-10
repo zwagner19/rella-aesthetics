@@ -194,7 +194,7 @@ export default function NapaChemicalPeelPage() {
               Chemical Peels in Downtown Napa
             </h1>
             <p className="mb-8 max-w-[650px] text-lg font-light leading-relaxed text-silver-dark md:text-xl">
-              Three peels, one esthetician, and a plan that fits your skin and your calendar. At Napa House, Natalie Molina, our licensed esthetician, offers MicroPeel Sensitive, MicroPeel Plus 30 and Universal Peel.
+              Three peels, one esthetician, and a plan that fits your skin and your calendar. At Napa House, <Link href="/team#team-location-napa" className="underline decoration-rose-light underline-offset-4">Natalie Molina</Link>, our licensed esthetician, offers MicroPeel Sensitive, MicroPeel Plus 30 and Universal Peel.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
               <BookTrigger intent={BOOKING_INTENT} data-cta="service-booking" className={`${CTA_CLASS} whitespace-nowrap`}>
