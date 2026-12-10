@@ -61,6 +61,7 @@ const retainedIndexedRoutes = new Map<string, string>([
   ["/locations/vacaville", "src/app/(site)/locations/vacaville/page.tsx"],
   ["/membership", "src/app/(site)/membership/page.tsx"],
   ["/napa/botox", "src/app/(campaign)/napa/botox/page.tsx"],
+  ["/napa/hydrafacial", "src/app/(site)/napa/hydrafacial/page.tsx"],
   ["/payment-plans", "src/app/(site)/payment-plans/page.tsx"],
   ["/privacy-policy", "src/app/(site)/privacy-policy/page.tsx"],
   ["/private-parties", "src/app/(site)/private-parties/page.tsx"],
@@ -86,7 +87,7 @@ describe("legacy WordPress URL continuity", () => {
   it("keeps a unique internal redirect inventory without self redirects", () => {
     const sources = legacyRedirects.map(({ source }) => source);
 
-    expect(legacyRedirects).toHaveLength(39);
+    expect(legacyRedirects).toHaveLength(38);
     expect(new Set(sources).size).toBe(sources.length);
     for (const { source, destination } of legacyRedirects) {
       expect(source).toMatch(/^\/(?:[^/].*[^/]|[^/])$/);
@@ -101,7 +102,8 @@ describe("legacy WordPress URL continuity", () => {
 
     expect(map.get("/napa")).toBe("/locations/napa");
     expect(map.get("/napa/hyperhidrosis")).toBe("/services/botox");
-    expect(map.get("/napa/hydrafacial")).toBe("/services/hydrafacial");
+    // Napa HydraFacial is now a Next.js page, so it must not redirect away.
+    expect(map.has("/napa/hydrafacial")).toBe(false);
     expect(map.get("/napa/filler")).toBe("/services/dermal-fillers");
     expect(map.get("/napa/laser")).toBe("/services/laser-treatments");
     expect(map.get("/terms-and-conditions")).toBe("/terms");
@@ -125,8 +127,9 @@ describe("legacy WordPress URL continuity", () => {
     expect(nextConfig.skipTrailingSlashRedirect).toBe(true);
     expect(configured).toHaveLength(legacyRedirects.length * 2);
     for (const { source, destination } of legacyRedirects) {
-      expect(configured).toContainEqual({ source, destination, permanent: true });
-      expect(configured).toContainEqual({ source: `${source}/`, destination, permanent: true });
+      const missing = [{ type: "host", value: "analytics\\.experiencerella\\.com" }];
+      expect(configured).toContainEqual({ source, destination, permanent: true, missing });
+      expect(configured).toContainEqual({ source: `${source}/`, destination, permanent: true, missing });
     }
   });
 });

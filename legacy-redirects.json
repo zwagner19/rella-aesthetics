@@ -21,7 +21,6 @@
   { "source": "/thank-you", "destination": "/contact" },
   { "source": "/napa", "destination": "/locations/napa" },
   { "source": "/napa/hyperhidrosis", "destination": "/services/botox" },
-  { "source": "/napa/hydrafacial", "destination": "/services/hydrafacial" },
   { "source": "/napa/filler", "destination": "/services/dermal-fillers" },
   { "source": "/napa/laser", "destination": "/services/laser-treatments" },
   { "source": "/sitemap_index.xml", "destination": "/sitemap.xml" },

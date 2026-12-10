@@ -3,6 +3,7 @@
  * Sources: repo `locations.napa`, `content/team`, `service-data.availableLocations`,
  * and read-only live-site audit notes. Do not invent amenities, parking, or hours.
  */
+import { locations } from "@/lib/data";
 
 export const napaHouseIdentity = {
   brand: "Rella Aesthetics",
@@ -18,31 +19,25 @@ export const napaHousePractical = {
   phoneTel: "+17073582928",
   mapUrl: "https://maps.google.com/?q=1541+3rd+St+Napa+CA+94559",
   googleReviewUrl: "https://g.page/r/CcUDgqqvRr8MEBM/review",
-  /**
-   * Hours from repo `locations.napa` (what this Next app already publishes).
-   * Live WordPress Napa pages also publish Wed–Sat / conflicting schema — flagged in report.
-   */
-  hours: [
-    "Monday–Friday: 9am–5pm",
-    "Saturday: 9am–1pm",
-    "Sunday: Closed",
-  ],
+  /** Owner-approved hours shared with contact copy and structured data. */
+  hours: locations.napa.hours,
 } as const;
 
 /**
  * Category education links for Napa-available care.
- * Peels + microneedling remain Vacaville-only in service-data — not claimed here as Napa exclusives.
+ * Microneedling (standard and RF) is owner-confirmed for Napa House and links to its local page.
  */
 export const napaHouseCategories = [
-  { label: "Injectables", href: "/services/injectables" },
-  { label: "Skin", href: "/services/skin" },
-  { label: "Lasers", href: "/services/lasers" },
-  { label: "Wellness", href: "/services/iv-hydration" },
-  { label: "Weight", href: "/services/weight-loss" },
+  { label: "Injectables", href: "/napa/botox", ariaLabel: "Injectables: Botox and Dysport in Napa" },
+  { label: "Skin", href: "/napa/facials", ariaLabel: "Skin: Facials in Napa" },
+  { label: "Microneedling", href: "/napa/microneedling", ariaLabel: "Microneedling in Napa" },
+  { label: "Lasers", href: "/napa/laser/", ariaLabel: "Lasers: Laser treatments in Napa" },
+  { label: "Wellness" },
+  { label: "Weight" },
 ] as const;
 
 /**
- * Provider preview — Wagner, Warda, Devyn only (Zach refinement).
+ * Owner-approved Napa team preview, using the existing team-directory records.
  * Equal visual weight; no staffing notes.
  */
 export const napaHousePeople = [
@@ -60,6 +55,21 @@ export const napaHousePeople = [
     name: "Devyn Pickett",
     role: "Aesthetic RN",
     image: "/images/team/devyn.jpg",
+  },
+  {
+    name: "Marisa Avalos",
+    role: "Aesthetic RN",
+    image: "/images/team/marisa-avalos.jpg",
+  },
+  {
+    name: "Natalie",
+    role: "Esthetician",
+    image: "/images/team/natalie.jpg",
+  },
+  {
+    name: "Hailey Butler",
+    role: "Medical Assistant",
+    image: "/images/team/hailey-butler.jpg",
   },
 ] as const;
 
@@ -93,3 +103,19 @@ export const napaHouseVisuals = {
     nativeHeight: 1020,
   },
 } as const;
+
+/**
+ * Treatment pages for care offered at Napa House, linked from /locations/napa.
+ * Only treatments the repo confirms for Napa; notes are written for Napa only.
+ */
+export const napaHouseTreatmentLinks = [
+  { label: "Botox & Dysport", href: "/napa/botox", note: "Wrinkle relaxers at Napa House, planned in a consult with an injector." },
+  { label: "Dermal filler", href: "/napa/filler/", note: "Filler planned around facial balance after an injector consult." },
+  { label: "Lip filler", href: "/services/lip-filler", note: "Lip consults that start small, with swelling and aftercare explained." },
+  { label: "HydraFacial", href: "/napa/hydrafacial", note: "Signature, Deluxe and Platinum tiers in Napa's facial menu." },
+  { label: "Microneedling", href: "/napa/microneedling", note: "Standard and RF microneedling, chosen after a skin consult." },
+  { label: "Chemical peels", href: "/napa/chemical-peel", note: "MicroPeel Sensitive, MicroPeel Plus 30 and Universal Peel with our esthetician." },
+  { label: "CO2 laser & CoolPeel", href: "/services/co2-laser", note: "Resurfacing at Napa House, starting with a laser consult to set depth." },
+  { label: "Laser treatments", href: "/napa/laser/", note: "Laser and light-based options at Napa House, starting with a consult." },
+  { label: "Hyperhidrosis", href: "/napa/hyperhidrosis/", note: "Care for excessive sweating, reviewed with a provider at Napa House." },
+] as const;
