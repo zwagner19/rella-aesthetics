@@ -33,7 +33,7 @@ function FoilBox({ index, symbol, open, matched, locked, onOpen }: {
     if (!canvas || !context) return;
     const { width, height } = canvas;
     const shine = context.createLinearGradient(0, height, width, 0);
-    ["#d49195", "#f4beb3", "#fff0e5", "#d78b92", "#f7c8ac"]
+    ["#e86c80", "#ffd9e6", "#fff3f7", "#e992a6", "#f9b5ca"]
       .forEach((color, stop) => shine.addColorStop(stop / 4, color));
     context.fillStyle = shine;
     context.fillRect(0, 0, width, height);
@@ -41,9 +41,9 @@ function FoilBox({ index, symbol, open, matched, locked, onOpen }: {
     for (let dot = 0; dot < 180; dot += 1) {
       context.fillRect((dot * 137 + dot * dot) % width, (dot * 293 + dot * dot * 3) % height, 1, 1);
     }
-    context.strokeStyle = "rgb(91 38 57 / 30%)";
+    context.strokeStyle = "rgb(214 5 26 / 35%)";
     context.strokeRect(7, 7, width - 14, height - 14);
-    context.fillStyle = "#532338";
+    context.fillStyle = "#d6051a";
     context.font = "42px Georgia, serif";
     context.textAlign = "center";
     context.textBaseline = "middle";
@@ -195,10 +195,12 @@ export default function ScratcherCard({ board, cardId, initialOffer, initialTime
 
   return (
     <main className={styles.page}>
-      <section className={styles.card} aria-label="Rella holiday scratcher">
+      <section className={styles.card} aria-label="Rella After Hours holiday scratcher">
         <header className={styles.brand}>
-          <Image src="/brand/rella-logo-black.svg" width={108} height={37} alt="Rella Aesthetics" />
-          <span>Rella holiday<br />giveaway</span>
+          <span className={styles.logo}>
+            <Image src="/brand/rella-logo-black.svg" width={108} height={37} alt="Rella Aesthetics" />
+          </span>
+          <span>Rella After Hours<br />Holiday Pop Up</span>
         </header>
         <div className={styles.content}>
           {offer ? (

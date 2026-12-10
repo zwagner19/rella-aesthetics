@@ -7,7 +7,7 @@ import ScratcherCard from "../scratcher-card";
 import styles from "../scratcher.module.css";
 
 export const metadata: Metadata = {
-  title: "Rella Holiday Bonus",
+  title: "Rella After Hours — Your Holiday Bonus",
   alternates: { canonical: merrimentScratcherPath },
   robots: { index: false, follow: false },
   referrer: "no-referrer",
