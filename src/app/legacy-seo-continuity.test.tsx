@@ -176,9 +176,10 @@ describe("internal SEO navigation", () => {
       expect(html).toContain(`href="/vacaville/${slug}"`);
     }
     expect(html).toContain("Treatments in Vacaville");
-    for (const href of ["/services/lip-filler", "/services/co2-laser", "/services/hormone-peptide-therapy"]) {
+    for (const href of ["/services/lip-filler", "/services/co2-laser"]) {
       expect(html).toContain(`href="${href}"`);
     }
+    expect(html).not.toContain('href="/services/hormone-peptide-therapy"');
     expect(html).not.toContain('href="/napa/');
   });
 
@@ -189,10 +190,10 @@ describe("internal SEO navigation", () => {
     for (const href of [
       "/napa/botox", "/napa/filler/", "/napa/hydrafacial", "/napa/microneedling", "/napa/laser/",
       "/napa/hyperhidrosis/", "/services/lip-filler", "/napa/chemical-peel", "/services/co2-laser",
-      "/services/hormone-peptide-therapy",
     ]) {
       expect(html).toContain(`href="${href}"`);
     }
+    expect(html).not.toContain('href="/services/hormone-peptide-therapy"');
     expect(html).not.toContain('href="/vacaville/');
   });
 
