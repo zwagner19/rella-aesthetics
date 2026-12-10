@@ -1,0 +1,11 @@
+.theme {
+  --event-paper: #fee9f0;
+  --event-red: #d6051a;
+  --event-ink: #8e1425;
+  --event-muted: #963545;
+  --event-line: #d6051a40;
+  --event-panel: #fff4f7;
+  min-height: 100vh;
+  background: var(--event-paper);
+  color: var(--event-red);
+}
