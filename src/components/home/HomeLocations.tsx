@@ -6,12 +6,16 @@ const clinics = [
     name: "Vacaville",
     href: "/locations/vacaville",
     linkLabel: "Vacaville details",
+    botoxHref: "/vacaville/botox",
+    botoxLabel: "Botox in Vacaville",
     location: locations.vacaville,
   },
   {
     name: "Napa House",
     href: "/locations/napa",
     linkLabel: "Napa details",
+    botoxHref: "/napa/botox",
+    botoxLabel: "Botox in Napa",
     location: locations.napa,
   },
 ] as const;
@@ -46,12 +50,20 @@ export function HomeLocations() {
                 <br />
                 {clinic.location.city}, {clinic.location.state} {clinic.location.zip}
               </p>
-              <Link
-                href={clinic.href}
-                className="mt-5 inline-flex text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-ink underline-offset-4 hover:text-rose hover:underline"
-              >
-                {clinic.linkLabel}
-              </Link>
+              <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3">
+                <Link
+                  href={clinic.href}
+                  className="inline-flex text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-ink underline-offset-4 hover:text-rose hover:underline"
+                >
+                  {clinic.linkLabel}
+                </Link>
+                <Link
+                  href={clinic.botoxHref}
+                  className="inline-flex text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-ink underline-offset-4 hover:text-rose hover:underline"
+                >
+                  {clinic.botoxLabel}
+                </Link>
+              </div>
             </article>
           ))}
         </div>
