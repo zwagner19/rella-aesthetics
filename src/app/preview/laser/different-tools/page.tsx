@@ -19,12 +19,12 @@ const questions = [
   [
     "Texture, fine lines or acne scars",
     "How much healing time can I allow?",
-    "CoolPeel and deeper CO2 resurfacing differ in intensity and recovery. Redness and peeling may last several days or longer. In Vacaville, you can also ask how Erbium compares. Bring the date of any important event.",
+    "CoolPeel and deeper CO2 resurfacing differ in intensity and recovery. Redness and peeling may last several days or longer. Both clinics offer DEKA Advance. At Napa House, you can also ask about Phoenix CO2. Bring the date of any important event.",
   ],
   [
     "Unwanted hair",
     "What would a series of visits involve?",
-    "Hair reduction often takes repeat visits. Ask how the area affects the schedule and how recent tanning could change the timing. At Napa House, ask which size area would apply.",
+    "Hair reduction often takes repeat visits. Ask how the area affects the schedule and how recent tanning could change the timing. Both clinics price single visits by area size. Ask which size applies to you.",
   ],
 ];
 

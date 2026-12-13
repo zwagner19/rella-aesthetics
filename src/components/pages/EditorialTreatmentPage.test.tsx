@@ -62,6 +62,12 @@ describe("EditorialTreatmentPage propagation", () => {
     expect(html).toContain("$420");
     expect(html).toContain("CO2 CoolPeel Full Face");
     expect(html).toContain("$1,440");
+    expect(html).toContain("Phoenix CO2 · Napa only");
+    expect(html).toContain("Laser spot treatment · Napa only");
+    expect(html).toContain("4 square inches · Vacaville only");
+    for (const amount of ["$180", "$600", "$900", "$2,160", "$2,400", "$240", "$250"])
+      expect(html).toContain(amount);
+    expect(html).not.toMatch(/Erbium|\$(?:50|350|975)\b/);
     expect(html).toContain("CoolPeel");
   });
 

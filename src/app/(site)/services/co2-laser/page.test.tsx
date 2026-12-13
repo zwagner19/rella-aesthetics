@@ -13,6 +13,12 @@ describe("CO2 laser and CoolPeel service page", () => {
     expect(html).toContain("Season &amp; sun care");
   });
 
+  it("distinguishes the shared full-face options from Napa’s Phoenix service", () => {
+    expect(html).toContain("full-face CoolPeel is $1,440");
+    expect(html).toContain("full-face DEKA Advance is $2,160");
+    expect(html).toContain("Napa also offers Phoenix CO2 for $2,400");
+  });
+
   it("links each clinic directly to its consultation", () => {
     expect(html).not.toContain("category=laser");
     expect(html).toContain('href="#co2-clinics"');

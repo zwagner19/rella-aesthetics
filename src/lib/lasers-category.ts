@@ -1,17 +1,19 @@
 // Staff edit the clinic rows, indications and recovery questions together.
-// See docs/laser-consults/facts.md before changing availability or prices.
+// Cross-check Boulevard location and public menu entries before changing this list.
 export const LASERS_DETAIL_HREF = "/services/laser-treatments";
 export const LASER_PHONE = "tel:+17073582928";
 export const LASER_CONSULT =
   "Your 30-minute Initial Laser Consult requires a $100 deposit at booking. It becomes account credit toward treatment. After you attend, the deposit is refundable if your provider finds treatment unsuitable or you decide not to proceed.";
 export const LASER_CHANGES =
-  "Rella may retain the deposit if you cancel or reschedule within 48 hours or miss your visit.";
+  "With at least 48 hours’ notice, you can transfer the deposit once to a rescheduled appointment. Late changes, late cancellations and missed visits forfeit the deposit. A manager reviews documented emergencies.";
 
 export const LASERS_CONCERNS = [
   { id: "pigment", label: "Sun damage & brown spots" },
   { id: "redness", label: "Redness" },
   { id: "hair", label: "Unwanted hair" },
   { id: "texture", label: "Texture, fine lines & acne scars" },
+  { id: "tattoo", label: "Tattoo removal" },
+  { id: "spider", label: "Spider veins" },
 ] as const;
 export const RECOVERY_CHOICES = [
   { id: "limited", label: "I have little time for recovery" },
@@ -70,46 +72,58 @@ export const LASERS_TOOLS = [
     href: "/services/co2-laser",
   },
   {
-    id: "erbium",
-    name: "Erbium resurfacing",
-    job: "Resurfacing for fine lines, uneven texture or acne scars.",
-    recovery:
-      "Depth affects healing time. Plan around visible redness and peeling.",
-    concerns: ["texture"],
-    needsRecoveryPlanning: true,
+    id: "tattoo",
+    name: "Tattoo removal",
+    job: "Discuss the size and location of your tattoo at the Vacaville clinic.",
+    recovery: "Ask about healing time and aftercare between visits.",
+    concerns: ["tattoo"],
+    needsRecoveryPlanning: false,
+    href: LASERS_DETAIL_HREF,
+  },
+  {
+    id: "spider",
+    name: "Spider vein removal",
+    job: "Have a provider assess the area in Vacaville before planning treatment.",
+    recovery: "Ask about visible changes and when you can resume your routine.",
+    concerns: ["spider"],
+    needsRecoveryPlanning: false,
     href: LASERS_DETAIL_HREF,
   },
 ] as const satisfies readonly Tool[];
-type ToolId = (typeof LASERS_TOOLS)[number]["id"];
+export type LaserToolId = (typeof LASERS_TOOLS)[number]["id"];
 
 export const LASER_CLINICS = {
   napa: {
     name: "Napa",
     booking: "https://book.experiencerella.com/book/napa/laser-consult",
     tools: ["ipl", "lhr", "coolpeel", "co2"],
-    fullFace: {},
   },
   vacaville: {
     name: "Vacaville",
     booking: "https://book.experiencerella.com/book/vacaville/laser-consult",
-    tools: ["ipl", "lhr", "coolpeel", "co2", "erbium"],
-    fullFace: { ipl: "$420", coolpeel: "$1,440" },
+    tools: ["ipl", "lhr", "coolpeel", "co2", "tattoo", "spider"],
   },
 } as const satisfies Record<
   "napa" | "vacaville",
   {
     name: string;
     booking: string;
-    tools: readonly ToolId[];
-    fullFace: Partial<Record<ToolId, string>>;
+    tools: readonly LaserToolId[];
   }
 >;
 export type LaserClinic = keyof typeof LASER_CLINICS;
 export const LASER_CITIES = Object.keys(LASER_CLINICS) as LaserClinic[];
 
 export function clinicTools(clinic: LaserClinic) {
-  const ids: readonly ToolId[] = LASER_CLINICS[clinic].tools;
+  const ids: readonly LaserToolId[] = LASER_CLINICS[clinic].tools;
   return LASERS_TOOLS.filter((tool) => ids.includes(tool.id));
+}
+
+export function clinicConcerns(clinic: LaserClinic) {
+  const tools = clinicTools(clinic);
+  return LASERS_CONCERNS.filter(({ id }) =>
+    tools.some((tool: Tool) => tool.concerns.includes(id)),
+  );
 }
 
 export function discussionOptions(

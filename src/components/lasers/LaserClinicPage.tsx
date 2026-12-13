@@ -5,6 +5,7 @@ import { TrustStrip } from "@/components/blocks/TrustStrip";
 import { Button } from "@/components/ui/Button";
 import { locations } from "@/lib/data";
 import { localBusinessSchema } from "@/lib/schemas";
+import { iplSeries, laserPrices, priceNotes } from "@/lib/laser-pricing";
 import { laserPageCopy } from "@/lib/laser-pages";
 import {
   LASER_CLINICS,
@@ -66,7 +67,12 @@ export function LaserClinicPage({ city }: { city: LaserClinic }) {
         "@id": url + "#service",
         url,
         name: "Laser and light treatments in " + clinic.city,
-        serviceType: ["Initial Laser Consult", ...tools.map((t) => t.name)],
+        serviceType: [
+          "Initial Laser Consult",
+          ...tools.map((t) => t.name),
+          "DEKA Advance",
+          ...(city === "napa" ? ["Phoenix CO2", "Laser spot treatment"] : []),
+        ],
         provider: { "@id": business["@id"] },
         areaServed: { "@type": "City", name: clinic.city },
       },
@@ -174,6 +180,10 @@ export function LaserClinicPage({ city }: { city: LaserClinic }) {
               need afterward. Your skin, the treatment area and the settings all
               affect recovery.
             </p>
+            <p className="mt-4 text-sm leading-6 text-ink/70">
+              Prices are for one treatment unless a series is specified. Your
+              provider confirms the area and total before treatment.
+            </p>
           </div>
           <table className="w-full table-fixed border-collapse text-left text-sm leading-relaxed text-ink md:text-base">
             <caption className="sr-only">
@@ -204,6 +214,14 @@ export function LaserClinicPage({ city }: { city: LaserClinic }) {
                     >
                       {tool.name}
                     </Link>
+                    {priceNotes(city, tool.id).map((line) => (
+                      <span
+                        key={line}
+                        className="mt-2 block text-sm font-normal leading-5 text-ink"
+                      >
+                        {line}
+                      </span>
+                    ))}
                   </th>
                   <td className="p-2 md:p-5">{tool.job}</td>
                   <td className="p-2 md:p-5">{tool.recovery}</td>
@@ -211,6 +229,43 @@ export function LaserClinicPage({ city }: { city: LaserClinic }) {
               ))}
             </tbody>
           </table>
+          {city === "napa" && (
+            <p className="mt-6 text-sm leading-6 text-ink/80">
+              Laser spot treatment is {laserPrices.spot} in Napa. Ask your
+              provider which area that covers.
+            </p>
+          )}
+          <details className="mt-6 border-y border-rule py-5">
+            <summary className="cursor-pointer text-base font-medium text-ink">
+              IPL packages and additional fees
+            </summary>
+            <p className="mb-3 mt-5 text-sm font-medium text-ink">
+              IPL packages · three treatments
+            </p>
+            <dl className="max-w-[540px] divide-y divide-rule text-sm text-ink">
+              {iplSeries.map((rate) => (
+                <div
+                  key={rate.label}
+                  className="flex justify-between gap-4 py-3"
+                >
+                  <dt>{rate.label}</dt>
+                  <dd>{rate.amount}</dd>
+                </div>
+              ))}
+            </dl>
+            {city === "napa" && (
+              <p className="mt-4 text-sm leading-6 text-ink/80">
+                Napa CO2 add-ons are {laserPrices.co2Neck} for the neck,{" "}
+                {laserPrices.co2Chest} for the décolleté and{" "}
+                {laserPrices.co2Hands} for the hands. Ask which add-ons are
+                available with your treatment.
+              </p>
+            )}
+            <p className="mt-4 text-sm leading-6 text-ink/80">
+              For hair removal, ask how to prepare and when the separate{" "}
+              {laserPrices.shaving} shaving fee applies.
+            </p>
+          </details>
           <Link
             href="/services/lasers#explore-by-concern"
             className="mt-7 inline-block text-sm font-semibold text-rose-text underline underline-offset-4"
@@ -260,17 +315,17 @@ export function LaserClinicPage({ city }: { city: LaserClinic }) {
                 id={`${city}-laser-pricing`}
                 className="mb-5 text-3xl font-medium tracking-[-0.04em] text-rose-text md:text-5xl"
               >
-                Full-face treatments in Vacaville.
+                IPL and CoolPeel in Vacaville.
               </h2>
               <p className="text-lg font-light leading-relaxed text-ink/70">
-                Other areas, devices, and packages depend on the selected plan.
-                Rella reviews the current total before treatment.
+                Compare IPL and CoolPeel with your provider. Ask how each fits
+                your goals and how much recovery time to plan for.
               </p>
             </div>
             <div className="grid gap-5 sm:grid-cols-2">
               <article className="border border-ink/12 bg-white p-7">
                 <p className="mb-3 text-4xl font-medium tracking-[-0.045em] text-ink">
-                  {LASER_CLINICS.vacaville.fullFace.ipl}
+                  {laserPrices.ipl}
                 </p>
                 <h3 className="mb-4 text-xs font-bold uppercase tracking-[0.16em] text-rose-text">
                   IPL full face
@@ -281,7 +336,7 @@ export function LaserClinicPage({ city }: { city: LaserClinic }) {
               </article>
               <article className="border border-rose bg-white p-7">
                 <p className="mb-3 text-4xl font-medium tracking-[-0.045em] text-ink">
-                  {LASER_CLINICS.vacaville.fullFace.coolpeel}
+                  {laserPrices.coolpeel}
                 </p>
                 <h3 className="mb-4 text-xs font-bold uppercase tracking-[0.16em] text-rose-text">
                   CO2 CoolPeel full face

@@ -1,3 +1,4 @@
+import { treatmentPriceRows } from "./laser-pricing";
 import type { PatientResultImage } from "@/content/results";
 import { approvedPatientResultImages } from "@/content/results";
 import type { BookingLocation } from "@/lib/booking-routes";
@@ -323,7 +324,7 @@ export const treatmentEditorialBySlug: Readonly<
     approachHeadline: "Settings follow assessment.",
     approachLead: RELLA_APPROACH_LEAD,
     approachBody:
-      "IPL, laser hair removal, Erbium resurfacing, and CO2 CoolPeel are different tools with different recovery profiles. Skin type, medications, recent sun, and event timing shape the recommendation.",
+      "IPL, laser hair removal and CO2 treatments have different recovery profiles. Skin type, medications, recent sun, and event timing shape the recommendation.",
     experienceHeading: "How the experience unfolds",
     experienceSteps: [
       {
@@ -348,17 +349,14 @@ export const treatmentEditorialBySlug: Readonly<
       },
     ],
     glance: [
-      { label: "Modalities", value: "IPL · LHR · Erbium · CoolPeel" },
+      { label: "Modalities", value: "IPL · Hair removal · CO2" },
       { label: "Assessment", value: "Skin type and history first" },
       { label: "Recovery", value: "Varies substantially by modality" },
       { label: "Plan", value: "Area, device, and settings specific" },
     ],
     focusImage: "/images/treatments/laser-treatment.webp",
     focusImageAlt: "A Rella provider performing a device-based skin treatment",
-    pricingRows: [
-      { label: "IPL Full Face · Vacaville", amount: "$420" },
-      { label: "CO2 CoolPeel Full Face · Vacaville", amount: "$1,440" },
-    ],
+    pricingRows: treatmentPriceRows,
     resultsHeading: "Real results from light-based care.",
     resultsBody:
       "Approved before-and-after photography for CoolPeel and related laser care, shared with permission. Individual results vary.",

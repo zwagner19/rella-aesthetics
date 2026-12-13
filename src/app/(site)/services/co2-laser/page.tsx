@@ -1,3 +1,4 @@
+import { laserPrices } from "@/lib/laser-pricing";
 import { withWebsiteSeo } from "@/lib/website-seo";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -115,9 +116,9 @@ const faqs = [
       "Expect redness and peeling with either option. CoolPeel recovery is usually shorter than deeper CO2 resurfacing, but the exact timeline depends on the settings, the treatment area, and how your skin heals. Your provider reviews the expected recovery before you book.",
   },
   {
-    question: "How much does CoolPeel cost at Rella?",
+    question: "How much do CoolPeel and CO2 resurfacing cost?",
     answer:
-      "At Rella Vacaville, full-face CO2 CoolPeel is $1,440. Ask Napa House for a quote. Other areas, deeper resurfacing, and series plans depend on the treatment plan, and the team reviews the total before treatment.",
+      `At both clinics, full-face CoolPeel is ${laserPrices.coolpeel} and full-face DEKA Advance is ${laserPrices.deka}. Napa also offers Phoenix CO2 for ${laserPrices.phoenix}. These prices are for one treatment. Your provider confirms the treatment area and any add-ons before you decide.`,
   },
   {
     question: "When is the best time of year for CO2 laser?",
@@ -141,7 +142,7 @@ const clinics = [
     key: "vacaville" as const,
     label: "Rella Aesthetics — Vacaville",
     clinic: locations.vacaville,
-    note: "Compare CoolPeel and deeper resurfacing at your Main Street consult.",
+    note: `Full-face CoolPeel ${laserPrices.coolpeel} · Full-face DEKA Advance ${laserPrices.deka}`,
     detailHref: "/vacaville/laser",
     detailLabel: "Vacaville laser guide",
   },
@@ -149,7 +150,7 @@ const clinics = [
     key: "napa" as const,
     label: "Rella Aesthetics — Napa House",
     clinic: locations.napa,
-    note: "Discuss CoolPeel and CO2 resurfacing at Napa House on 3rd Street.",
+    note: `Full-face CoolPeel ${laserPrices.coolpeel} · Full-face DEKA Advance ${laserPrices.deka} · Phoenix CO2 ${laserPrices.phoenix}`,
     detailHref: NAPA_LASER_HREF,
     detailLabel: "Napa laser guide",
   },

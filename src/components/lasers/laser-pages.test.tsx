@@ -7,19 +7,26 @@ import {
   LASERS_CONCERNS,
   RECOVERY_CHOICES,
   clinicTools,
+  clinicConcerns,
   discussionOptions,
 } from "@/lib/lasers-category";
 import { locations } from "@/lib/data";
 import { insightPage } from "@/lib/website-insights-contract";
 import { laserActionForPath } from "@/components/layout/MobileConversionBar";
 import { laserMetadata, LASER_REVIEW } from "@/lib/laser-pages";
-import NapaLaserPreview, { generateMetadata as NapaLaserPreviewMetadata } from "@/app/(site)/preview/napa/laser/page";
-import SkinPlanDraft, { generateMetadata as SkinPlanDraftMetadata } from "@/app/preview/laser/skin-plan/page";
-import DifferentToolsDraft, { generateMetadata as DifferentToolsDraftMetadata } from "@/app/preview/laser/different-tools/page";
+import NapaLaserPreview, {
+  generateMetadata as NapaLaserPreviewMetadata,
+} from "@/app/(site)/preview/napa/laser/page";
+import SkinPlanDraft, {
+  generateMetadata as SkinPlanDraftMetadata,
+} from "@/app/preview/laser/skin-plan/page";
+import DifferentToolsDraft, {
+  generateMetadata as DifferentToolsDraftMetadata,
+} from "@/app/preview/laser/different-tools/page";
 
 const approved = {
   napa: ["ipl", "lhr", "coolpeel", "co2"],
-  vacaville: ["ipl", "lhr", "coolpeel", "co2", "erbium"],
+  vacaville: ["ipl", "lhr", "coolpeel", "co2", "tattoo", "spider"],
 };
 
 describe("Laser consultation scope", () => {
@@ -55,17 +62,51 @@ describe("Laser consultation scope", () => {
         expect(hrefs).toEqual([expected, expected, expected]);
         expect(LASER_CLINICS[city].booking).toBe(expected);
         expect(laserActionForPath("/" + city + "/laser/")).toBe(expected);
+        expect(clinicConcerns(city).map((c) => c.id)).toEqual([
+          "pigment",
+          "redness",
+          "hair",
+          "texture",
+          ...(city === "vacaville" ? ["tattoo", "spider"] : []),
+        ]);
+        for (const value of [
+          "Full face $420",
+          "Full face $1,440",
+          "DEKA Advance, full face $2,160",
+          "Small $180",
+          "Medium $600",
+          "Large $900",
+          "$1,080",
+          "$1,320",
+          "$1,560",
+          "three treatments",
+          "$90 shaving fee",
+        ])
+          expect(staticText).toContain(value);
+        expect(html).not.toMatch(/Erbium|\$(?:50|350|975)\b|6\+2/i);
         if (city === "napa") {
           expect(laserActionForPath("/preview/napa/laser")).toBe(expected);
-          expect(html).not.toMatch(
-            /Erbium|tattoo|vein care|\$420|\$1,440|542 Main/i,
-          );
+          expect(html).not.toMatch(/tattoo|spider vein|542 Main/i);
+          for (const value of [
+            "Phoenix CO2 $2,400",
+            "Laser spot treatment is $240",
+            "$360",
+          ])
+            expect(staticText).toContain(value);
           expect(laserMetadata(city).robots).toEqual({
             index: false,
             follow: false,
           });
         } else {
-          for (const value of ["$420", "$1,440", "Erbium"])
+          expect(html).not.toMatch(
+            /Phoenix|\$2,400|Laser spot treatment|\$360|Napa CO2 add-ons/i,
+          );
+          for (const value of [
+            "Tattoo removal",
+            "4 square inches $250",
+            "Spider vein removal",
+            "Ask for a quote",
+          ])
             expect(staticText).toContain(value);
         }
       },
@@ -102,6 +143,8 @@ describe("Laser consultation scope", () => {
         expect(service.serviceType).toEqual([
           "Initial Laser Consult",
           ...clinicTools(city).map((t) => t.name),
+          "DEKA Advance",
+          ...(city === "napa" ? ["Phoenix CO2", "Laser spot treatment"] : []),
         ]);
         for (const name of service.serviceType)
           expect(staticText).toContain(name);
@@ -120,18 +163,14 @@ describe("Laser consultation scope", () => {
           const options = discussionOptions(city, concern.id, recovery.id).map(
             (t) => t.id,
           );
-          const expectedIds =
-            concern.id === "texture"
-              ? recovery.id === "limited"
-                ? []
-                : [
-                    "coolpeel",
-                    "co2",
-                    ...(city === "vacaville" ? ["erbium"] : []),
-                  ]
-              : concern.id === "hair"
-                ? ["lhr"]
-                : ["ipl"];
+          const expectedIds = {
+            texture: recovery.id === "limited" ? [] : ["coolpeel", "co2"],
+            hair: ["lhr"],
+            pigment: ["ipl"],
+            redness: ["ipl"],
+            tattoo: city === "vacaville" ? ["tattoo"] : [],
+            spider: city === "vacaville" ? ["spider"] : [],
+          }[concern.id];
           expect(options).toEqual(expectedIds);
           for (const id of options) expect(approved[city]).toContain(id);
         });

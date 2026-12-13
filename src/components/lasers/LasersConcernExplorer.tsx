@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { priceNotes } from "@/lib/laser-pricing";
 import { useRef, useState, useSyncExternalStore } from "react";
 import {
   LASERS_CONCERNS,
@@ -8,6 +9,7 @@ import {
   LASER_CLINICS,
   LASER_PHONE,
   RECOVERY_CHOICES,
+  clinicConcerns,
   discussionOptions,
   type Concern,
   type LaserClinic,
@@ -72,6 +74,9 @@ function Options({ step }: { step: Extract<Step, { screen: "result" }> }) {
               <h4 className="text-lg font-medium text-ink">{option.name}</h4>
               <p className="mt-1 text-sm leading-relaxed text-silver-dark">
                 {option.job} {option.recovery}
+              </p>
+              <p className="mt-2 text-sm font-medium text-ink">
+                {priceNotes(step.clinic, option.id).join(" · ")}
               </p>
             </li>
           ))}
@@ -170,11 +175,19 @@ export function LasersConcernExplorer() {
             </h3>
             {!ready ? (
               <ul className="divide-y divide-rule">
-                {LASERS_CONCERNS.map((c) => (
-                  <li key={c.id} className="py-5">
-                    {c.label}
-                  </li>
-                ))}
+                {LASERS_CONCERNS.map((c) => {
+                  const cities = LASER_CITIES.filter((city) =>
+                    clinicConcerns(city).some(({ id }) => id === c.id),
+                  );
+                  if (!cities.length) return null;
+                  return (
+                    <li key={c.id} className="py-5">
+                      {c.label}
+                      {cities.length === 1 &&
+                        " · " + LASER_CLINICS[cities[0]].name + " only"}
+                    </li>
+                  );
+                })}
               </ul>
             ) : step.screen === "clinic" ? (
               <Choices
@@ -186,7 +199,7 @@ export function LasersConcernExplorer() {
               />
             ) : step.screen === "concern" ? (
               <Choices
-                choices={LASERS_CONCERNS}
+                choices={clinicConcerns(step.clinic)}
                 choose={(concern) =>
                   go({ ...step, screen: "recovery", concern })
                 }

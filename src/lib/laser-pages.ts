@@ -41,19 +41,19 @@ export const laserPageCopy = {
       {
         question: "What will my treatment cost?",
         answer:
-          "The deposit goes toward treatment. Your provider will explain the cost for your selected area and plan before you decide.",
+          "Compare the single-treatment prices above, including separate options for CoolPeel, DEKA Advance and Phoenix CO2. Your provider will confirm the area, any add-ons and the total before treatment.",
       },
     ],
   },
   vacaville: {
-    title: "Laser Treatments in Vacaville | IPL, CO2 & Erbium",
+    title: "Laser Treatments in Vacaville | IPL, CO2 & Hair Removal",
     headline: "Laser treatments in Vacaville.",
     lead: "For brown spots, redness, unwanted hair or changes in texture, start with a consultation on Main Street. Compare options and plan around your recovery.",
     image: "/images/service-laser.jpg",
     alt: "A provider performing a device-based facial treatment at Rella",
-    options: "Compare IPL, hair removal and three resurfacing options.",
+    options: "Compare hair removal, IPL and CO2 treatments in Vacaville.",
     visit:
-      "Ask how IPL differs from resurfacing. If texture is your priority, your provider can explain how Erbium and CO2 options differ in depth, aftercare and healing.",
+      "Ask how IPL differs from resurfacing. Your provider can explain how CoolPeel and DEKA Advance differ in depth, aftercare and healing.",
     parking:
       "Free parking is available on Main St and in the public lot behind the building.",
     questions: [
@@ -63,9 +63,9 @@ export const laserPageCopy = {
           "Start with the Initial Laser Consult. Bring questions about brown spots or redness and tell your provider about recent sun exposure before deciding on IPL.",
       },
       {
-        question: "Is Erbium the same as CoolPeel?",
+        question: "Can I ask about tattoo or spider vein removal?",
         answer:
-          "They are different resurfacing options. CoolPeel uses CO2. Ask your provider to compare recovery and risks for your particular treatment area.",
+          "Yes. At the Main Street clinic, your provider can assess the area and explain timing, recovery and the cost for your visit before you decide.",
       },
       {
         question: "Can I come in on Saturday?",

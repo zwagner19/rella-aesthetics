@@ -35,18 +35,27 @@ it("resets on a clinic switch, keeps answers local and offers a safe fallback", 
   try {
     await act(async () => root.render(<LasersConcernExplorer />));
     await click("Vacaville");
-    await click("Texture");
+    await click("Tattoo");
+    await click("I’m not sure");
+    expect(container.textContent).toContain("4 square inches $250");
+    await click("Change clinic");
+    await click("Vacaville");
+    await click("Spider veins");
     await click("I can plan");
-    expect(container.textContent).toContain("Erbium");
+    expect(container.textContent).toContain("Ask for a quote");
+    expect(container.textContent).not.toMatch(/\$350|\$420|Erbium|Phoenix/);
     expect(booking()).toBe(
       "https://book.experiencerella.com/book/vacaville/laser-consult",
     );
     await click("Change clinic");
     expect(booking()).toBeUndefined();
     await click("Napa");
+    expect(container.textContent).not.toMatch(/Tattoo|Spider veins/);
     await click("Texture");
     await click("I can plan");
     expect(container.textContent).toContain("CO2 CoolPeel");
+    expect(container.textContent).toContain("Phoenix CO2 $2,400");
+    expect(container.textContent).toContain("DEKA Advance, full face $2,160");
     expect(container.textContent).not.toContain("Erbium");
     expect(booking()).toBe(
       "https://book.experiencerella.com/book/napa/laser-consult",

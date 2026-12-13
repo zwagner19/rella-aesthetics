@@ -107,7 +107,7 @@ export function LasersCategoryPage() {
             Different tools. Different jobs.
           </h2>
           <p className="mt-6 max-w-[36rem] text-base font-light leading-relaxed text-silver md:text-lg">
-            Compare the options offered in Napa and Vacaville. Erbium resurfacing is listed here for Vacaville.
+            Both clinics offer IPL, hair removal, CoolPeel and DEKA Advance. Napa also offers Phoenix CO2. Tattoo and spider vein removal are available in Vacaville.
           </p>
           <ul className="mt-16 space-y-0 border-t border-rule">
             {LASERS_TOOLS.map((tool) => (

@@ -356,7 +356,7 @@ export const servicePages: ServicePageData[] = [
     heroDescription: "Consultation-led laser and light-based options selected around your skin, goals, treatment area, and recovery needs.",
     whatItIs: {
       heading: "What Are Laser Treatments?",
-      body: "Napa and Vacaville offer IPL photofacials, laser hair removal and CO2 resurfacing, including CoolPeel. You can also discuss Erbium in Vacaville. Your provider will explain the settings and recovery for your treatment area.",
+      body: "Both clinics offer IPL, laser hair removal, CoolPeel and DEKA Advance CO2 resurfacing. At Napa House, you can also ask about Phoenix CO2 and laser spot treatment. In Vacaville, you can discuss tattoo removal and spider vein removal.",
     },
     whoItsFor: {
       heading: "Who Is It For?",
@@ -364,7 +364,7 @@ export const servicePages: ServicePageData[] = [
       bullets: [
         "Sun damage, brown spots, and redness (IPL)",
         "Unwanted body and facial hair (laser hair removal)",
-        "Acne scars and texture concerns (CO2, or Erbium in Vacaville)",
+        "Acne scars and texture concerns (CO2)",
         "General skin rejuvenation and tone improvement",
       ],
     },
@@ -381,7 +381,7 @@ export const servicePages: ServicePageData[] = [
     },
     pricing: {
       heading: "Pricing",
-      body: "These full-face prices apply to Vacaville. At Napa House, ask for pricing for your area and plan. Your provider will review the total before treatment.",
+      body: "Prices are for one treatment at either clinic unless a location is shown. Ask your provider to confirm the area, any additional fees and the total before treatment. For spider vein removal in Vacaville, request a quote at your consultation.",
     },
     faq: [
       { question: "How many laser sessions do I need?", answer: "The number and spacing of procedures depend on the modality, indication, treatment area, settings, individual response, and goals. Your provider will explain the proposed plan without promising a fixed series or result." },
