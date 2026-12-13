@@ -13,11 +13,12 @@ describe("CO2 laser and CoolPeel service page", () => {
     expect(html).toContain("Season &amp; sun care");
   });
 
-  it("books only through the shared laser chooser for each clinic", () => {
-    expect(html).toContain('href="https://book.experiencerella.com/book?category=laser"');
+  it("links each clinic directly to its consultation", () => {
+    expect(html).not.toContain("category=laser");
+    expect(html).toContain('href="#co2-clinics"');
     for (const location of ["napa", "vacaville"]) {
       expect(html).toContain(
-        `href="https://book.experiencerella.com/book?location=${location}&amp;category=laser"`,
+        `href="https://book.experiencerella.com/book/${location}/laser-consult"`,
       );
     }
   });

@@ -33,13 +33,10 @@ describe("LasersCategoryPage discovery prototype", () => {
   it("links verified concerns and tools to the real laser detail route", () => {
     for (const concern of LASERS_CONCERNS) {
       expect(html).toContain(concern.label.replaceAll("&", "&amp;"));
-      for (const treatment of concern.possibleTreatments) {
-        expect(treatment.href).toBe(LASERS_DETAIL_HREF);
-      }
     }
     for (const tool of LASERS_TOOLS) {
       expect(html).toContain(tool.name);
-      expect(tool.href).toBe(LASERS_DETAIL_HREF);
+      expect([LASERS_DETAIL_HREF, "/services/co2-laser"]).toContain(tool.href);
     }
     expect(html).toContain(`href="${LASERS_DETAIL_HREF}"`);
   });
@@ -48,7 +45,9 @@ describe("LasersCategoryPage discovery prototype", () => {
     expect(html).not.toContain("modality-specific");
     expect(html).not.toContain("not separate yet");
     expect(html).not.toContain("online laser menu");
-    expect(html).not.toContain("Initial Laser Consult");
+    expect(html).toContain("Initial Laser Consult");
+    expect(html).toContain("$100 deposit");
+    expect(html).not.toContain("category=laser");
     expect(html).toContain(
       "Yes. Light- and laser-based care starts with a consultation",
     );

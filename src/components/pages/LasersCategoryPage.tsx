@@ -4,9 +4,9 @@ import { FaqAccordion, FaqSchema } from "@/components/blocks/FaqAccordion";
 import { LasersConcernExplorer } from "@/components/lasers/LasersConcernExplorer";
 import { TreatmentResults } from "@/components/treatments/TreatmentResults";
 import { approvedPatientResultImages } from "@/content/results";
-import { resolveBookingHref } from "@/lib/booking-routes";
+import { NAPA_LASER_HREF } from "@/lib/laser-pages";
 import {
-  LASERS_DETAIL_HREF,
+  LASERS_DETAIL_HREF, LASER_CONSULT, LASER_CHANGES, LASER_CLINICS, LASER_CITIES, LASER_PHONE,
   LASERS_DOWNTIME,
   LASERS_FAQ,
   LASERS_TOOLS,
@@ -19,7 +19,7 @@ function laserResultImages() {
 }
 
 export function LasersCategoryPage() {
-  const bookingHref = resolveBookingHref({ category: "laser" });
+  const bookingHref = "#laser-clinics";
   const results = laserResultImages();
 
   return (
@@ -48,15 +48,15 @@ export function LasersCategoryPage() {
             Your skin tells us where to start.
           </h1>
           <p className="mt-8 max-w-[28rem] text-[1.05rem] font-light leading-[1.55] text-white/88 md:text-xl">
-            Light and energy matched to your concern — after we meet the skin, not before.
+            Explore IPL, hair removal and resurfacing in Napa and Vacaville. Start with a 30-minute consultation.
           </p>
           <div className="mt-12 flex flex-wrap gap-3 sm:gap-4">
             <Link
               href={bookingHref}
               className="rella-cta-rect rella-cta-rect--filled"
-              data-cta="service-booking"
+              data-cta="laser-clinics"
             >
-              Book a consultation
+              Choose your clinic
             </Link>
             <a
               href="#explore-by-concern"
@@ -82,7 +82,7 @@ export function LasersCategoryPage() {
           </h2>
           <div className="rella-editorial-rule mx-auto mt-12 mb-12 max-w-[4rem]" />
           <p className="text-base font-light leading-relaxed text-silver md:text-lg">
-            IPL, hair removal, vein care, Erbium, and CO2 CoolPeel are different tools. The right
+            IPL, hair removal and resurfacing address different concerns. The right
             one depends on what we see — skin type, history, medications, recent sun, and the
             recovery you can plan for.
           </p>
@@ -106,8 +106,7 @@ export function LasersCategoryPage() {
             Different tools. Different jobs.
           </h2>
           <p className="mt-6 max-w-[36rem] text-base font-light leading-relaxed text-silver md:text-lg">
-            Each option links to Rella&apos;s laser treatment details so you can read more before
-            your consult.
+            Compare the options offered in Napa and Vacaville. Erbium resurfacing is listed here for Vacaville.
           </p>
           <ul className="mt-16 space-y-0 border-t border-rule">
             {LASERS_TOOLS.map((tool) => (
@@ -176,7 +175,7 @@ export function LasersCategoryPage() {
               We choose the treatment after we meet the skin.
             </h2>
             <p className="mt-8 max-w-[34rem] text-[1.15rem] font-medium leading-snug tracking-[-0.015em] text-ink md:text-xl">
-              Settings follow assessment — not the other way around.
+              Your provider chooses settings after assessing your skin.
             </p>
             <p className="mt-6 max-w-[34rem] text-base font-light leading-relaxed text-silver md:text-lg">
               Skin type, medications, recent sun, event timing, and the recovery you can support
@@ -194,17 +193,17 @@ export function LasersCategoryPage() {
       </section>
 
       {/* 07 Transform House — real laser B/A only */}
-      <TreatmentResults
+      {results.length > 0 && <TreatmentResults
         id="lasers-results-heading"
         heading="Real laser results. Shared with permission."
         body="Approved CoolPeel and related laser before-and-after photography from Rella patients. Individual results vary — your plan is built in consult."
         results={results}
-        assetNeededNote="ASSET NEEDED — approved laser before-and-after photography is required before this gallery can publish."
-      />
+        assetNeededNote=""
+      />}
 
       {/* 08 You don't need to know */}
       <section
-        className="rella-site-reveal bg-ivory py-24 md:py-32"
+        id="laser-clinics" className="rella-site-reveal scroll-mt-28 bg-ivory py-24 md:py-32"
         aria-labelledby="lasers-reassure-heading"
       >
         <div className="mx-auto max-w-[720px] px-6 text-center md:px-8">
@@ -215,16 +214,21 @@ export function LasersCategoryPage() {
             You don&apos;t need to know the device name.
           </h2>
           <p className="mx-auto mt-8 max-w-[34rem] text-base font-light leading-relaxed text-silver md:text-lg">
-            Bring the concern. We&apos;ll explain the options in plain language — including
-            recovery — and only recommend what fits.
+            {LASER_CONSULT} {LASER_CHANGES} <Link href="/cancellation-policy" className="underline">Cancellation policy</Link>
           </p>
-          <Link
-            href={bookingHref}
-            className="rella-cta-rect rella-cta-rect--filled mt-12"
-            data-cta="service-booking"
-          >
-            Book a consultation
-          </Link>
+          <div className="mt-10 grid gap-8 sm:grid-cols-2">
+            {LASER_CITIES.map(city => (
+              <div key={city} className="flex flex-col items-center gap-4">
+                <a href={LASER_CLINICS[city].booking} className="rella-cta-rect rella-cta-rect--filled" data-cta="service-booking">
+                  Book in {LASER_CLINICS[city].name}
+                </a>
+                <Link className="text-sm underline underline-offset-4" href={city === "napa" ? NAPA_LASER_HREF : "/vacaville/laser"}>
+                  {LASER_CLINICS[city].name} laser treatments and hours
+                </Link>
+              </div>
+            ))}
+          </div>
+          <a className="mt-8 inline-block text-sm font-medium underline underline-offset-4" href={LASER_PHONE}>Call 707-358-2928</a>
         </div>
       </section>
 
@@ -274,9 +278,9 @@ export function LasersCategoryPage() {
             <Link
               href={bookingHref}
               className="rella-cta-rect rella-cta-rect--filled"
-              data-cta="service-booking"
+              data-cta="laser-clinics"
             >
-              Book a consultation
+              Choose your clinic
             </Link>
             <Link
               href={LASERS_DETAIL_HREF}

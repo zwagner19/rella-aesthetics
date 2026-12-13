@@ -55,6 +55,7 @@ module.exports = {
   // checked-in sitemap reproducible and avoids sending crawlers a false signal.
   autoLastmod: false,
   exclude: [
+    "/preview/**",
     "/napa",
     "/napa/",
     "/gift-cards/**",

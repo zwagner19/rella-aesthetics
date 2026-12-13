@@ -1,0 +1,159 @@
+import { describe, expect, it } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import { LaserClinicPage } from "./LaserClinicPage";
+import {
+  LASER_CLINICS,
+  LASER_CITIES,
+  LASERS_CONCERNS,
+  RECOVERY_CHOICES,
+  clinicTools,
+  discussionOptions,
+} from "@/lib/lasers-category";
+import { locations } from "@/lib/data";
+import { insightPage } from "@/lib/website-insights-contract";
+import { laserActionForPath } from "@/components/layout/MobileConversionBar";
+import { laserMetadata, LASER_REVIEW } from "@/lib/laser-pages";
+import NapaLaserPreview from "@/app/(site)/preview/napa/laser/page";
+import SkinPlanDraft from "@/app/preview/laser/skin-plan/page";
+import DifferentToolsDraft from "@/app/preview/laser/different-tools/page";
+
+const approved = {
+  napa: ["ipl", "lhr", "coolpeel", "co2"],
+  vacaville: ["ipl", "lhr", "coolpeel", "co2", "erbium"],
+};
+
+describe("Laser consultation scope", () => {
+  for (const city of LASER_CITIES) {
+    const clinic = locations[city];
+    const expected =
+      "https://book.experiencerella.com/book/" + city + "/laser-consult";
+    const html = renderToStaticMarkup(<LaserClinicPage city={city} />);
+    const staticText = html
+      .replace(/<script[\s\S]*?<\/script>/g, "")
+      .replace(/<[^>]*>/g, " ");
+    it(
+      city +
+        " shows the entire local comparison, call link, terms and native FAQs without JS",
+      () => {
+        expect(clinicTools(city).map((t) => t.id)).toEqual(approved[city]);
+        expect(html).toContain("<table");
+        expect(html).toContain("<details");
+        expect(html).toContain('href="tel:+17073582928"');
+        expect(staticText).toContain("30-minute Initial Laser Consult");
+        expect(staticText).toContain("$100 deposit");
+        expect(staticText).toContain("refundable");
+        expect(staticText).toContain("48 hours");
+        expect(staticText).toContain("parking");
+        expect(staticText).not.toMatch(
+          /no downtime|safe for all|free consult|from \$|[~]?[7-8]00\b|painless|VERIFY|ASSET NEEDED/i,
+        );
+        const hrefs = [
+          ...html.matchAll(
+            /href="(https:\/\/book\.experiencerella\.com[^"]*)"/g,
+          ),
+        ].map((match) => match[1]);
+        expect(hrefs).toEqual([expected, expected, expected]);
+        expect(LASER_CLINICS[city].booking).toBe(expected);
+        expect(laserActionForPath("/" + city + "/laser/")).toBe(expected);
+        if (city === "napa") {
+          expect(laserActionForPath("/preview/napa/laser")).toBe(expected);
+          expect(html).not.toMatch(
+            /Erbium|tattoo|vein care|\$420|\$1,440|542 Main/i,
+          );
+          expect(laserMetadata(city).robots).toEqual({
+            index: false,
+            follow: false,
+          });
+        } else {
+          for (const value of ["$420", "$1,440", "Erbium"])
+            expect(staticText).toContain(value);
+        }
+      },
+    );
+
+    it(
+      city +
+        " renders just one local entity matching the visit information, services and FAQ",
+      () => {
+        const records = [
+          ...html.matchAll(
+            /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,
+          ),
+        ].map((m) => JSON.parse(m[1]));
+        const graph = records.flatMap((r) => r["@graph"] ?? [r]);
+        const clinics = graph.filter((r) =>
+          r["@type"].includes("MedicalBusiness"),
+        );
+        expect(clinics).toHaveLength(1);
+        const entity = clinics[0];
+        expect(entity.address.streetAddress).toBe(clinic.address);
+        expect(entity.address.postalCode).toBe(clinic.zip);
+        expect(entity.telephone).toBe("+17073582928");
+        expect(entity.openingHoursSpecification).toEqual(
+          clinic.openingHours.map((row) => ({
+            "@type": "OpeningHoursSpecification",
+            ...row,
+          })),
+        );
+        for (const text of [clinic.address, clinic.zip, ...clinic.hours])
+          expect(staticText).toContain(text);
+        const service = graph.find((r) => r["@type"] === "Service");
+        expect(service.provider["@id"]).toBe(entity["@id"]);
+        expect(service.serviceType).toEqual([
+          "Initial Laser Consult",
+          ...clinicTools(city).map((t) => t.name),
+        ]);
+        for (const name of service.serviceType)
+          expect(staticText).toContain(name);
+        expect(
+          graph.find((r) => r["@type"] === "FAQPage").mainEntity,
+        ).toHaveLength(5);
+        expect(JSON.stringify(records)).not.toMatch(
+          /MedicalSpa|aggregateRating|reviewRating|VERIFY/,
+        );
+      },
+    );
+
+    for (const concern of LASERS_CONCERNS)
+      for (const recovery of RECOVERY_CHOICES) {
+        it([city, concern.id, recovery.id].join(" / "), () => {
+          const options = discussionOptions(city, concern.id, recovery.id).map(
+            (t) => t.id,
+          );
+          const expectedIds =
+            concern.id === "texture"
+              ? recovery.id === "limited"
+                ? []
+                : [
+                    "coolpeel",
+                    "co2",
+                    ...(city === "vacaville" ? ["erbium"] : []),
+                  ]
+              : concern.id === "hair"
+                ? ["lhr"]
+                : ["ipl"];
+          expect(options).toEqual(expectedIds);
+          for (const id of options) expect(approved[city]).toContain(id);
+        });
+      }
+  }
+  it("uses a local clinic chooser on shared pages and never samples finder click positions", () => {
+    expect(insightPage("/services/lasers")).toBeNull();
+    expect(laserActionForPath("/services/lasers")).toBe("#laser-clinics");
+    expect(laserActionForPath("/services/laser-treatments")).toBe(
+      "#laser-clinics",
+    );
+    expect(laserActionForPath("/services/co2-laser")).toBe("#co2-clinics");
+    expect(laserActionForPath("/napa/botox")).toBeUndefined();
+  });
+  it("blocks every review-only page at its render boundary outside preview", () => {
+    for (const render of [
+      NapaLaserPreview,
+      SkinPlanDraft,
+      DifferentToolsDraft,
+    ]) {
+      if (LASER_REVIEW) expect(render).not.toThrow();
+      else expect(render).toThrow(/NEXT_HTTP_ERROR_FALLBACK;404/);
+    }
+  });
+});

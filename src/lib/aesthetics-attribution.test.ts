@@ -336,8 +336,15 @@ describe("paid aesthetics eligibility and URL boundaries", () => {
     const wordpressSitemapPaths = sitemapPaths.filter(isWordPressLanding);
     expect(wordpressSitemapPaths).toHaveLength(WORDPRESS_LANDINGS.length);
     expect(new Set(wordpressSitemapPaths.map(path => path.replace(/\/$/, "")))).toEqual(retainedWordPressPages);
+    // Laser review URLs must stay outside public attribution, even though
+    // they have static pages during a preview build.
+    const reviewOnly = new Set(["/preview/napa/laser", "/preview/laser/skin-plan", "/preview/laser/different-tools"]);
+    for (const path of reviewOnly) {
+      expect(sitemapPaths).not.toContain(path);
+      expect(isApprovedAestheticsPage("experiencerella.com", path), path).toBe(false);
+    }
     const routes = [
-      ...staticPages(app).filter(path => !["/booking", "/wpbc-booking-received"].includes(path) && !path.startsWith("/gift-cards/black-friday/demo")),
+      ...staticPages(app).filter(path => !reviewOnly.has(path) && !["/booking", "/wpbc-booking-received"].includes(path) && !path.startsWith("/gift-cards/black-friday/demo")),
       ...sitemapPaths.filter(path => !isWordPressLanding(path)),
       ...servicePages.filter(service => service.slug !== "weight-loss").map(service => `/services/${service.slug}`),
       ...LOCAL_EDITORIAL_POSTS.map(post => `/blog/${post.slug}`),

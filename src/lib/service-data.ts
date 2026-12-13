@@ -356,7 +356,7 @@ export const servicePages: ServicePageData[] = [
     heroDescription: "Consultation-led laser and light-based options selected around your skin, goals, treatment area, and recovery needs.",
     whatItIs: {
       heading: "What Are Laser Treatments?",
-      body: "Rella's laser and light-based menu includes options such as IPL photofacials, laser hair removal, Erbium resurfacing, and CO2 CoolPeel. The appropriate modality, settings, treatment area, and expected recovery depend on an individual assessment.",
+      body: "Napa and Vacaville offer IPL photofacials, laser hair removal and CO2 resurfacing, including CoolPeel. You can also discuss Erbium in Vacaville. Your provider will explain the settings and recovery for your treatment area.",
     },
     whoItsFor: {
       heading: "Who Is It For?",
@@ -364,7 +364,7 @@ export const servicePages: ServicePageData[] = [
       bullets: [
         "Sun damage, brown spots, and redness (IPL)",
         "Unwanted body and facial hair (laser hair removal)",
-        "Acne scars and deep texture concerns (Erbium resurfacing)",
+        "Acne scars and texture concerns (CO2, or Erbium in Vacaville)",
         "General skin rejuvenation and tone improvement",
       ],
     },
@@ -381,7 +381,7 @@ export const servicePages: ServicePageData[] = [
     },
     pricing: {
       heading: "Pricing",
-      body: "IPL Full Face is $420 and CO2 CoolPeel Full Face is $1,440. Pricing for other laser services depends on the treatment area, device, and plan; Rella will review the current total before treatment.",
+      body: "These full-face prices apply to Vacaville. At Napa House, ask for pricing for your area and plan. Your provider will review the total before treatment.",
     },
     faq: [
       { question: "How many laser sessions do I need?", answer: "The number and spacing of procedures depend on the modality, indication, treatment area, settings, individual response, and goals. Your provider will explain the proposed plan without promising a fixed series or result." },

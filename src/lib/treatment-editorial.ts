@@ -320,7 +320,7 @@ export const treatmentEditorialBySlug: Readonly<
     introHeadline: "The device is only half the decision.",
     focusEyebrow: "Modalities",
     focusHeading: "What we can plan",
-    approachHeadline: "Settings follow assessment — not the other way around.",
+    approachHeadline: "Settings follow assessment.",
     approachLead: RELLA_APPROACH_LEAD,
     approachBody:
       "IPL, laser hair removal, Erbium resurfacing, and CO2 CoolPeel are different tools with different recovery profiles. Skin type, medications, recent sun, and event timing shape the recommendation.",
@@ -356,8 +356,8 @@ export const treatmentEditorialBySlug: Readonly<
     focusImage: "/images/treatments/laser-treatment.webp",
     focusImageAlt: "A Rella provider performing a device-based skin treatment",
     pricingRows: [
-      { label: "IPL Full Face", amount: "$420" },
-      { label: "CO2 CoolPeel Full Face", amount: "$1,440" },
+      { label: "IPL Full Face · Vacaville", amount: "$420" },
+      { label: "CO2 CoolPeel Full Face · Vacaville", amount: "$1,440" },
     ],
     resultsHeading: "Real results from light-based care.",
     resultsBody:
