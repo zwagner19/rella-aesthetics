@@ -43,6 +43,7 @@ describe("generated sitemap contract", () => {
       "facials",
       "filler",
       "hydrafacial",
+      "iv-therapy",
       "laser",
       "microneedling",
     ]) {
