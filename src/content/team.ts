@@ -46,7 +46,7 @@ export const teamRoleGroups = [
         role: "Aesthetic RN",
         image: "/images/team/marisa-avalos.jpg",
         primaryLocation: "napa",
-        alsoServes: null,
+        alsoServes: "vacaville",
         bio: [
           "I'm an aesthetic RN specializing in injectables and skin rejuvenation treatments. My favorites would be microneedling and neurotoxins because I love helping patients see real, confidence-boosting results. My favorite part about working at Rella is building relationships with clients and being part of a team that's focused on helping people feel their best!",
         ],
