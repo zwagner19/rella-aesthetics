@@ -41,6 +41,7 @@ const publicRoutes = [
   "/vacaville/facials",
   "/vacaville/filler",
   "/vacaville/hydrafacial",
+  "/vacaville/iv-therapy",
   "/vacaville/laser",
   "/vacaville/microneedling",
 ];
@@ -112,6 +113,7 @@ module.exports = {
       "/vacaville/hydrafacial": 0.9,
       "/vacaville/chemical-peels": 0.9,
       "/vacaville/microneedling": 0.9,
+      "/vacaville/iv-therapy": 0.9,
       "/contact": 0.8,
       "/about": 0.8,
       "/team": 0.8,

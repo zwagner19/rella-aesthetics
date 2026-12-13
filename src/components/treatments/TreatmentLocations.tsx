@@ -9,6 +9,7 @@ const localTreatmentPages: Record<string, Partial<Record<BookingLocation, string
   "chemical-peels": { vacaville: "/vacaville/chemical-peels", napa: "/napa/chemical-peel" },
   facials: { vacaville: "/vacaville/facials", napa: "/napa/facials" },
   hydrafacial: { vacaville: "/vacaville/hydrafacial", napa: "/napa/hydrafacial" },
+  "iv-hydration": { vacaville: "/vacaville/iv-therapy" },
   "laser-treatments": { vacaville: "/vacaville/laser" },
   microneedling: { vacaville: "/vacaville/microneedling", napa: "/napa/microneedling" },
 };

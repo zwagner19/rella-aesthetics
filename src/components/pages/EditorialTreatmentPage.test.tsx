@@ -28,6 +28,7 @@ describe("EditorialTreatmentPage propagation", () => {
       ["laser-treatments", "/napa/laser/", "Napa House"],
       ["microneedling", "/vacaville/microneedling", "Vacaville"],
       ["microneedling", "/napa/microneedling", "Napa House"],
+      ["iv-hydration", "/vacaville/iv-therapy", "Vacaville"],
     ];
     for (const [slug, href, name] of localPages) {
       const html = renderSlug(slug);
