@@ -8,11 +8,53 @@ import { TrustStrip } from "@/components/blocks/TrustStrip";
 import { resolveBookingHref } from "@/lib/booking-routes";
 import { locations } from "@/lib/data";
 import { PRICING } from "@/lib/napa-botox-facts";
+import { additionalTeamMembers, leadershipMember, teamRoleGroups } from "@/content/team";
 import { localBusinessSchema } from "@/lib/schemas";
 
 const CANONICAL = "https://experiencerella.com/vacaville/botox";
 const BOOKING_HREF = resolveBookingHref({ location: "vacaville", service: "botox" });
 const clinic = locations.vacaville;
+
+type InjectorSource = {
+  readonly name: string;
+  readonly role: string;
+  readonly primaryLocation: string;
+  readonly alsoServes: string | null;
+};
+
+const roster: readonly InjectorSource[] = [
+  ...teamRoleGroups.flatMap((group) => group.members as readonly InjectorSource[]),
+  ...(additionalTeamMembers as readonly InjectorSource[]),
+];
+
+function rosterMember(name: string): InjectorSource {
+  const member = roster.find((entry) => entry.name === name);
+  if (!member) throw new Error(`Missing approved team member: ${name}`);
+  return member;
+}
+
+/**
+ * Vacaville tox injectors, taken from the approved /team roster so names and
+ * roles never drift from the team page. Notes restate only that roster's bios.
+ */
+const anna = rosterMember("Anna Johnson");
+const devyn = rosterMember("Devyn Pickett");
+const vacavilleInjectors = [
+  {
+    name: anna.name,
+    role: anna.role,
+    note: "Based at Rella Vacaville. Her focus includes neurotoxin injections (Botox and Dysport), dermal fillers, and full facial balancing.",
+  },
+  {
+    name: devyn.name,
+    role: devyn.role,
+    note: "A registered nurse on Rella's aesthetic injection team who serves primarily in Napa and also supports Vacaville.",
+  },
+] as const;
+
+const ownerName = `${leadershipMember.name.replace("Dr. ", "")}, ${leadershipMember.credentials}`;
+
+const injectorFaqAnswer = `Botox and Dysport at Rella Vacaville are provided by Rella's aesthetic nursing team, including ${anna.name}, ${anna.role}, who is based in Vacaville, and ${devyn.name}, ${devyn.role}, who also supports Vacaville. Rella is physician-owned by ${ownerName}; Dr. Wagner does not perform aesthetic treatments or injections. You can choose an available professional when you book.`;
 
 const defaultMetadata: Metadata = {
   title: "Botox in Vacaville, CA | Pricing & Visit Guide",
@@ -38,6 +80,10 @@ const faqs = [
   {
     question: "How much are Botox and Dysport at Rella Vacaville?",
     answer: `Standard Botox pricing is ${PRICING.botoxPerUnit}/unit and Dysport is ${PRICING.dysportPerUnit}/unit. The 2026 Tox Membership is ${PRICING.membershipMonthly}/month with a one-year commitment; member rates are ${PRICING.memberBotoxPerUnit}/unit for Botox and ${PRICING.memberDysportPerUnit}/unit for Dysport. Your provider reviews the proposed units and expected total before treatment.`,
+  },
+  {
+    question: "Who performs Botox and Dysport injections at Rella Vacaville?",
+    answer: injectorFaqAnswer,
   },
   {
     question: "How many units will I need?",
@@ -93,6 +139,12 @@ const serviceSchema = {
     "@type": "City",
     name: "Vacaville",
     containedInPlace: { "@type": "State", name: "California" },
+  },
+  availableChannel: {
+    "@type": "ServiceChannel",
+    serviceUrl: BOOKING_HREF,
+    servicePhone: "+17073582928",
+    serviceLocation: { "@id": "https://experiencerella.com/locations/vacaville#location" },
   },
 };
 
@@ -236,6 +288,37 @@ export default function VacavilleBotoxPage() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section className="py-20 md:py-28" aria-labelledby="vacaville-botox-providers">
+        <div className="mx-auto max-w-[1120px] px-6 md:px-8">
+          <div className="mb-12 max-w-[760px]">
+            <p className="mb-4 text-[0.6875rem] font-bold uppercase tracking-[0.2em] text-rose-text">Who treats you</p>
+            <h2 id="vacaville-botox-providers" className="mb-5 text-3xl font-medium tracking-[-0.04em] text-rose-text md:text-5xl">
+              Registered nurses on Main Street.
+            </h2>
+            <p className="text-lg font-light leading-relaxed text-ink/70">
+              Botox and Dysport at Rella Vacaville are provided by Rella&apos;s aesthetic nursing team. Rella is physician-owned by {ownerName}, who does not perform aesthetic treatments or injections.
+            </p>
+          </div>
+          <div className="grid gap-5 md:grid-cols-2">
+            {vacavilleInjectors.map((injector) => (
+              <article key={injector.name} className="border border-ink/12 bg-white p-7">
+                <h3 className="mb-1 text-2xl font-medium tracking-[-0.03em] text-ink">{injector.name}</h3>
+                <p className="mb-4 text-xs font-bold uppercase tracking-[0.16em] text-rose-text">{injector.role}</p>
+                <p className="text-sm leading-7 text-ink/70">{injector.note}</p>
+              </article>
+            ))}
+          </div>
+          <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
+            <Link href="/team" className="text-sm font-semibold text-rose-text underline decoration-rose-light underline-offset-4 hover:text-rose-text">
+              Meet the full Rella team →
+            </Link>
+            <Link href="/locations/vacaville" className="text-sm font-semibold text-rose-text underline decoration-rose-light underline-offset-4 hover:text-rose-text">
+              Rella Vacaville clinic details →
+            </Link>
+          </div>
         </div>
       </section>
 
