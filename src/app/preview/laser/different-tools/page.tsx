@@ -6,9 +6,10 @@ import {
   LASER_CHANGES,
 } from "@/lib/lasers-category";
 
-export const metadata = {
-  title: "Different concerns, different tools · Draft",
-};
+export function generateMetadata() {
+  requireLaserReview();
+  return { title: "Different concerns, different tools · Draft" };
+}
 const questions = [
   [
     "Brown spots or redness",

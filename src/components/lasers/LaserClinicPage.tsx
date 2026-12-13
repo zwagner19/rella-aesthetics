@@ -114,7 +114,9 @@ export function LaserClinicPage({ city }: { city: LaserClinic }) {
               </Button>
             </div>
             <p className="mt-5 text-xs leading-6 text-ink/70">
-              30 minutes · $100 deposit credited toward treatment.{" "}
+              30 minutes · $100 deposit credited toward treatment. After you
+              attend, it’s refundable if you’re ineligible or decide against
+              treatment.{" "}
               <a className="underline underline-offset-4" href="#consult-terms">
                 See deposit terms
               </a>
@@ -126,7 +128,7 @@ export function LaserClinicPage({ city }: { city: LaserClinic }) {
               src={copy.image}
               alt={copy.alt}
               fill
-              preload
+              loading="eager"
               className="object-cover object-center"
               sizes="(min-width: 1024px) 46vw, 92vw"
             />

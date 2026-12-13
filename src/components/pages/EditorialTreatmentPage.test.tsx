@@ -54,6 +54,9 @@ describe("EditorialTreatmentPage propagation", () => {
   it("adapts laser pages around modalities and verified device pricing", () => {
     const html = renderSlug("laser-treatments");
     expect(html).toContain("The device is only half the decision.");
+    expect(html.match(/data-cta="laser-clinics"/g)).toHaveLength(2);
+    expect(html.match(/href="#laser-clinics"/g)).toHaveLength(2);
+    expect(html.match(/data-cta="service-booking"/g)).toHaveLength(2);
     expect(html).toContain("What we can plan");
     expect(html).toContain("IPL Full Face");
     expect(html).toContain("$420");

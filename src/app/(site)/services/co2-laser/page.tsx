@@ -222,7 +222,7 @@ export default function Co2LaserPage() {
               Two depths of CO2 for texture, fine lines, acne scars, and sun damage. Start with a laser consult that matches the depth to your skin and the recovery you can plan for.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
-              <Button disableHover href={BOOKING_HREF} data-cta="laser-clinics" className="rounded-full">
+              <Button disableHover href={BOOKING_HREF} prefetch={false} data-cta="laser-clinics" className="rounded-full">
                 Choose your clinic
               </Button>
               <Button disableHover href="tel:+17073582928" data-cta="phone" variant="ghost" className="rounded-full bg-white/75">
@@ -239,7 +239,7 @@ export default function Co2LaserPage() {
               src={HERO_IMAGE}
               alt="A Rella provider performing a device-based skin treatment"
               fill
-              preload
+              loading="eager"
               className="object-cover object-center"
               sizes="(min-width: 1024px) 46vw, 92vw"
             />
@@ -473,7 +473,7 @@ export default function Co2LaserPage() {
             Choose a time in Napa or Vacaville to discuss recovery, timing and alternatives.
           </p>
           <div className="flex flex-col justify-center gap-3 sm:flex-row">
-            <Button disableHover href={BOOKING_HREF} data-cta="laser-clinics" className="rounded-full bg-white !text-rose-text">
+            <Button disableHover href={BOOKING_HREF} prefetch={false} data-cta="laser-clinics" className="rounded-full bg-white !text-rose-text">
               Choose your clinic
             </Button>
             <Button disableHover href="tel:+17073582928" data-cta="phone" variant="ghost">

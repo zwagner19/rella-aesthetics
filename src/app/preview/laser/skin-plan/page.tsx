@@ -1,5 +1,8 @@
 import { requireLaserReview } from "@/lib/laser-pages";
-export const metadata = { title: "90-day skin plan · Draft" };
+export function generateMetadata() {
+  requireLaserReview();
+  return { title: "90-day skin plan · Draft" };
+}
 
 const steps = [
   [

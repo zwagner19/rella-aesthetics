@@ -53,6 +53,7 @@ export function LasersCategoryPage() {
           <div className="mt-12 flex flex-wrap gap-3 sm:gap-4">
             <Link
               href={bookingHref}
+              prefetch={false}
               className="rella-cta-rect rella-cta-rect--filled"
               data-cta="laser-clinics"
             >
@@ -277,6 +278,7 @@ export function LasersCategoryPage() {
           <div className="mt-12 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
             <Link
               href={bookingHref}
+              prefetch={false}
               className="rella-cta-rect rella-cta-rect--filled"
               data-cta="laser-clinics"
             >

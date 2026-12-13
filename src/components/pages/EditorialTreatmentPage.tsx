@@ -38,8 +38,8 @@ export function EditorialTreatmentPage({
   const soleLocation =
     availableLocations.length === 1 ? availableLocations[0] : undefined;
   const callAssisted = Boolean(editorial.callAssisted);
-  const ctaKind = callAssisted ? "phone" : "service-booking";
   const laser = service.slug === "laser-treatments";
+  const ctaKind = laser ? "laser-clinics" : callAssisted ? "phone" : "service-booking";
   const primaryHref = laser ? "#laser-clinics" : callAssisted
     ? RELLA_PHONE_HREF
     : resolveBookingHref({

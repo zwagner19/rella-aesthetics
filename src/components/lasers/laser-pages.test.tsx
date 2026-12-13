@@ -13,9 +13,9 @@ import { locations } from "@/lib/data";
 import { insightPage } from "@/lib/website-insights-contract";
 import { laserActionForPath } from "@/components/layout/MobileConversionBar";
 import { laserMetadata, LASER_REVIEW } from "@/lib/laser-pages";
-import NapaLaserPreview from "@/app/(site)/preview/napa/laser/page";
-import SkinPlanDraft from "@/app/preview/laser/skin-plan/page";
-import DifferentToolsDraft from "@/app/preview/laser/different-tools/page";
+import NapaLaserPreview, { generateMetadata as NapaLaserPreviewMetadata } from "@/app/(site)/preview/napa/laser/page";
+import SkinPlanDraft, { generateMetadata as SkinPlanDraftMetadata } from "@/app/preview/laser/skin-plan/page";
+import DifferentToolsDraft, { generateMetadata as DifferentToolsDraftMetadata } from "@/app/preview/laser/different-tools/page";
 
 const approved = {
   napa: ["ipl", "lhr", "coolpeel", "co2"],
@@ -146,11 +146,14 @@ describe("Laser consultation scope", () => {
     expect(laserActionForPath("/services/co2-laser")).toBe("#co2-clinics");
     expect(laserActionForPath("/napa/botox")).toBeUndefined();
   });
-  it("blocks every review-only page at its render boundary outside preview", () => {
+  it("blocks review-only pages and their metadata outside preview", () => {
     for (const render of [
       NapaLaserPreview,
+      NapaLaserPreviewMetadata,
       SkinPlanDraft,
+      SkinPlanDraftMetadata,
       DifferentToolsDraft,
+      DifferentToolsDraftMetadata,
     ]) {
       if (LASER_REVIEW) expect(render).not.toThrow();
       else expect(render).toThrow(/NEXT_HTTP_ERROR_FALLBACK;404/);
