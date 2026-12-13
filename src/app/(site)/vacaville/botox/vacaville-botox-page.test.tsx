@@ -29,9 +29,9 @@ function decode(text: string) {
 describe("Vacaville Botox page: who treats you", () => {
   it("names Vacaville injectors exactly as the approved team roster does", () => {
     expect(html).toContain('id="vacaville-botox-providers"');
-    expect(html).toContain("Registered nurses on Main Street.");
+    expect(html).toContain("Your injectors on Main Street.");
 
-    for (const name of ["Anna Johnson", "Devyn Pickett"]) {
+    for (const name of ["Anna Johnson", "Warda Harchaoui", "Devyn Pickett", "Marisa Avalos"]) {
       const member = roster.find((entry) => entry.name === name);
       expect(member, name).toBeDefined();
       expect([member?.primaryLocation, member?.alsoServes]).toContain("vacaville");
@@ -82,6 +82,8 @@ describe("Vacaville Botox page: structured data", () => {
   it("reads injector names from the team roster instead of hard-coding new people", () => {
     expect(source).toContain('rosterMember("Anna Johnson")');
     expect(source).toContain('rosterMember("Devyn Pickett")');
+    expect(source).toContain('rosterMember("Warda Harchaoui")');
+    expect(source).toContain('rosterMember("Marisa Avalos")');
     expect(source).toContain('from "@/content/team"');
   });
 });
