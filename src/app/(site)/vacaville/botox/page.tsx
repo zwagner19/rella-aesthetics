@@ -106,7 +106,7 @@ const faqs = [
   {
     question: "Is there a deposit to book a Botox consultation?",
     answer:
-      "Yes. Consultations at Rella Vacaville are booked with a $100 deposit, and the full $100 goes toward any treatment you choose. If you aren't medically a good candidate, or you decide not to go ahead with treatment, the deposit is fully refunded. It simply holds your appointment time.",
+      "Yes. Consultations at Rella Vacaville are booked with a $100 deposit, and the full $100 goes toward any treatment you choose. If you aren't medically a good candidate, or you decide not to go ahead with treatment, the deposit is fully refunded. It simply holds your appointment time. Please give at least 48 hours' notice if you need to cancel or reschedule. Rella may retain your $100 deposit for changes within 48 hours or a no-show. Emergencies are reviewed individually.",
   },
   {
     question: "Do you take Allē or Aspire rewards in Vacaville?",
@@ -126,7 +126,7 @@ const faqs = [
   {
     question: "Where is Rella Aesthetics in Vacaville?",
     answer:
-      "Rella Aesthetics is at 542 Main St in downtown Vacaville, CA 95688. The clinic is open Tuesday through Friday, 9am–5pm, and Saturday, 9am–1pm; it is closed Sunday and Monday.",
+      "Rella Aesthetics is at 542 Main St in downtown Vacaville, CA 95688. The clinic is open Tuesday through Friday, 9am–5pm, and Saturday, 9am–1pm; it is closed Sunday and Monday. Free street parking is available on Main St, and there is a free public lot behind the building.",
   },
   {
     question: "What happens when I select the booking button?",
