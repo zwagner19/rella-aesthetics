@@ -118,7 +118,7 @@ const faqs = [
   {
     question: "How much do CoolPeel and CO2 resurfacing cost?",
     answer:
-      `At both clinics, full-face CoolPeel is ${laserPrices.coolpeel} and full-face DEKA Advance is ${laserPrices.deka}. Napa also offers Phoenix CO2 for ${laserPrices.phoenix}. These prices are for one treatment. Your provider confirms the treatment area and any add-ons before you decide.`,
+      `At both clinics, full-face CoolPeel is ${laserPrices.coolpeel} and full-face DEKA Advance is ${laserPrices.deka}. Napa also offers Phoenix CO2 for ${laserPrices.phoenix}. These prices are for one treatment. At either clinic, three full-face treatments cost ${laserPrices.coolpeelFaceSeries} for CoolPeel or ${laserPrices.dekaFaceSeries} for DEKA Advance. Your provider confirms the treatment area and any add-ons before you decide.`,
   },
   {
     question: "When is the best time of year for CO2 laser?",

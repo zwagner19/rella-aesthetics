@@ -74,12 +74,15 @@ describe("Laser consultation scope", () => {
           "Full face $1,440",
           "DEKA Advance, full face $2,160",
           "Small $180",
-          "Medium or large · Ask for a quote",
+          "Medium $300–$720",
+          "Large $600–$900",
+          "3 full-face treatments $1,100",
+          "each area costs $120 for IPL or $600 for CoolPeel or DEKA",
           "$90 shaving fee",
         ])
           expect(staticText).toContain(value);
         expect(html).not.toMatch(
-          /spider vein|\$(?:50|350|360|600|900|975|980|1,080|1,100|1,320|1,560)\b|6\+2/i,
+          /spider vein|\$(?:50|350|360|975|980|1,080|1,320|1,560)\b|6\+2/i,
         );
         if (city === "napa") {
           expect(laserActionForPath("/preview/napa/laser")).toBe(expected);
@@ -87,15 +90,6 @@ describe("Laser consultation scope", () => {
           for (const value of [
             "Phoenix CO2 $2,400",
             "Laser spot treatment is $240",
-            "Napa series · three treatments",
-            "Rella Photoglow",
-            "Rella Renewal",
-            "Rella Deep Resurfacing",
-            "$3,900",
-            "$5,800",
-            "$1,500",
-            "$5,700",
-            "$7,600",
           ])
             expect(staticText).toContain(value);
           expect(laserMetadata(city).robots).toEqual({
@@ -104,7 +98,7 @@ describe("Laser consultation scope", () => {
           });
         } else {
           expect(html).not.toMatch(
-            /Phoenix|\$2,400|Laser spot treatment|\$360|Napa series|Photoglow|Rella Renewal|Deep Resurfacing/i,
+            /Phoenix|\$2,400|Laser spot treatment|\$360|Napa series/i,
           );
           for (const value of [
             "Tattoo removal",
@@ -115,6 +109,26 @@ describe("Laser consultation scope", () => {
           ])
             expect(staticText).toContain(value);
         }
+      },
+    );
+
+    it(
+      city +
+        " quotes the same six three-treatment series with the correct areas",
+      () => {
+        const copy = staticText.replace(/\s+/g, " ");
+        expect(copy).toContain("Total for three treatments");
+        for (const row of [
+          "IPL · Face only $1,100",
+          "CoolPeel · Face only $3,900",
+          "DEKA · Face only $5,800",
+          "IPL · Rella Photoglow $1,500",
+          "CoolPeel · Rella Renewal $5,700",
+          "DEKA · Rella Deep Resurfacing $7,600",
+        ]) {
+          expect(copy).toContain(row);
+        }
+        expect(copy).toContain("include the face, neck, décolletage and hands");
       },
     );
 
@@ -173,7 +187,11 @@ describe("Laser consultation scope", () => {
             texture:
               recovery.id === "limited"
                 ? []
-                : ["coolpeel", "co2", ...(city === "vacaville" ? ["erbium"] : [])],
+                : [
+                    "coolpeel",
+                    "co2",
+                    ...(city === "vacaville" ? ["erbium"] : []),
+                  ],
             hair: ["lhr"],
             pigment: ["ipl"],
             redness: ["ipl"],

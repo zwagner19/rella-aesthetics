@@ -5,7 +5,13 @@ import { TrustStrip } from "@/components/blocks/TrustStrip";
 import { Button } from "@/components/ui/Button";
 import { locations } from "@/lib/data";
 import { localBusinessSchema } from "@/lib/schemas";
-import { laserPrices, napaSeries, priceNotes } from "@/lib/laser-pricing";
+import {
+  extraAreaPricing,
+  laserPrices,
+  laserSeries,
+  priceNotes,
+  seriesAreas,
+} from "@/lib/laser-pricing";
 import { laserPageCopy } from "@/lib/laser-pages";
 import {
   LASER_CLINICS,
@@ -181,8 +187,9 @@ export function LaserClinicPage({ city }: { city: LaserClinic }) {
               affect recovery.
             </p>
             <p className="mt-4 text-sm leading-6 text-ink/70">
-              Hair removal pricing depends on the area. Ask your provider to
-              confirm the cost of one visit and the total for any series.
+              Both clinics use the same prices. Hair removal is priced by area.
+              Your provider will confirm the area and exact cost at your
+              consult.
             </p>
           </div>
           <table className="w-full table-fixed border-collapse text-left text-sm leading-relaxed text-ink md:text-base">
@@ -237,37 +244,26 @@ export function LaserClinicPage({ city }: { city: LaserClinic }) {
           )}
           <details className="mt-6 border-y border-rule py-5">
             <summary className="cursor-pointer text-base font-medium text-ink">
-              {city === "napa" ? "Treatment series and fees" : "Pricing and fees"}
+              Treatment series and fees
             </summary>
-            {city === "napa" ? (
-              <>
-                <p className="mb-3 mt-5 text-sm font-medium text-ink">
-                  Napa series · three treatments
-                </p>
-                <dl className="max-w-[540px] divide-y divide-rule text-sm text-ink">
-                  {napaSeries.map((rate) => (
-                    <div
-                      key={rate.label}
-                      className="flex justify-between gap-4 py-3"
-                    >
-                      <dt>{rate.label}</dt>
-                      <dd>{rate.amount}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <p className="mt-4 text-sm leading-6 text-ink/80">
-                  Rella Photoglow, Rella Renewal and Rella Deep Resurfacing
-                  include the face, neck, décolletage and hands. Ask your
-                  provider about pricing for a different combination of areas.
-                </p>
-              </>
-            ) : (
-              <p className="mt-4 text-sm leading-6 text-ink/80">
-                Bring a list of the areas you want to treat. Your Vacaville
-                provider can explain which visits a package covers and any
-                extra costs before you decide.
-              </p>
-            )}
+            <p className="mb-3 mt-5 text-sm font-medium text-ink">
+              Total for three treatments
+            </p>
+            <dl className="max-w-[540px] divide-y divide-rule text-sm text-ink">
+              {laserSeries.map((rate) => (
+                <div
+                  key={rate.label}
+                  className="flex justify-between gap-4 py-3"
+                >
+                  <dt>{rate.label}</dt>
+                  <dd>{rate.amount}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-4 text-sm leading-6 text-ink/80">{seriesAreas}</p>
+            <p className="mt-4 text-sm leading-6 text-ink/80">
+              {extraAreaPricing}
+            </p>
             <p className="mt-4 text-sm leading-6 text-ink/80">
               For hair removal, ask how to prepare and when the separate{" "}
               {laserPrices.shaving} shaving fee applies.
@@ -338,7 +334,8 @@ export function LaserClinicPage({ city }: { city: LaserClinic }) {
                   IPL full face
                 </h3>
                 <p className="text-sm leading-7 text-ink/70">
-                  For a full-face IPL photofacial.
+                  One full-face treatment. Three treatments cost{" "}
+                  {laserPrices.iplFaceSeries} total.
                 </p>
               </article>
               <article className="border border-rose bg-white p-7">
@@ -349,7 +346,8 @@ export function LaserClinicPage({ city }: { city: LaserClinic }) {
                   CO2 CoolPeel full face
                 </h3>
                 <p className="text-sm leading-7 text-ink/70">
-                  For full-face CoolPeel resurfacing.
+                  One full-face treatment. Three treatments cost{" "}
+                  {laserPrices.coolpeelFaceSeries} total.
                 </p>
               </article>
             </div>

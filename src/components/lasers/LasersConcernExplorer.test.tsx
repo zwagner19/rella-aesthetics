@@ -75,10 +75,20 @@ it("resets on a clinic switch, keeps answers local and offers a safe fallback", 
       await click("Unwanted hair");
       await click("I’m not sure");
       expect(container.textContent).toContain("Small $180");
-      expect(container.textContent).toContain("Medium or large · Ask for a quote");
-      expect(container.textContent).not.toMatch(/\$(?:50|600|900|975|980)\b/);
+      expect(container.textContent).toContain("Medium $300–$720");
+      expect(container.textContent).toContain("Large $600–$900");
+      expect(container.textContent).not.toMatch(/\$(?:50|975|980)\b/);
+      await click("Change clinic");
+      await click(clinic);
+      await click("Redness");
+      await click("I’m not sure");
+      expect(container.textContent).toContain("Full face $420");
+      expect(container.textContent).toContain("3 full-face treatments $1,100");
+      expect(container.textContent).not.toContain("$1,080");
       expect(booking()).toBe(
-        "https://book.experiencerella.com/book/" + clinic.toLowerCase() + "/laser-consult",
+        "https://book.experiencerella.com/book/" +
+          clinic.toLowerCase() +
+          "/laser-consult",
       );
     }
     expect(location.href).toEqual(url);

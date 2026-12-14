@@ -68,9 +68,13 @@ describe("EditorialTreatmentPage propagation", () => {
     for (const amount of ["$180", "$2,160", "$2,400", "$240", "$250"])
       expect(html).toContain(amount);
     expect(html).toContain("Erbium resurfacing · Vacaville only");
-    expect(html).toContain("Medium or large area");
-    expect(html).toContain("Ask for a quote");
-    expect(html).not.toMatch(/spider vein|\$(?:50|350|600|900|975|980)\b/i);
+    const prices = html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    expect(prices).toContain("Hair removal · Medium area $300–$720");
+    expect(prices).toContain("Hair removal · Large area $600–$900");
+    expect(prices).toContain("IPL · Face only · 3 treatments $1,100");
+    expect(prices).toContain("IPL · Rella Photoglow · 3 treatments $1,500");
+    expect(prices).toContain("each area costs $120 for IPL or $600 for CoolPeel or DEKA");
+    expect(html).not.toMatch(/spider vein|Ask for a quote|\$(?:50|350|975|980|1,080)\b/i);
     expect(html).toContain("CoolPeel");
   });
 

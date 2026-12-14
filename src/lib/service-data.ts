@@ -1,3 +1,4 @@
+import { extraAreaPricing, seriesAreas } from "@/lib/laser-pricing";
 import { MEMBER_TOUCH_UP } from "@/lib/napa-botox-facts";
 
 export interface ServicePageData {
@@ -381,7 +382,8 @@ export const servicePages: ServicePageData[] = [
     },
     pricing: {
       heading: "Pricing",
-      body: "Hair removal pricing depends on the area. At your consultation, ask for the price of one visit and the total for any recommended series. For Erbium resurfacing, ask your Vacaville provider for a quote.",
+      body: `Napa and Vacaville use the same prices for shared treatments. For hair removal, your provider will confirm the area and exact price at your consultation. ${seriesAreas}`,
+      note: extraAreaPricing,
     },
     faq: [
       { question: "How many laser sessions do I need?", answer: "The number and spacing of procedures depend on the modality, indication, treatment area, settings, individual response, and goals. Your provider will explain the proposed plan without promising a fixed series or result." },
