@@ -116,6 +116,6 @@ export const napaHouseTreatmentLinks = [
   { label: "Microneedling", href: "/napa/microneedling", note: "Standard and RF microneedling, chosen after a skin consult." },
   { label: "Chemical peels", href: "/napa/chemical-peel", note: "MicroPeel Sensitive, MicroPeel Plus 30 and Universal Peel with our esthetician." },
   { label: "CO2 laser & CoolPeel", href: "/services/co2-laser", note: "Resurfacing at Napa House, starting with a laser consult to set depth." },
-  { label: "Laser treatments", href: "/napa/laser/", note: "Laser and light-based options at Napa House, starting with a consult." },
+  { label: "Laser treatments", href: "/napa/laser/", note: "Compare laser hair removal, IPL and resurfacing at a Napa consult." },
   { label: "Hyperhidrosis", href: "/napa/hyperhidrosis/", note: "Care for excessive sweating, reviewed with a provider at Napa House." },
 ] as const;
