@@ -92,10 +92,16 @@ describe("Laser consultation scope", () => {
             "Laser spot treatment is $240",
           ])
             expect(staticText).toContain(value);
-          expect(laserMetadata(city).robots).toEqual({
-            index: false,
-            follow: false,
-          });
+          expect(laserMetadata(city).robots).toBeUndefined();
+          expect(laserMetadata(city).alternates?.canonical).toBe(
+            "https://experiencerella.com/napa/laser/",
+          );
+          if (LASER_REVIEW) {
+            expect(NapaLaserPreviewMetadata().robots).toEqual({
+              index: false,
+              follow: false,
+            });
+          }
         } else {
           expect(html).not.toMatch(
             /Phoenix|\$2,400|Laser spot treatment|\$360|Napa series/i,

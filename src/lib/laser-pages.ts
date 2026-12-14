@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LASER_CLINICS, type LaserClinic } from "./lasers-category";
 
-// The public edge currently owns /napa/laser/ and Next has a legacy redirect.
-// Keep both unchanged. These are build-scoped routes, never a request override.
+// The two editorial drafts and the original review link stay preview-only.
 export const LASER_REVIEW =
   process.env.VERCEL_ENV === "preview" ||
   (!process.env.VERCEL_ENV && process.env.NODE_ENV === "development");
@@ -12,9 +11,7 @@ export function requireLaserReview() {
   if (!LASER_REVIEW) notFound();
 }
 
-export const NAPA_LASER_HREF = LASER_REVIEW
-  ? "/preview/napa/laser"
-  : "/napa/laser/";
+export const NAPA_LASER_HREF = "/napa/laser/";
 
 export const laserPageCopy = {
   napa: {
@@ -84,7 +81,6 @@ export function laserMetadata(city: LaserClinic): Metadata {
     title: copy.title,
     description,
     alternates: { canonical: "https://experiencerella.com" + canonical },
-    ...(city === "napa" ? { robots: { index: false, follow: false } } : {}),
     openGraph: {
       title: copy.title,
       description,

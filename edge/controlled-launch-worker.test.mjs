@@ -85,6 +85,37 @@ test("Napa HydraFacial is served from the Next.js origin, not WordPress", async 
   assert.equal(io.calls[0].url, `https://${ORIGIN}/napa/hydrafacial?utm_source=fixture`);
   assert.equal(result.headers.get("X-Robots-Tag"), null);
 });
+test("Napa laser keeps the old slash canonical and the original query in a single redirect", async () => {
+  for (const host of ["experiencerella.com", "www.experiencerella.com"]) for (const method of ["GET", "HEAD"]) {
+    const io = fixture();
+    const result = await handleRequest(new Request(`https://${host}/napa/laser?ref=one%20two&ref=three`, { method }), env, io.fetcher);
+    assert.equal(result.status, 301);
+    assert.equal(result.headers.get("Location"), "https://experiencerella.com/napa/laser/?ref=one%20two&ref=three");
+    assert.equal(io.calls.length, 0);
+  }
+});
+test("Napa laser serves only the verified page from the website origin", async () => {
+  assert.deepEqual(WORDPRESS_LANDINGS, ["/napa/filler", "/napa/hyperhidrosis"]);
+  for (const method of ["GET", "HEAD"]) {
+    const io = fixture(page("/napa/laser/", { "X-Robots-Tag": "noindex" }));
+    const result = await handleRequest(new Request("https://experiencerella.com/napa/laser/?ref=test", { method }), env, io.fetcher);
+    assert.equal(io.calls.length, 1);
+    assert.equal(io.calls[0].url, `https://${ORIGIN}/napa/laser/?ref=test`);
+    assert.equal(result.status, 200);
+    assert.equal(result.headers.get("X-Robots-Tag"), null);
+    assert.equal((await result.text()).length === 0, method === "HEAD");
+  }
+  const wrong = fixture(page("/services/laser-treatments"));
+  assert.equal((await handleRequest(new Request("https://experiencerella.com/napa/laser/"), env, wrong.fetcher)).status, 502);
+});
+test("Napa laser never replays submissions on either URL", async () => {
+  for (const slash of ["", "/"]) {
+    const io = fixture();
+    const result = await handleRequest(new Request(`https://experiencerella.com/napa/laser${slash}`, { method: "POST", body: "synthetic" }), env, io.fetcher);
+    assert.equal(result.status, 405);
+    assert.equal(io.calls.length, 0);
+  }
+});
 for (const path of WORDPRESS_LANDINGS) for (const slash of ["", "/"]) {
   test(`preserves WordPress landing ${path}${slash} and its query without following or rewriting`, async () => {
     const input = new Request(`https://experiencerella.com${path}${slash}?gclid=TEST-readonly&utm_source=fixture`);

@@ -5,7 +5,7 @@
 export const SITE_ORIGIN_MARKER = "next-controlled-launch-v1";
 export const PUBLIC_ORIGIN = "https://experiencerella.com";
 export const WORDPRESS_LANDINGS = Object.freeze([
-  "/napa/laser", "/napa/filler", "/napa/hyperhidrosis",
+  "/napa/filler", "/napa/hyperhidrosis",
 ]);
 const PUBLIC_HOSTS = new Set(["experiencerella.com", "www.experiencerella.com"]);
 const WP_PREFIXES = ["/wp-content", "/wp-includes", "/wp-json", "/wp-admin"];
@@ -87,6 +87,13 @@ export async function handleRequest(request, env = {}, fetcher = fetch) {
     return new Response(null, { status: 308, headers: { Location: canonical.href, "Cache-Control": "no-store" } });
   }
   if (oldNapaHome) return failure(405);
+  // Preserve the indexed slash URL, its existing 301 and all incoming query parameters.
+  if (publicUrl.pathname === "/napa/laser") {
+    if (!read) return failure(405);
+    const canonical = new URL(publicUrl); canonical.protocol = "https:";
+    canonical.hostname = "experiencerella.com"; canonical.pathname = "/napa/laser/";
+    return new Response(null, { status: 301, headers: { Location: canonical.href, "Cache-Control": "no-store" } });
+  }
   // Napa Botox moved from WordPress to the Next.js page. Permanently redirect the
   // old slash URL (still indexed) to the slashless canonical, keeping the query.
   if (publicUrl.pathname === "/napa/botox/") {

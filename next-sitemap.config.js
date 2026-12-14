@@ -90,13 +90,12 @@ module.exports = {
     additionalSitemaps: [],
   },
   transform: async (config, path) => {
-    // These three treatment pages still belong to WordPress, whose canonical URLs
-    // retain their slash. Normalize build-discovered Next routes to that same
-    // public URL, without changing slashless URLs for the new site.
-    const wordpressPath = [
+    // Napa laser retains its existing slash canonical after moving to Next.
+    // Filler and hyperhidrosis still use the same URL convention in WordPress.
+    const retainSlash = [
       "/napa/filler", "/napa/hyperhidrosis", "/napa/laser",
     ].includes(path.replace(/\/$/, ""));
-    const canonicalPath = wordpressPath ? `${path.replace(/\/$/, "")}/` : path;
+    const canonicalPath = retainSlash ? `${path.replace(/\/$/, "")}/` : path;
     const priorityMap = {
       "/": 1.0,
       "/services": 0.9,
@@ -126,10 +125,10 @@ module.exports = {
 
     return {
       loc: canonicalPath,
-      ...(wordpressPath ? { trailingSlash: true } : {}),
+      ...(retainSlash ? { trailingSlash: true } : {}),
       changefreq: path.startsWith("/blog") ? "daily" : config.changefreq,
       priority:
-        priorityMap[wordpressPath ? path.replace(/\/$/, "") : path] ??
+        priorityMap[retainSlash ? path.replace(/\/$/, "") : path] ??
         (path.startsWith("/services/") ? 0.8 : config.priority),
       lastmod: config.autoLastmod ? new Date().toISOString() : undefined,
     };

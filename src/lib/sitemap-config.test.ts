@@ -53,7 +53,7 @@ describe("generated sitemap contract", () => {
     expect(paths.find((entry) => entry.loc === "/")?.priority).toBe(1);
   });
 
-  it("keeps the three retained WordPress treatment landings on their public slash canonical", async () => {
+  it("keeps the three historical Napa treatment paths on their public slash canonical", async () => {
     const transform = sitemapConfig.transform;
     if (!transform) throw new Error("Sitemap transform is required");
     const config = { ...sitemapConfig, transform } as AdditionalPathsConfig;
