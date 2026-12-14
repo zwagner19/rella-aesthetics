@@ -59,7 +59,7 @@ export const services = [
     slug: "laser-treatments",
     title: "Laser Treatments",
     category: "Body & Wellness",
-    description: "IPL, laser hair removal, and Erbium skin resurfacing.",
+    description: "IPL and laser hair removal at both clinics. Erbium resurfacing in Vacaville only.",
     image: "/images/treatments/laser-treatment.webp",
     imageAlt: "A Rella provider performing a device-based skin treatment",
   },

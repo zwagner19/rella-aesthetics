@@ -40,10 +40,12 @@ it("resets on a clinic switch, keeps answers local and offers a safe fallback", 
     expect(container.textContent).toContain("4 square inches $250");
     await click("Change clinic");
     await click("Vacaville");
-    await click("Spider veins");
+    expect(container.textContent).not.toMatch(/spider vein/i);
+    await click("Texture");
     await click("I can plan");
-    expect(container.textContent).toContain("Ask for a quote");
-    expect(container.textContent).not.toMatch(/\$350|\$420|Erbium|Phoenix/);
+    expect(container.textContent).toContain("Erbium resurfacing");
+    expect(container.textContent).toContain("Pricing at consultation");
+    expect(container.textContent).not.toMatch(/spider vein|\$900|Phoenix/i);
     expect(booking()).toBe(
       "https://book.experiencerella.com/book/vacaville/laser-consult",
     );
@@ -67,6 +69,18 @@ it("resets on a clinic switch, keeps answers local and offers a safe fallback", 
     expect(booking()).toBe(
       "https://book.experiencerella.com/book/napa/laser-consult",
     );
+    for (const clinic of ["Napa", "Vacaville"]) {
+      await click("Change clinic");
+      await click(clinic);
+      await click("Unwanted hair");
+      await click("I’m not sure");
+      expect(container.textContent).toContain("Small $180");
+      expect(container.textContent).toContain("Medium or large · Ask for a quote");
+      expect(container.textContent).not.toMatch(/\$(?:50|600|900|975|980)\b/);
+      expect(booking()).toBe(
+        "https://book.experiencerella.com/book/" + clinic.toLowerCase() + "/laser-consult",
+      );
+    }
     expect(location.href).toEqual(url);
     expect(
       container.querySelector("form,input,textarea,select,iframe"),

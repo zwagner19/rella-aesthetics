@@ -65,9 +65,12 @@ describe("EditorialTreatmentPage propagation", () => {
     expect(html).toContain("Phoenix CO2 · Napa only");
     expect(html).toContain("Laser spot treatment · Napa only");
     expect(html).toContain("4 square inches · Vacaville only");
-    for (const amount of ["$180", "$600", "$900", "$2,160", "$2,400", "$240", "$250"])
+    for (const amount of ["$180", "$2,160", "$2,400", "$240", "$250"])
       expect(html).toContain(amount);
-    expect(html).not.toMatch(/Erbium|\$(?:50|350|975)\b/);
+    expect(html).toContain("Erbium resurfacing · Vacaville only");
+    expect(html).toContain("Medium or large area");
+    expect(html).toContain("Ask for a quote");
+    expect(html).not.toMatch(/spider vein|\$(?:50|350|600|900|975|980)\b/i);
     expect(html).toContain("CoolPeel");
   });
 

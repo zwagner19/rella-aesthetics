@@ -1,25 +1,18 @@
 import type { LaserClinic, LaserToolId } from "./lasers-category";
 
-// Reviewed 2026-12-13 against Boulevard Manage Location > Services AND
-// the public Rella menu for each clinic. Service labels retain their scope.
-// Keep estimates, disabled services, conflicting prices and specials out.
+// Checked Dec 13, 2026. Use the treatment menu for quotes. A booking
+// entry is not a package total. Keep variable and conflicting prices
+// off the page and scope the Napa menu's series to that clinic.
 export const laserPrices = {
   ipl: "$420",
   coolpeel: "$1,440",
   deka: "$2,160",
   phoenix: "$2,400",
   hairSmall: "$180",
-  hairMedium: "$600",
-  hairLarge: "$900",
+  hairOther: "Ask for a quote",
   tattoo: "$250",
   spot: "$240",
   shaving: "$90",
-  iplFaceSeries: "$1,080",
-  iplNeckSeries: "$1,320",
-  iplChestSeries: "$1,560",
-  co2Neck: "$600",
-  co2Chest: "$600",
-  co2Hands: "$360",
 } as const;
 
 const p = laserPrices;
@@ -29,8 +22,8 @@ export const treatmentPriceRows = [
   { label: "CO2 CoolPeel Full Face", amount: p.coolpeel },
   { label: "DEKA Advance CO2 · Full face", amount: p.deka },
   { label: "Hair removal · Small area", amount: p.hairSmall },
-  { label: "Hair removal · Medium area", amount: p.hairMedium },
-  { label: "Hair removal · Large area", amount: p.hairLarge },
+  { label: "Hair removal · Medium or large area", amount: p.hairOther },
+  { label: "Erbium resurfacing · Vacaville only", amount: "At consultation" },
   { label: "Phoenix CO2 · Napa only", amount: p.phoenix },
   { label: "Laser spot treatment · Napa only", amount: p.spot },
   {
@@ -46,8 +39,7 @@ export function priceNotes(city: LaserClinic, tool: LaserToolId): string[] {
     case "lhr":
       return [
         `Small ${p.hairSmall}`,
-        `Medium ${p.hairMedium}`,
-        `Large ${p.hairLarge}`,
+        `Medium or large · ${p.hairOther}`,
       ];
     case "coolpeel":
       return [`Full face ${p.coolpeel}`];
@@ -58,13 +50,15 @@ export function priceNotes(city: LaserClinic, tool: LaserToolId): string[] {
       ];
     case "tattoo":
       return city === "vacaville" ? [`4 square inches ${p.tattoo}`] : [];
-    case "spider":
-      return city === "vacaville" ? ["Ask for a quote"] : [];
+    case "erbium":
+      return city === "vacaville" ? ["Pricing at consultation"] : [];
   }
 }
 
-export const iplSeries = [
-  { label: "Full face", amount: p.iplFaceSeries },
-  { label: "Face and neck", amount: p.iplNeckSeries },
-  { label: "Face, neck and décolleté", amount: p.iplChestSeries },
+export const napaSeries = [
+  { label: "CoolPeel · Face only", amount: "$3,900" },
+  { label: "DEKA · Face only", amount: "$5,800" },
+  { label: "IPL · Rella Photoglow", amount: "$1,500" },
+  { label: "CoolPeel · Rella Renewal", amount: "$5,700" },
+  { label: "DEKA · Rella Deep Resurfacing", amount: "$7,600" },
 ] as const;

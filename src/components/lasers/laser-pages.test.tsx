@@ -26,7 +26,7 @@ import DifferentToolsDraft, {
 
 const approved = {
   napa: ["ipl", "lhr", "coolpeel", "co2"],
-  vacaville: ["ipl", "lhr", "coolpeel", "co2", "tattoo", "spider"],
+  vacaville: ["ipl", "lhr", "coolpeel", "co2", "tattoo", "erbium"],
 };
 
 describe("Laser consultation scope", () => {
@@ -52,7 +52,7 @@ describe("Laser consultation scope", () => {
         expect(staticText).toContain("48 hours");
         expect(staticText).toContain("parking");
         expect(staticText).not.toMatch(
-          /no downtime|safe for all|free consult|from \$|[~]?[7-8]00\b|painless|VERIFY|ASSET NEEDED/i,
+          /no downtime|safe for all|free consult|from \$|\$[78]00\b|painless|VERIFY|ASSET NEEDED/i,
         );
         const hrefs = [
           ...html.matchAll(
@@ -67,30 +67,35 @@ describe("Laser consultation scope", () => {
           "redness",
           "hair",
           "texture",
-          ...(city === "vacaville" ? ["tattoo", "spider"] : []),
+          ...(city === "vacaville" ? ["tattoo"] : []),
         ]);
         for (const value of [
           "Full face $420",
           "Full face $1,440",
           "DEKA Advance, full face $2,160",
           "Small $180",
-          "Medium $600",
-          "Large $900",
-          "$1,080",
-          "$1,320",
-          "$1,560",
-          "three treatments",
+          "Medium or large · Ask for a quote",
           "$90 shaving fee",
         ])
           expect(staticText).toContain(value);
-        expect(html).not.toMatch(/Erbium|\$(?:50|350|975)\b|6\+2/i);
+        expect(html).not.toMatch(
+          /spider vein|\$(?:50|350|360|600|900|975|980|1,080|1,100|1,320|1,560)\b|6\+2/i,
+        );
         if (city === "napa") {
           expect(laserActionForPath("/preview/napa/laser")).toBe(expected);
-          expect(html).not.toMatch(/tattoo|spider vein|542 Main/i);
+          expect(html).not.toMatch(/tattoo|Erbium|542 Main/i);
           for (const value of [
             "Phoenix CO2 $2,400",
             "Laser spot treatment is $240",
-            "$360",
+            "Napa series · three treatments",
+            "Rella Photoglow",
+            "Rella Renewal",
+            "Rella Deep Resurfacing",
+            "$3,900",
+            "$5,800",
+            "$1,500",
+            "$5,700",
+            "$7,600",
           ])
             expect(staticText).toContain(value);
           expect(laserMetadata(city).robots).toEqual({
@@ -99,13 +104,14 @@ describe("Laser consultation scope", () => {
           });
         } else {
           expect(html).not.toMatch(
-            /Phoenix|\$2,400|Laser spot treatment|\$360|Napa CO2 add-ons/i,
+            /Phoenix|\$2,400|Laser spot treatment|\$360|Napa series|Photoglow|Rella Renewal|Deep Resurfacing/i,
           );
           for (const value of [
             "Tattoo removal",
             "4 square inches $250",
-            "Spider vein removal",
-            "Ask for a quote",
+            "Erbium resurfacing",
+            "Pricing at consultation",
+            "only in Vacaville",
           ])
             expect(staticText).toContain(value);
         }
@@ -164,12 +170,14 @@ describe("Laser consultation scope", () => {
             (t) => t.id,
           );
           const expectedIds = {
-            texture: recovery.id === "limited" ? [] : ["coolpeel", "co2"],
+            texture:
+              recovery.id === "limited"
+                ? []
+                : ["coolpeel", "co2", ...(city === "vacaville" ? ["erbium"] : [])],
             hair: ["lhr"],
             pigment: ["ipl"],
             redness: ["ipl"],
             tattoo: city === "vacaville" ? ["tattoo"] : [],
-            spider: city === "vacaville" ? ["spider"] : [],
           }[concern.id];
           expect(options).toEqual(expectedIds);
           for (const id of options) expect(approved[city]).toContain(id);

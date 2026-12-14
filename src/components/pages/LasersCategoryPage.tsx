@@ -107,7 +107,7 @@ export function LasersCategoryPage() {
             Different tools. Different jobs.
           </h2>
           <p className="mt-6 max-w-[36rem] text-base font-light leading-relaxed text-silver md:text-lg">
-            Both clinics offer IPL, hair removal, CoolPeel and DEKA Advance. Napa also offers Phoenix CO2. Tattoo and spider vein removal are available in Vacaville.
+            Both clinics offer IPL, hair removal, CoolPeel and DEKA Advance. Napa also offers Phoenix CO2. Erbium resurfacing and tattoo removal are available only in Vacaville.
           </p>
           <ul className="mt-16 space-y-0 border-t border-rule">
             {LASERS_TOOLS.map((tool) => (

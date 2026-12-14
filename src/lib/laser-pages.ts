@@ -41,7 +41,7 @@ export const laserPageCopy = {
       {
         question: "What will my treatment cost?",
         answer:
-          "Compare the single-treatment prices above, including separate options for CoolPeel, DEKA Advance and Phoenix CO2. Your provider will confirm the area, any add-ons and the total before treatment.",
+          "Hair removal pricing depends on the area. For resurfacing, compare CoolPeel, DEKA Advance and Phoenix CO2 above. Your provider can confirm the cost of a visit and explain any series pricing.",
       },
     ],
   },
@@ -63,9 +63,9 @@ export const laserPageCopy = {
           "Start with the Initial Laser Consult. Bring questions about brown spots or redness and tell your provider about recent sun exposure before deciding on IPL.",
       },
       {
-        question: "Can I ask about tattoo or spider vein removal?",
+        question: "Where can I discuss Erbium resurfacing?",
         answer:
-          "Yes. At the Main Street clinic, your provider can assess the area and explain timing, recovery and the cost for your visit before you decide.",
+          "Rella offers Erbium resurfacing only in Vacaville. Book the Initial Laser Consult at our Main Street clinic to discuss recovery and pricing. Your provider will help you decide whether to schedule treatment.",
       },
       {
         question: "Can I come in on Saturday?",

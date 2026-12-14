@@ -356,7 +356,7 @@ export const servicePages: ServicePageData[] = [
     heroDescription: "Consultation-led laser and light-based options selected around your skin, goals, treatment area, and recovery needs.",
     whatItIs: {
       heading: "What Are Laser Treatments?",
-      body: "Both clinics offer IPL, laser hair removal, CoolPeel and DEKA Advance CO2 resurfacing. At Napa House, you can also ask about Phoenix CO2 and laser spot treatment. In Vacaville, you can discuss tattoo removal and spider vein removal.",
+      body: "Both clinics offer IPL, laser hair removal, CoolPeel and DEKA Advance CO2 resurfacing. At Napa House, you can also ask about Phoenix CO2 and laser spot treatment. Erbium resurfacing and tattoo removal are available only in Vacaville. Start with a laser consultation to discuss either option.",
     },
     whoItsFor: {
       heading: "Who Is It For?",
@@ -381,7 +381,7 @@ export const servicePages: ServicePageData[] = [
     },
     pricing: {
       heading: "Pricing",
-      body: "Prices are for one treatment at either clinic unless a location is shown. Ask your provider to confirm the area, any additional fees and the total before treatment. For spider vein removal in Vacaville, request a quote at your consultation.",
+      body: "Hair removal pricing depends on the area. At your consultation, ask for the price of one visit and the total for any recommended series. For Erbium resurfacing, ask your Vacaville provider for a quote.",
     },
     faq: [
       { question: "How many laser sessions do I need?", answer: "The number and spacing of procedures depend on the modality, indication, treatment area, settings, individual response, and goals. Your provider will explain the proposed plan without promising a fixed series or result." },

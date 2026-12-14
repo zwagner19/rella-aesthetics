@@ -13,7 +13,6 @@ export const LASERS_CONCERNS = [
   { id: "hair", label: "Unwanted hair" },
   { id: "texture", label: "Texture, fine lines & acne scars" },
   { id: "tattoo", label: "Tattoo removal" },
-  { id: "spider", label: "Spider veins" },
 ] as const;
 export const RECOVERY_CHOICES = [
   { id: "limited", label: "I have little time for recovery" },
@@ -81,12 +80,12 @@ export const LASERS_TOOLS = [
     href: LASERS_DETAIL_HREF,
   },
   {
-    id: "spider",
-    name: "Spider vein removal",
-    job: "Have a provider assess the area in Vacaville before planning treatment.",
-    recovery: "Ask about visible changes and when you can resume your routine.",
-    concerns: ["spider"],
-    needsRecoveryPlanning: false,
+    id: "erbium",
+    name: "Erbium resurfacing",
+    job: "Available only in Vacaville. Ask about Erbium at your laser consultation.",
+    recovery: "Discuss healing time and aftercare with your provider.",
+    concerns: ["texture"],
+    needsRecoveryPlanning: true,
     href: LASERS_DETAIL_HREF,
   },
 ] as const satisfies readonly Tool[];
@@ -101,7 +100,7 @@ export const LASER_CLINICS = {
   vacaville: {
     name: "Vacaville",
     booking: "https://book.experiencerella.com/book/vacaville/laser-consult",
-    tools: ["ipl", "lhr", "coolpeel", "co2", "tattoo", "spider"],
+    tools: ["ipl", "lhr", "coolpeel", "co2", "tattoo", "erbium"],
   },
 } as const satisfies Record<
   "napa" | "vacaville",

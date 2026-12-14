@@ -95,7 +95,7 @@ const primaryCategories: readonly Category[] = [
       {
         name: "Erbium resurfacing",
         summary:
-          "Resurfacing considered for texture, tone, fine lines, sun damage, and acne scars after assessment.",
+          "Available only in Vacaville. Ask about Erbium at your laser consultation.",
       },
       {
         name: "CO2 CoolPeel",

@@ -27,6 +27,8 @@ describe("LasersCategoryPage discovery prototype", () => {
     expect(html).toContain("id=\"explore-by-concern\"");
     expect(html).not.toContain("Investment");
     expect(html).not.toContain("$420");
+    expect(html).not.toMatch(/spider vein/i);
+    expect(html).toContain("Erbium resurfacing and tattoo removal are available only in Vacaville.");
     expect(html).not.toContain("How the experience unfolds");
   });
 

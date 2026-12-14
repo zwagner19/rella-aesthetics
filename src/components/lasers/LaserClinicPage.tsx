@@ -5,7 +5,7 @@ import { TrustStrip } from "@/components/blocks/TrustStrip";
 import { Button } from "@/components/ui/Button";
 import { locations } from "@/lib/data";
 import { localBusinessSchema } from "@/lib/schemas";
-import { iplSeries, laserPrices, priceNotes } from "@/lib/laser-pricing";
+import { laserPrices, napaSeries, priceNotes } from "@/lib/laser-pricing";
 import { laserPageCopy } from "@/lib/laser-pages";
 import {
   LASER_CLINICS,
@@ -181,8 +181,8 @@ export function LaserClinicPage({ city }: { city: LaserClinic }) {
               affect recovery.
             </p>
             <p className="mt-4 text-sm leading-6 text-ink/70">
-              Prices are for one treatment unless a series is specified. Your
-              provider confirms the area and total before treatment.
+              Hair removal pricing depends on the area. Ask your provider to
+              confirm the cost of one visit and the total for any series.
             </p>
           </div>
           <table className="w-full table-fixed border-collapse text-left text-sm leading-relaxed text-ink md:text-base">
@@ -237,28 +237,35 @@ export function LaserClinicPage({ city }: { city: LaserClinic }) {
           )}
           <details className="mt-6 border-y border-rule py-5">
             <summary className="cursor-pointer text-base font-medium text-ink">
-              IPL packages and additional fees
+              {city === "napa" ? "Treatment series and fees" : "Pricing and fees"}
             </summary>
-            <p className="mb-3 mt-5 text-sm font-medium text-ink">
-              IPL packages · three treatments
-            </p>
-            <dl className="max-w-[540px] divide-y divide-rule text-sm text-ink">
-              {iplSeries.map((rate) => (
-                <div
-                  key={rate.label}
-                  className="flex justify-between gap-4 py-3"
-                >
-                  <dt>{rate.label}</dt>
-                  <dd>{rate.amount}</dd>
-                </div>
-              ))}
-            </dl>
-            {city === "napa" && (
+            {city === "napa" ? (
+              <>
+                <p className="mb-3 mt-5 text-sm font-medium text-ink">
+                  Napa series · three treatments
+                </p>
+                <dl className="max-w-[540px] divide-y divide-rule text-sm text-ink">
+                  {napaSeries.map((rate) => (
+                    <div
+                      key={rate.label}
+                      className="flex justify-between gap-4 py-3"
+                    >
+                      <dt>{rate.label}</dt>
+                      <dd>{rate.amount}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="mt-4 text-sm leading-6 text-ink/80">
+                  Rella Photoglow, Rella Renewal and Rella Deep Resurfacing
+                  include the face, neck, décolletage and hands. Ask your
+                  provider about pricing for a different combination of areas.
+                </p>
+              </>
+            ) : (
               <p className="mt-4 text-sm leading-6 text-ink/80">
-                Napa CO2 add-ons are {laserPrices.co2Neck} for the neck,{" "}
-                {laserPrices.co2Chest} for the décolleté and{" "}
-                {laserPrices.co2Hands} for the hands. Ask which add-ons are
-                available with your treatment.
+                Bring a list of the areas you want to treat. Your Vacaville
+                provider can explain which visits a package covers and any
+                extra costs before you decide.
               </p>
             )}
             <p className="mt-4 text-sm leading-6 text-ink/80">
