@@ -1,6 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { RestoreGuide } from "./RestoreGuide";
+import { returnCode } from "./return-code";
 import styles from "./plan.module.css";
 import { Button } from "@/components/ui/Button";
 import {
@@ -83,6 +85,16 @@ export function Planner() {
       aria-labelledby="plan-heading"
       className={styles.planner + " border-t border-rule pt-6 print:pt-2"}
     >
+      {!built && (
+        <RestoreGuide
+          onRestore={({ clinic, topic, photos, date, done, paused }) => {
+            setOptions({ clinic, topic, photos, date });
+            setDone(done);
+            setPaused(paused);
+            showGuide(true);
+          }}
+        />
+      )}
       <div className="mb-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 print:mb-2">
         <h2
           id="plan-heading"
@@ -367,7 +379,7 @@ export function Planner() {
             })}
           </ol>
           <div className="hidden print:block">
-            <h3 className="mt-5 text-base font-medium">Notes from my visit</h3>
+            <h3 className="mt-4 text-base font-medium">Notes from my visit</h3>
             {[
               "What we decided",
               "What I want to ask next",
@@ -384,10 +396,23 @@ export function Planner() {
           <section
             ref={keep}
             tabIndex={-1}
-            className="my-6 scroll-mt-6 print:hidden"
+            className="my-6 scroll-mt-6 print:my-2"
             aria-label="Keep your guide"
           >
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            <div className="mb-5 border-b border-rule pb-5 print:mb-0 print:pb-1">
+              <p className="text-base font-medium print:text-sm">
+                Guide code &nbsp;
+                <code className="select-all tracking-wider">
+                  {returnCode({ clinic, topic, photos, date, done, paused })}
+                </code>
+              </p>
+              <p className="mt-1 max-w-xl text-sm leading-6 print:text-xs">
+                Enter this code under “Returning with a code?” to reopen your
+                guide. Save a new copy after changes. Anyone with the code can
+                see these choices, so keep it private.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3 print:hidden">
               <Button
                 variant="dark"
                 type="button"
@@ -412,8 +437,8 @@ export function Planner() {
                 Start over
               </button>
             </div>
-            <p className="mt-3 text-sm leading-6 text-silver">
-              Save your guide before leaving. It clears on refresh.{" "}
+            <p className="mt-3 text-sm leading-6 text-silver print:hidden">
+              This page clears on refresh.{" "}
               {paused
                 ? "Previously saved calendar reminders must be changed in your calendar."
                 : !date

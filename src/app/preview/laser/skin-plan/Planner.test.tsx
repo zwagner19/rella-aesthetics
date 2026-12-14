@@ -59,6 +59,18 @@ it("keeps a reversible, provider-led guide local and routes only to the chosen c
     await button("Pause guide");
     expect(find("a")).toBeNull();
     expect(find("input[type=checkbox]")?.hasAttribute("disabled")).toBe(true);
+    const code = find("code")!.textContent!;
+    await button("Start over");
+    await tap(find("summary"));
+    const entry = find("input[type=text]") as HTMLInputElement;
+    entry.value = "1-wrong";
+    await button("Open my guide");
+    expect(find("[role=alert]")).toBeTruthy();
+    entry.value = code;
+    await button("Open my guide");
+    expect(find("code")?.textContent).toBe(code);
+    expect(text()).toContain("Paused");
+    expect(text()).toContain("colors of my tattoo");
     await button("Resume guide");
     await tap(find('input[aria-label="Consultation reviewed"]'));
     expect(booking()).toBeUndefined();
