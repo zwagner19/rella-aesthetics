@@ -327,17 +327,24 @@ describe("paid aesthetics eligibility and URL boundaries", () => {
     const require = createRequire(import.meta.url);
     const sitemap = require("../../next-sitemap.config.js") as { additionalPaths(config: unknown): Promise<Array<{ loc: string }>> };
     const sitemapPaths = (await sitemap.additionalPaths(sitemap)).map(item => item.loc);
-    // Sitemap discovery covers both applications. The edge keeps these five
-    // pages on WordPress, so listing them must not expand the Next controller's
-    // capture scope. Its existing /napa/botox implementation is still covered
-    // independently by staticPages below.
+    // Only pages still served by WordPress are outside the site's consent controller.
+    for (const path of ["/napa/laser", "/napa/laser/"]) {
+      expect(isApprovedAestheticsPage("experiencerella.com", path)).toBe(true);
+    }
     const retainedWordPressPages = new Set<string>(WORDPRESS_LANDINGS);
     const isWordPressLanding = (path: string) => retainedWordPressPages.has(path.replace(/\/$/, ""));
     const wordpressSitemapPaths = sitemapPaths.filter(isWordPressLanding);
     expect(wordpressSitemapPaths).toHaveLength(WORDPRESS_LANDINGS.length);
     expect(new Set(wordpressSitemapPaths.map(path => path.replace(/\/$/, "")))).toEqual(retainedWordPressPages);
+    // Laser review URLs must stay outside public attribution, even though
+    // they have static pages during a preview build.
+    const reviewOnly = new Set(["/preview/napa/laser", "/preview/laser/skin-plan", "/preview/laser/different-tools"]);
+    for (const path of reviewOnly) {
+      expect(sitemapPaths).not.toContain(path);
+      expect(isApprovedAestheticsPage("experiencerella.com", path), path).toBe(false);
+    }
     const routes = [
-      ...staticPages(app).filter(path => !["/booking", "/wpbc-booking-received"].includes(path) && !path.startsWith("/gift-cards/black-friday/demo")),
+      ...staticPages(app).filter(path => !reviewOnly.has(path) && !["/booking", "/wpbc-booking-received"].includes(path) && !path.startsWith("/gift-cards/black-friday/demo")),
       ...sitemapPaths.filter(path => !isWordPressLanding(path)),
       ...servicePages.filter(service => service.slug !== "weight-loss").map(service => `/services/${service.slug}`),
       ...LOCAL_EDITORIAL_POSTS.map(post => `/blog/${post.slug}`),

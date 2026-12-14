@@ -6,7 +6,7 @@ interface TreatmentFinalCtaProps {
   body: string;
   ctaHref: string;
   ctaLabel: string;
-  ctaKind: "service-booking" | "phone";
+  ctaKind: "service-booking" | "phone" | "laser-clinics";
 }
 
 export function TreatmentFinalCta({
@@ -42,6 +42,7 @@ export function TreatmentFinalCta({
         </p>
         <Link
           href={ctaHref}
+          prefetch={ctaKind === "laser-clinics" ? false : undefined}
           className="rella-cta-rect rella-cta-rect--filled mt-12"
           data-cta={ctaKind}
         >

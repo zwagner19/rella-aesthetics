@@ -57,7 +57,7 @@
   {
     "path": "/services/lasers",
     "title": "Lasers | Skin Concerns & Light-Based Treatments | Rella Aesthetics",
-    "description": "Explore laser and light-based options at Rella Aesthetics by concern — IPL, CoolPeel, Erbium, and laser hair removal — starting with your skin in Vacaville and Napa."
+    "description": "Explore IPL, CoolPeel and laser hair removal in Napa and Vacaville. Ask about Erbium resurfacing in Vacaville only."
   },
   {
     "path": "/services/co2-laser",
@@ -83,6 +83,11 @@
     "path": "/napa/hydrafacial",
     "title": "HydraFacial in Napa, CA | Napa House Med Spa | Rella Aesthetics",
     "description": "Signature, Deluxe and Platinum HydraFacial at Rella's Napa House on 3rd Street in downtown Napa. Choose a tier with a licensed professional and book online."
+  },
+  {
+    "path": "/napa/laser",
+    "title": "Laser Hair Removal, CO2 & IPL in Napa | Rella Aesthetics",
+    "description": "Compare laser hair removal, IPL and resurfacing at Rella Napa. See recovery considerations and book a 30-minute Initial Laser Consult."
   },
   {
     "path": "/napa/chemical-peel",

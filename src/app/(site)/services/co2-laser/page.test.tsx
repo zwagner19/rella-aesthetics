@@ -13,11 +13,21 @@ describe("CO2 laser and CoolPeel service page", () => {
     expect(html).toContain("Season &amp; sun care");
   });
 
-  it("books only through the shared laser chooser for each clinic", () => {
-    expect(html).toContain('href="https://book.experiencerella.com/book?category=laser"');
+  it("distinguishes the shared full-face options from Napa’s Phoenix service", () => {
+    expect(html).toContain("full-face CoolPeel is $1,440");
+    expect(html).toContain("full-face DEKA Advance is $2,160");
+    expect(html).toContain("Napa also offers Phoenix CO2 for $2,400");
+    expect(html).toContain(
+      "three full-face treatments cost $3,900 for CoolPeel or $5,800 for DEKA Advance",
+    );
+  });
+
+  it("links each clinic directly to its consultation", () => {
+    expect(html).not.toContain("category=laser");
+    expect(html).toContain('href="#co2-clinics"');
     for (const location of ["napa", "vacaville"]) {
       expect(html).toContain(
-        `href="https://book.experiencerella.com/book?location=${location}&amp;category=laser"`,
+        `href="https://book.experiencerella.com/book/${location}/laser-consult"`,
       );
     }
   });

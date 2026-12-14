@@ -1,133 +1,158 @@
-/**
- * Lasers category discovery content — verified from service-data, Vacaville laser LP,
- * live experiencerella.com /laser-treatments/ and /napa/laser/, and public pricing canon.
- * Do not invent modality→concern mappings or downtime rankings beyond these sources.
- */
+// Staff edit the clinic rows, indications and recovery questions together.
+// Cross-check Boulevard location and public menu entries before changing this list.
+export const LASERS_DETAIL_HREF = "/services/laser-treatments";
+export const LASER_PHONE = "tel:+17073582928";
+export const LASER_CONSULT =
+  "Your 30-minute Initial Laser Consult requires a $100 deposit at booking. It becomes account credit toward treatment. After you attend, the deposit is refundable if your provider finds treatment unsuitable or you decide not to proceed.";
+export const LASER_CHANGES =
+  "With at least 48 hours’ notice, you can transfer the deposit once to a rescheduled appointment. Late changes, late cancellations and missed visits forfeit the deposit. A manager reviews documented emergencies.";
 
-export interface LasersConcern {
-  id: string;
-  label: string;
-  summary: string;
-  possibleTreatments: readonly {
-    name: string;
-    href: string;
-  }[];
-  image: string;
-  imageAlt: string;
-  imagePosition?: string;
-}
+export const LASERS_CONCERNS = [
+  { id: "pigment", label: "Sun damage & brown spots" },
+  { id: "redness", label: "Redness" },
+  { id: "hair", label: "Unwanted hair" },
+  { id: "texture", label: "Texture, fine lines & acne scars" },
+  { id: "tattoo", label: "Tattoo removal" },
+] as const;
+export const RECOVERY_CHOICES = [
+  { id: "limited", label: "I have little time for recovery" },
+  { id: "flexible", label: "I can plan for several days or more" },
+  { id: "unsure", label: "I’m not sure yet" },
+] as const;
 
-export interface LasersTool {
+export type Concern = (typeof LASERS_CONCERNS)[number]["id"];
+export type Recovery = (typeof RECOVERY_CHOICES)[number]["id"];
+type Tool = {
   id: string;
   name: string;
   job: string;
+  recovery: string;
+  concerns: readonly Concern[];
+  needsRecoveryPlanning: boolean;
   href: string;
-}
-
-export interface LasersFaqItem {
-  question: string;
-  answer: string;
-}
-
-/** Single treatment-detail route for laser modalities today. */
-export const LASERS_DETAIL_HREF = "/services/laser-treatments";
-
-export const LASERS_CONCERNS: readonly LasersConcern[] = [
-  {
-    id: "pigment",
-    label: "Sun damage & brown spots",
-    summary:
-      "IPL photofacials are used for sun damage, brown spots, and uneven tone after an individual assessment.",
-    possibleTreatments: [{ name: "IPL", href: LASERS_DETAIL_HREF }],
-    image: "/images/treatments/laser-treatment.webp",
-    imageAlt: "A Rella provider performing a device-based skin treatment",
-    imagePosition: "object-center",
-  },
-  {
-    id: "redness",
-    label: "Redness",
-    summary:
-      "IPL is also used when redness is part of the concern — suitability still depends on skin type, history, and the exact indication.",
-    possibleTreatments: [{ name: "IPL", href: LASERS_DETAIL_HREF }],
-    image: "/images/service-laser.jpg",
-    imageAlt: "Laser treatment context at Rella Aesthetics",
-    imagePosition: "object-top",
-  },
-  {
-    id: "hair",
-    label: "Unwanted hair",
-    summary:
-      "Laser hair removal is offered for small, medium, and large body and facial areas as part of a consultation-led plan.",
-    possibleTreatments: [
-      { name: "Laser hair removal", href: LASERS_DETAIL_HREF },
-    ],
-    image: "/images/treatments/laser-treatment.webp",
-    imageAlt: "A Rella provider performing a device-based skin treatment",
-    imagePosition: "object-[center_30%]",
-  },
-  {
-    id: "texture",
-    label: "Texture, fine lines & acne scars",
-    summary:
-      "Erbium resurfacing and CO2 CoolPeel are resurfacing tools considered for deeper texture, fine lines, and acne-scar concerns — with recovery planned around your calendar.",
-    possibleTreatments: [
-      { name: "Erbium resurfacing", href: LASERS_DETAIL_HREF },
-      { name: "CO2 CoolPeel", href: LASERS_DETAIL_HREF },
-    ],
-    image: "/images/treatments/laser-treatment.webp",
-    imageAlt: "A Rella provider performing a device-based skin treatment",
-    imagePosition: "object-[center_70%]",
-  },
-] as const;
-
-export const LASERS_TOOLS: readonly LasersTool[] = [
+};
+export const LASERS_TOOLS = [
   {
     id: "ipl",
-    name: "IPL",
-    job: "Light-based care for pigmentation, sun damage, and redness when appropriate for your skin.",
-    href: LASERS_DETAIL_HREF,
-  },
-  {
-    id: "coolpeel",
-    name: "CO2 CoolPeel",
-    job: "Resurfacing for texture and fine-line concerns, planned with recovery and sun exposure in mind.",
-    href: LASERS_DETAIL_HREF,
-  },
-  {
-    id: "co2",
-    name: "CO2 resurfacing",
-    job: "Deeper resurfacing discussed when texture or scarring needs more than a light-based option.",
-    href: LASERS_DETAIL_HREF,
-  },
-  {
-    id: "erbium",
-    name: "Erbium",
-    job: "Laser skin resurfacing used for texture, tone, fine lines, sun damage, and acne scars after assessment.",
+    name: "IPL photofacial",
+    job: "Pulsed light for brown spots, uneven tone or redness.",
+    recovery: "Redness or darkening of spots can be visible for several days.",
+    concerns: ["pigment", "redness"],
+    needsRecoveryPlanning: false,
     href: LASERS_DETAIL_HREF,
   },
   {
     id: "lhr",
     name: "Laser hair removal",
-    job: "Long-term hair reduction planned by treatment area — small, medium, or large.",
+    job: "Hair reduction on a selected area of the face or body.",
+    recovery: "Redness and swelling are possible. Ask about spacing visits.",
+    concerns: ["hair"],
+    needsRecoveryPlanning: false,
     href: LASERS_DETAIL_HREF,
   },
-] as const;
+  {
+    id: "coolpeel",
+    name: "CO2 CoolPeel",
+    job: "Resurfacing for texture and fine lines.",
+    recovery:
+      "Allow for visible redness and roughness. Timing varies with settings.",
+    concerns: ["texture"],
+    needsRecoveryPlanning: true,
+    href: "/services/co2-laser",
+  },
+  {
+    id: "co2",
+    name: "CO2 resurfacing",
+    job: "Deeper resurfacing for texture or acne scars.",
+    recovery:
+      "Redness and peeling may last several days or longer. Ask about healing time.",
+    concerns: ["texture"],
+    needsRecoveryPlanning: true,
+    href: "/services/co2-laser",
+  },
+  {
+    id: "tattoo",
+    name: "Tattoo removal",
+    job: "Discuss the size and location of your tattoo at the Vacaville clinic.",
+    recovery: "Ask about healing time and aftercare between visits.",
+    concerns: ["tattoo"],
+    needsRecoveryPlanning: false,
+    href: LASERS_DETAIL_HREF,
+  },
+  {
+    id: "erbium",
+    name: "Erbium resurfacing",
+    job: "Available only in Vacaville. Ask about Erbium at your laser consultation.",
+    recovery: "Discuss healing time and aftercare with your provider.",
+    concerns: ["texture"],
+    needsRecoveryPlanning: true,
+    href: LASERS_DETAIL_HREF,
+  },
+] as const satisfies readonly Tool[];
+export type LaserToolId = (typeof LASERS_TOOLS)[number]["id"];
 
-/**
- * Downtime copy stays qualitative — no invented day counts or modality rankings.
- * Sources: live FAQ, Napa laser LP, service-data laser body.
- */
+export const LASER_CLINICS = {
+  napa: {
+    name: "Napa",
+    booking: "https://book.experiencerella.com/book/napa/laser-consult",
+    tools: ["ipl", "lhr", "coolpeel", "co2"],
+  },
+  vacaville: {
+    name: "Vacaville",
+    booking: "https://book.experiencerella.com/book/vacaville/laser-consult",
+    tools: ["ipl", "lhr", "coolpeel", "co2", "tattoo", "erbium"],
+  },
+} as const satisfies Record<
+  "napa" | "vacaville",
+  {
+    name: string;
+    booking: string;
+    tools: readonly LaserToolId[];
+  }
+>;
+export type LaserClinic = keyof typeof LASER_CLINICS;
+export const LASER_CITIES = Object.keys(LASER_CLINICS) as LaserClinic[];
+
+export function clinicTools(clinic: LaserClinic) {
+  const ids: readonly LaserToolId[] = LASER_CLINICS[clinic].tools;
+  return LASERS_TOOLS.filter((tool) => ids.includes(tool.id));
+}
+
+export function clinicConcerns(clinic: LaserClinic) {
+  const tools = clinicTools(clinic);
+  return LASERS_CONCERNS.filter(({ id }) =>
+    tools.some((tool: Tool) => tool.concerns.includes(id)),
+  );
+}
+
+export function discussionOptions(
+  clinic: LaserClinic,
+  concern: Concern,
+  recovery: Recovery,
+) {
+  return clinicTools(clinic).filter(
+    (tool: Tool) =>
+      tool.concerns.includes(concern) &&
+      (recovery !== "limited" || !tool.needsRecoveryPlanning),
+  );
+}
+
 export const LASERS_DOWNTIME = {
   eyebrow: "Recovery",
-  headline: "Downtime depends on the tool — not a single answer.",
-  body: "Recovery varies by treatment and intensity. Light-based options such as IPL are often described with minimal downtime; resurfacing such as CoolPeel or CO2 can mean several days of redness and peeling. Your consult sets realistic expectations and written aftercare before you book.",
+  headline: "How much recovery time should I plan for?",
+  body: "Your provider can explain what you might see the next day and how long healing may take. IPL can temporarily darken spots. Resurfacing may mean several days of redness or peeling, sometimes longer. Bring the dates of any travel or special events to your consult.",
 } as const;
+
+interface LasersFaqItem {
+  question: string;
+  answer: string;
+}
 
 export const LASERS_FAQ: readonly LasersFaqItem[] = [
   {
     question: "Which laser is right for me?",
     answer:
-      "It depends on your skin tone, goals, and downtime tolerance. Every laser plan at Rella starts with a consultation so the team can match the concern to an appropriate modality — not the other way around.",
+      "It depends on your skin tone, goals, and downtime tolerance. Every laser plan at Rella starts with a consultation so the team can match the concern to an appropriate treatment.",
   },
   {
     question: "Do I need a consultation before laser treatment?",
@@ -137,7 +162,7 @@ export const LASERS_FAQ: readonly LasersFaqItem[] = [
   {
     question: "How many sessions will I need?",
     answer:
-      "It depends on the treatment being considered, the area, how your skin responds, and your goals. Some plans involve a short series; others are scoped visit by visit. Your provider explains the recommended plan without promising a fixed number of sessions or a guaranteed result.",
+      "It depends on the treatment being considered, the area, how your skin responds, and your goals. Some plans involve a short series; others are scoped visit by visit. Your provider explains the recommended plan without promising a fixed number of sessions or a particular result.",
   },
   {
     question: "What downtime should I expect?",

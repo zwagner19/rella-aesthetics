@@ -54,11 +54,27 @@ describe("EditorialTreatmentPage propagation", () => {
   it("adapts laser pages around modalities and verified device pricing", () => {
     const html = renderSlug("laser-treatments");
     expect(html).toContain("The device is only half the decision.");
+    expect(html.match(/data-cta="laser-clinics"/g)).toHaveLength(2);
+    expect(html.match(/href="#laser-clinics"/g)).toHaveLength(2);
+    expect(html.match(/data-cta="service-booking"/g)).toHaveLength(2);
     expect(html).toContain("What we can plan");
     expect(html).toContain("IPL Full Face");
     expect(html).toContain("$420");
     expect(html).toContain("CO2 CoolPeel Full Face");
     expect(html).toContain("$1,440");
+    expect(html).toContain("Phoenix CO2 · Napa only");
+    expect(html).toContain("Laser spot treatment · Napa only");
+    expect(html).toContain("4 square inches · Vacaville only");
+    for (const amount of ["$180", "$2,160", "$2,400", "$240", "$250"])
+      expect(html).toContain(amount);
+    expect(html).toContain("Erbium resurfacing · Vacaville only");
+    const prices = html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    expect(prices).toContain("Hair removal · Medium area $300–$720");
+    expect(prices).toContain("Hair removal · Large area $600–$900");
+    expect(prices).toContain("IPL · Face only · 3 treatments $1,100");
+    expect(prices).toContain("IPL · Rella Photoglow · 3 treatments $1,500");
+    expect(prices).toContain("each area costs $120 for IPL or $600 for CoolPeel or DEKA");
+    expect(html).not.toMatch(/spider vein|Ask for a quote|\$(?:50|350|975|980|1,080)\b/i);
     expect(html).toContain("CoolPeel");
   });
 

@@ -190,15 +190,15 @@ describe("local pages describe the live booking catalog", () => {
     expect(html).not.toMatch(/Signature only|Only Signature|One currently online|not currently exposed|Other tiers by phone/);
   });
 
-  it("keeps consultation guidance without hiding live laser and microneedling treatments", () => {
+  it("routes laser directly to the consult and preserves microneedling treatments", () => {
     const laserHtml = renderToStaticMarkup(<VacavilleLaserPage />);
     const microneedlingHtml = renderToStaticMarkup(
       <VacavilleMicroneedlingPage />,
     );
 
-    expect(laserHtml).toContain("Live laser menu");
-    expect(laserHtml).toContain("Book Initial Laser Consult");
-    expect(laserHtml).toContain("require the Initial Laser Consult before IPL");
+    expect(laserHtml).toContain("https://book.experiencerella.com/book/vacaville/laser-consult");
+    expect(laserHtml).toContain("Book your Initial Laser Consult");
+    expect(laserHtml).toContain("Start with the Initial Laser Consult");
     expect(laserHtml).not.toContain("current online option is the Initial Laser Consult");
     expect(microneedlingHtml).toContain("Live microneedling menu");
     expect(microneedlingHtml).toContain(

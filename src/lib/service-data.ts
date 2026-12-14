@@ -1,3 +1,4 @@
+import { extraAreaPricing, seriesAreas } from "@/lib/laser-pricing";
 import { MEMBER_TOUCH_UP } from "@/lib/napa-botox-facts";
 
 export interface ServicePageData {
@@ -356,7 +357,7 @@ export const servicePages: ServicePageData[] = [
     heroDescription: "Consultation-led laser and light-based options selected around your skin, goals, treatment area, and recovery needs.",
     whatItIs: {
       heading: "What Are Laser Treatments?",
-      body: "Rella's laser and light-based menu includes options such as IPL photofacials, laser hair removal, Erbium resurfacing, and CO2 CoolPeel. The appropriate modality, settings, treatment area, and expected recovery depend on an individual assessment.",
+      body: "Both clinics offer IPL, laser hair removal, CoolPeel and DEKA Advance CO2 resurfacing. At Napa House, you can also ask about Phoenix CO2 and laser spot treatment. Erbium resurfacing and tattoo removal are available only in Vacaville. Start with a laser consultation to discuss either option.",
     },
     whoItsFor: {
       heading: "Who Is It For?",
@@ -364,7 +365,7 @@ export const servicePages: ServicePageData[] = [
       bullets: [
         "Sun damage, brown spots, and redness (IPL)",
         "Unwanted body and facial hair (laser hair removal)",
-        "Acne scars and deep texture concerns (Erbium resurfacing)",
+        "Acne scars and texture concerns (CO2)",
         "General skin rejuvenation and tone improvement",
       ],
     },
@@ -381,7 +382,8 @@ export const servicePages: ServicePageData[] = [
     },
     pricing: {
       heading: "Pricing",
-      body: "IPL Full Face is $420 and CO2 CoolPeel Full Face is $1,440. Pricing for other laser services depends on the treatment area, device, and plan; Rella will review the current total before treatment.",
+      body: `Napa and Vacaville use the same prices for shared treatments. For hair removal, your provider will confirm the area and exact price at your consultation. ${seriesAreas}`,
+      note: extraAreaPricing,
     },
     faq: [
       { question: "How many laser sessions do I need?", answer: "The number and spacing of procedures depend on the modality, indication, treatment area, settings, individual response, and goals. Your provider will explain the proposed plan without promising a fixed series or result." },

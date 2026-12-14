@@ -1,3 +1,4 @@
+import { laserPrices } from "@/lib/laser-pricing";
 import { withWebsiteSeo } from "@/lib/website-seo";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -7,7 +8,8 @@ import { TrustStrip } from "@/components/blocks/TrustStrip";
 import { TreatmentResults } from "@/components/treatments/TreatmentResults";
 import { Button } from "@/components/ui/Button";
 import { approvedPatientResultImages } from "@/content/results";
-import { resolveBookingHref, type BookingLocation } from "@/lib/booking-routes";
+import { LASER_CLINICS, LASER_CONSULT, LASER_CHANGES } from "@/lib/lasers-category";
+import { NAPA_LASER_HREF } from "@/lib/laser-pages";
 import { locations } from "@/lib/data";
 import { LOCATION_ENTITY_IDS, localBusinessSchema } from "@/lib/schemas";
 
@@ -15,11 +17,7 @@ const PATH = "/services/co2-laser";
 const CANONICAL = `https://experiencerella.com${PATH}`;
 const HERO_IMAGE = "/images/treatments/laser-treatment.webp";
 
-// Booking stays on the shared laser category, exactly like /vacaville/laser and
-// /services/laser-treatments. No appointment is preselected from this page.
-const bookingHrefFor = (location?: BookingLocation) =>
-  resolveBookingHref({ location, service: "laser-treatments" });
-const BOOKING_HREF = bookingHrefFor();
+const BOOKING_HREF = "#co2-clinics";
 
 const defaultMetadata: Metadata = {
   title: "CO2 Laser & CoolPeel in Napa & Vacaville",
@@ -118,9 +116,9 @@ const faqs = [
       "Expect redness and peeling with either option. CoolPeel recovery is usually shorter than deeper CO2 resurfacing, but the exact timeline depends on the settings, the treatment area, and how your skin heals. Your provider reviews the expected recovery before you book.",
   },
   {
-    question: "How much does CoolPeel cost at Rella?",
+    question: "How much do CoolPeel and CO2 resurfacing cost?",
     answer:
-      "CO2 CoolPeel Full Face is $1,440 under Rella's current approved public pricing. Other areas, deeper resurfacing, and series plans depend on the treatment plan, and the team reviews the total before treatment.",
+      `At both clinics, full-face CoolPeel is ${laserPrices.coolpeel} and full-face DEKA Advance is ${laserPrices.deka}. Napa also offers Phoenix CO2 for ${laserPrices.phoenix}. These prices are for one treatment. At either clinic, three full-face treatments cost ${laserPrices.coolpeelFaceSeries} for CoolPeel or ${laserPrices.dekaFaceSeries} for DEKA Advance. Your provider confirms the treatment area and any add-ons before you decide.`,
   },
   {
     question: "When is the best time of year for CO2 laser?",
@@ -144,7 +142,7 @@ const clinics = [
     key: "vacaville" as const,
     label: "Rella Aesthetics — Vacaville",
     clinic: locations.vacaville,
-    note: "Vacaville's live laser menu lists CoolPeel and resurfacing alongside the Initial Laser Consult.",
+    note: `Full-face CoolPeel ${laserPrices.coolpeel} · Full-face DEKA Advance ${laserPrices.deka}`,
     detailHref: "/vacaville/laser",
     detailLabel: "Vacaville laser guide",
   },
@@ -152,9 +150,9 @@ const clinics = [
     key: "napa" as const,
     label: "Rella Aesthetics — Napa House",
     clinic: locations.napa,
-    note: "Napa House offers CoolPeel and CO2 resurfacing; start with a laser consultation to choose the right depth.",
-    detailHref: "/locations/napa",
-    detailLabel: "Napa House clinic details",
+    note: `Full-face CoolPeel ${laserPrices.coolpeel} · Full-face DEKA Advance ${laserPrices.deka} · Phoenix CO2 ${laserPrices.phoenix}`,
+    detailHref: NAPA_LASER_HREF,
+    detailLabel: "Napa laser guide",
   },
 ] as const;
 
@@ -225,15 +223,15 @@ export default function Co2LaserPage() {
               Two depths of CO2 for texture, fine lines, acne scars, and sun damage. Start with a laser consult that matches the depth to your skin and the recovery you can plan for.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
-              <Button disableHover href={BOOKING_HREF} data-cta="service-booking" className="rounded-full">
-                Book a Laser Consultation
+              <Button disableHover href={BOOKING_HREF} prefetch={false} data-cta="laser-clinics" className="rounded-full">
+                Choose your clinic
               </Button>
               <Button disableHover href="tel:+17073582928" data-cta="phone" variant="ghost" className="rounded-full bg-white/75">
                 Call 707.358.2928
               </Button>
             </div>
             <p className="mt-5 text-xs leading-6 text-ink/70">
-              This button opens Rella&apos;s live laser category. Choose Napa or Vacaville, then browse current services and availability.
+              30 minutes · $100 deposit credited toward treatment.
             </p>
           </div>
 
@@ -242,7 +240,7 @@ export default function Co2LaserPage() {
               src={HERO_IMAGE}
               alt="A Rella provider performing a device-based skin treatment"
               fill
-              preload
+              loading="eager"
               className="object-cover object-center"
               sizes="(min-width: 1024px) 46vw, 92vw"
             />
@@ -405,23 +403,23 @@ export default function Co2LaserPage() {
         </div>
       </section>
 
-      <TreatmentResults
+      {results.length > 0 && <TreatmentResults
         id="co2-results-heading"
         heading="Real CoolPeel results. Shared with permission."
         body="Approved CoolPeel before-and-after photography from Rella patients. Individual results vary, and your plan is built in consult."
         results={results}
-        assetNeededNote="ASSET NEEDED — approved CoolPeel before-and-after photography is required before this gallery can publish."
-      />
+        assetNeededNote=""
+      />}
 
       <section className="bg-rose py-20 text-white md:py-28" aria-labelledby="co2-clinics">
         <div className="mx-auto max-w-[1120px] px-6 md:px-8">
           <div className="mb-12 max-w-[780px]">
             <p className="mb-4 text-[0.6875rem] font-bold uppercase tracking-[0.2em] text-white">Two clinics</p>
-            <h2 id="co2-clinics" className="mb-5 text-3xl font-medium tracking-[-0.04em] md:text-5xl">
+            <h2 id="co2-clinics" className="scroll-mt-28 mb-5 text-3xl font-medium tracking-[-0.04em] md:text-5xl">
               Start your laser consult in Napa or Vacaville.
             </h2>
             <p className="text-lg font-light leading-relaxed text-white">
-              Each button opens that clinic&apos;s live laser category so you can see current services and availability before choosing a time.
+              {LASER_CONSULT} {LASER_CHANGES}
             </p>
           </div>
           <div className="grid gap-5 md:grid-cols-2">
@@ -440,7 +438,7 @@ export default function Co2LaserPage() {
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
                   <Button
                     disableHover
-                    href={bookingHrefFor(key)}
+                    href={LASER_CLINICS[key].booking}
                     data-cta="service-booking"
                     data-location={key}
                     className="rounded-full"
@@ -473,11 +471,11 @@ export default function Co2LaserPage() {
             Choose the depth after the assessment.
           </h2>
           <p className="mb-8 text-lg font-light leading-relaxed text-white">
-            Open the live laser category, pick your clinic, and give the team the context it needs to recommend CoolPeel, deeper CO2, or a better-suited option.
+            Choose a time in Napa or Vacaville to discuss recovery, timing and alternatives.
           </p>
           <div className="flex flex-col justify-center gap-3 sm:flex-row">
-            <Button disableHover href={BOOKING_HREF} data-cta="service-booking" className="rounded-full bg-white !text-rose-text">
-              Book a Laser Consultation
+            <Button disableHover href={BOOKING_HREF} prefetch={false} data-cta="laser-clinics" className="rounded-full bg-white !text-rose-text">
+              Choose your clinic
             </Button>
             <Button disableHover href="tel:+17073582928" data-cta="phone" variant="ghost">
               Call Rella

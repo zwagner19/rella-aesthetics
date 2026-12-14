@@ -62,6 +62,7 @@ const retainedIndexedRoutes = new Map<string, string>([
   ["/membership", "src/app/(site)/membership/page.tsx"],
   ["/napa/botox", "src/app/(campaign)/napa/botox/page.tsx"],
   ["/napa/hydrafacial", "src/app/(site)/napa/hydrafacial/page.tsx"],
+  ["/napa/laser", "src/app/(site)/napa/laser/page.tsx"],
   ["/payment-plans", "src/app/(site)/payment-plans/page.tsx"],
   ["/privacy-policy", "src/app/(site)/privacy-policy/page.tsx"],
   ["/private-parties", "src/app/(site)/private-parties/page.tsx"],
@@ -87,7 +88,7 @@ describe("legacy WordPress URL continuity", () => {
   it("keeps a unique internal redirect inventory without self redirects", () => {
     const sources = legacyRedirects.map(({ source }) => source);
 
-    expect(legacyRedirects).toHaveLength(38);
+    expect(legacyRedirects).toHaveLength(37);
     expect(new Set(sources).size).toBe(sources.length);
     for (const { source, destination } of legacyRedirects) {
       expect(source).toMatch(/^\/(?:[^/].*[^/]|[^/])$/);
@@ -105,7 +106,7 @@ describe("legacy WordPress URL continuity", () => {
     // Napa HydraFacial is now a Next.js page, so it must not redirect away.
     expect(map.has("/napa/hydrafacial")).toBe(false);
     expect(map.get("/napa/filler")).toBe("/services/dermal-fillers");
-    expect(map.get("/napa/laser")).toBe("/services/laser-treatments");
+    expect(map.has("/napa/laser")).toBe(false);
     expect(map.get("/terms-and-conditions")).toBe("/terms");
     expect(map.get("/thank-you")).toBe("/contact");
     expect(map.get("/sitemap_index.xml")).toBe("/sitemap.xml");

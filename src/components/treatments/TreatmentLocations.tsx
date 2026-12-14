@@ -3,6 +3,8 @@ import { BookTrigger } from "@/components/guided-booking/BookTrigger";
 import { ClinicLocationPhoto } from "@/components/home/ClinicLocationPhoto";
 import { HOME_LOCATION_VISUALS } from "@/components/home/home-location-visuals";
 import type { BookingLocation } from "@/lib/booking-routes";
+import { LASER_CONSULT, LASER_CHANGES } from "@/lib/lasers-category";
+import { NAPA_LASER_HREF } from "@/lib/laser-pages";
 import { locations } from "@/lib/data";
 
 const localTreatmentPages: Record<string, Partial<Record<BookingLocation, string>>> = {
@@ -17,7 +19,7 @@ const localTreatmentPages: Record<string, Partial<Record<BookingLocation, string
 // These open the in-site booking menu instead, preselecting the service.
 const guidedLocationBooking = new Set(["napa/microneedling"]);
 const wordpressNapaTreatmentPages: Record<string, string> = {
-  "laser-treatments": "/napa/laser/",
+  "laser-treatments": NAPA_LASER_HREF,
 };
 
 interface TreatmentLocationsProps {
@@ -42,10 +44,12 @@ export function TreatmentLocations({
   );
 
   const dual = availableLocations.length > 1;
+  const laser = serviceSlug === "laser-treatments";
 
   return (
     <section
       className="rella-site-reveal border-t border-rule/50 bg-ivory py-24 md:py-32"
+      {...(laser ? { id: "laser-clinics", style: { scrollMarginTop: "6rem" } } : {})}
       aria-labelledby={id}
     >
       <div className="mx-auto max-w-[1440px] px-6 md:px-8 lg:px-12">
@@ -63,7 +67,7 @@ export function TreatmentLocations({
               : "Vacaville"}
         </h2>
         <p className="mb-16 max-w-[32rem] text-base font-light leading-relaxed text-silver md:text-lg">
-          {callAssisted
+          {laser ? LASER_CONSULT + " " + LASER_CHANGES : callAssisted
             ? "Call to confirm IV availability at your preferred house — quiet rooms, familiar faces, the same standard of care."
             : dual
               ? "Quiet rooms, familiar faces, and the same thoughtful consult wherever you book."
@@ -104,7 +108,13 @@ export function TreatmentLocations({
                   {location.address}
                   <br />
                   {location.city}, {location.state} {location.zip}
+                  {laser && <><br />{location.hours.join(" · ")}</>}
                 </p>
+                {laser && (
+                  <p className="mt-3 text-sm underline underline-offset-4">
+                    <Link href={visual.slug === "napa" ? NAPA_LASER_HREF : "/vacaville/laser"}>{locationName} laser services and directions</Link>
+                  </p>
+                )}
                 {callAssisted ? (
                   <Link
                     href={phoneHref}
