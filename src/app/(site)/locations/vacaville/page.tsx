@@ -35,7 +35,7 @@ const vacavilleTreatmentLinks = [
   { label: "Microneedling", href: "/vacaville/microneedling", note: "Collagen-focused microneedling for texture, with recovery explained." },
   { label: "Chemical peels", href: "/vacaville/chemical-peels", note: "Peel options chosen around your skin and the downtime you can take." },
   { label: "CO2 laser & CoolPeel", href: "/services/co2-laser", note: "CoolPeel and resurfacing from Vacaville's laser menu, after a consult." },
-  { label: "Laser treatments", href: "/vacaville/laser", note: "IPL and resurfacing, starting with an Initial Laser Consult." },
+  { label: "Laser treatments", href: "/vacaville/laser", note: "Laser hair removal, IPL and resurfacing start with a consult." },
   { label: "IV therapy", href: "/vacaville/iv-therapy", note: "The Main Street drip and injection menu with prices; a health screening comes first." },
 ] as const;
 
