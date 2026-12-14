@@ -126,6 +126,9 @@ export async function handleRequest(request, env = {}, fetcher = fetch) {
   if (typeof env.ORIGIN_HOST !== "string" || !ORIGIN_HOST.test(env.ORIGIN_HOST)) return failure(503);
 
   const upstreamUrl = new URL(publicUrl); upstreamUrl.hostname = env.ORIGIN_HOST;
+  // The origin strips trailing slashes. Fetch its route directly to avoid a
+  // redirect loop while verifying the public slash canonical below.
+  if (publicUrl.pathname === "/napa/laser/") upstreamUrl.pathname = "/napa/laser";
   const headers = new Headers(request.headers);
   for (const key of ["host", "forwarded", "x-forwarded-host", "x-forwarded-proto", "x-vercel-forwarded-for",
     "x-vercel-protection-bypass", "x-vercel-set-bypass-cookie"]) headers.delete(key);

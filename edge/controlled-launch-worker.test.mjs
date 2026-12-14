@@ -100,7 +100,7 @@ test("Napa laser serves only the verified page from the website origin", async (
     const io = fixture(page("/napa/laser/", { "X-Robots-Tag": "noindex" }));
     const result = await handleRequest(new Request("https://experiencerella.com/napa/laser/?ref=test", { method }), env, io.fetcher);
     assert.equal(io.calls.length, 1);
-    assert.equal(io.calls[0].url, `https://${ORIGIN}/napa/laser/?ref=test`);
+    assert.equal(io.calls[0].url, `https://${ORIGIN}/napa/laser?ref=test`);
     assert.equal(result.status, 200);
     assert.equal(result.headers.get("X-Robots-Tag"), null);
     assert.equal((await result.text()).length === 0, method === "HEAD");
