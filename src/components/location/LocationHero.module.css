@@ -1,0 +1,34 @@
+/* Leave a gap above the fixed quick actions, including the home indicator. */
+@media (width < 768px) {
+  .hero > div:last-child {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+}
+
+/* On short phones reclaim only the gaps while the full notice is open. */
+@media (width < 768px) and (height < 652px) {
+  :global(body:has(#rella-aesthetics-cookie-panel)) .hero > div:last-child {
+    padding-bottom: calc(70px + env(safe-area-inset-bottom));
+
+    & > p:first-child {
+      margin-bottom: 6px;
+    }
+
+    & > h1 + p {
+      margin-top: 8px;
+      line-height: 1.4;
+    }
+
+    & > div {
+      margin-top: 12px;
+      row-gap: 6px;
+    }
+  }
+}
+
+/* Short landscape screens have room for one row of controls at a time. */
+@media (width < 768px) and (height < 552px) {
+  :global(body:has(#rella-aesthetics-cookie-panel)) .hero > div:last-child {
+    padding-top: calc(220px + env(safe-area-inset-top));
+  }
+}

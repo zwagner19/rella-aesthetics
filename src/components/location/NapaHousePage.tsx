@@ -9,6 +9,7 @@ import {
   napaHouseVisuals,
 } from "@/content/napa-house";
 import { NapaHouseBookCta } from "./NapaHouseBookCta";
+import { LocationHero } from "./LocationHero";
 import { LocationTreatmentLinks } from "@/components/location/LocationTreatmentLinks";
 
 /**
@@ -21,7 +22,7 @@ export function NapaHousePage() {
   return (
     <>
       {/* 1. Hero */}
-      <section className="relative -mt-[72px] flex min-h-[100svh] items-end overflow-hidden bg-charcoal text-white lg:-mt-[84px]">
+      <LocationHero>
         <Image
           src={lounge.src}
           alt={lounge.alt}
@@ -58,7 +59,7 @@ export function NapaHousePage() {
             </a>
           </div>
         </div>
-      </section>
+      </LocationHero>
 
       {/* 2. Arrival — copy beside the two existing portraits */}
       <section

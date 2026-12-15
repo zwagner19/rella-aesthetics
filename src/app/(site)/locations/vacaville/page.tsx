@@ -1,6 +1,7 @@
 import { withWebsiteSeo } from "@/lib/website-seo";
 import type { Metadata } from "next";
 import Image from "next/image";
+import { LocationHero } from "@/components/location/LocationHero";
 import Link from "next/link";
 import { BookTrigger } from "@/components/guided-booking/BookTrigger";
 import { locations } from "@/lib/data";
@@ -105,7 +106,7 @@ export default function VacavillePage() {
         }}
       />
 
-      <section className="relative -mt-[72px] flex min-h-[100svh] items-end overflow-hidden bg-charcoal text-white lg:-mt-[84px]">
+      <LocationHero>
         <Image
           src={lounge.src}
           alt={lounge.alt}
@@ -142,7 +143,7 @@ export default function VacavillePage() {
             </a>
           </div>
         </div>
-      </section>
+      </LocationHero>
 
       <section
         id="space"
