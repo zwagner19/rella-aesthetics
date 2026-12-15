@@ -198,6 +198,11 @@
   text-wrap: pretty;
   overflow-wrap: break-word;
 }
+/* Let the pricing heading and its label clear the sticky header on arrival. */
+.nb #nb-h-pricing {
+  scroll-margin-top: 110px;
+}
+
 .nb-h2 {
   margin: 0;
   font-size: clamp(22px, 4.2vw, 34px);
