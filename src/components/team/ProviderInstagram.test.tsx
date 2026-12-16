@@ -13,15 +13,19 @@ const anna = "injectedbyanna";
 const devyn = "dietcokewithdevyn";
 const marisa = "facebymarisa";
 const warda = "wardathepa";
-const regulars = [anna, devyn, marisa, warda];
+const natalie = "natalietheesthetician";
+const michaela = "makbrows";
+const sandra = "ma._sandram";
+const injectors = [anna, devyn, marisa, warda];
+const team = [...injectors, natalie, michaela, sandra];
 
-describe("injector Instagram links", () => {
+describe("team Instagram links", () => {
   it.each([
-    [TeamPage, [...regulars, "lipsbylis"]],
-    [HomeProviders, regulars],
-    [VacavillePage, [anna, warda]],
-    [NapaHousePage, [devyn, marisa, warda]],
-    [VacavilleBotoxPage, regulars],
+    [TeamPage, team],
+    [HomeProviders, team],
+    [VacavillePage, [anna, warda, michaela, sandra]],
+    [NapaHousePage, [devyn, marisa, warda, natalie]],
+    [VacavilleBotoxPage, injectors],
     [VacavilleIvTherapyPage, [anna, warda]],
     [HormonePeptideTherapyPage, [warda]],
   ] as const)("renders only the expected professional profiles in %s", (Page, handles) => {
@@ -35,9 +39,8 @@ describe("injector Instagram links", () => {
     }
   });
 
-  it("keeps Elissa separate from clinic cards and skips unlisted accounts", () => {
-    const html = renderToStaticMarkup(<TeamPage />);
-    expect(html).toContain('Elissa Flynn · Private events</h3><a href="https://www.instagram.com/lipsbylis/"');
-    expect(renderToStaticMarkup(<ProviderInstagram name="Natalie" />)).toBe("");
+  it("keeps private-event staff off the public directory and skips unlisted accounts", () => {
+    expect(renderToStaticMarkup(<TeamPage />)).not.toMatch(/Elissa Flynn|lipsbylis/i);
+    expect(renderToStaticMarkup(<ProviderInstagram name="Elissa Flynn" />)).toBe("");
   });
 });

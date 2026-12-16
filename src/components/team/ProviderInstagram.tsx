@@ -4,7 +4,9 @@ const accounts = new Map([
   ["Devyn Pickett", "dietcokewithdevyn"],
   ["Marisa Avalos", "facebymarisa"],
   ["Warda Harchaoui", "wardathepa"],
-  ["Elissa Flynn", "lipsbylis"],
+  ["Natalie", "natalietheesthetician"],
+  ["Michaela", "makbrows"],
+  ["Sandra Maldonado", "ma._sandram"],
 ]);
 
 export function ProviderInstagram({ name }: { name: string }) {
@@ -21,7 +23,7 @@ export function ProviderInstagram({ name }: { name: string }) {
     >
       <svg
         aria-hidden="true"
-        className="size-3.5 shrink-0 max-[350px]:hidden"
+        className={`size-3.5 shrink-0 ${handle.length > 18 ? "max-sm:hidden" : "max-[350px]:hidden"}`}
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -31,7 +33,7 @@ export function ProviderInstagram({ name }: { name: string }) {
         <circle cx="12" cy="12" r="4.25" />
         <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none" />
       </svg>
-      <span className="wrap-anywhere">@{handle}</span>
+      <span className="wrap-anywhere max-[350px]:tracking-tighter">@{handle}</span>
     </a>
   );
 }
