@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ProviderInstagram } from "@/components/team/ProviderInstagram";
 import {
   napaHouseCategories,
   napaHouseTreatmentLinks,
@@ -210,6 +211,7 @@ export function NapaHousePage() {
                 <p className="mt-1 text-xs font-light uppercase tracking-[0.12em] text-silver">
                   {person.role}
                 </p>
+                <ProviderInstagram name={person.name} />
               </li>
             ))}
           </ul>

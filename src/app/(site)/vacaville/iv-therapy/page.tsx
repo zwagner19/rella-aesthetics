@@ -2,6 +2,7 @@ import { withWebsiteSeo } from "@/lib/website-seo";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ProviderInstagram } from "@/components/team/ProviderInstagram";
 import { Button } from "@/components/ui/Button";
 import { FaqAccordion, FaqSchema } from "@/components/blocks/FaqAccordion";
 import { TrustStrip } from "@/components/blocks/TrustStrip";
@@ -355,6 +356,7 @@ export default function VacavilleIvTherapyPage() {
                 <h3 className="mb-1 text-2xl font-medium tracking-[-0.03em] text-ink">{clinician.name}</h3>
                 <p className="mb-4 text-xs font-bold uppercase tracking-[0.16em] text-rose-text">{clinician.role}</p>
                 <p className="text-sm leading-7 text-ink/70">{clinician.note}</p>
+                <ProviderInstagram name={clinician.name} />
               </article>
             ))}
           </div>

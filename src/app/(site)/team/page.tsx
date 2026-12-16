@@ -2,6 +2,7 @@ import { withWebsiteSeo } from "@/lib/website-seo";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ProviderInstagram } from "@/components/team/ProviderInstagram";
 import {
   additionalTeamMembers,
   leadershipMember,
@@ -116,6 +117,7 @@ function DirectoryCard({ member }: { member: DirectoryMember }) {
           Also serves {locationName(member.alsoServes)}
         </p>
       ) : null}
+      <ProviderInstagram name={member.name} />
       <div className="mt-3 space-y-3 text-sm leading-relaxed text-ink/75">
         {member.bio.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
@@ -265,6 +267,10 @@ export default function TeamPage() {
                 </li>
               ))}
           </ul>
+          <div className="mt-8 flex flex-wrap items-center gap-x-5 border-t border-ink/15 pt-4">
+            <h3 className="text-base font-medium text-ink">Elissa Flynn · Private events</h3>
+            <ProviderInstagram name="Elissa Flynn" />
+          </div>
         </div>
       </section>
 

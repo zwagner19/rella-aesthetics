@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ProviderInstagram } from "@/components/team/ProviderInstagram";
 import {
   additionalTeamMembers,
   leadershipMember,
@@ -96,6 +97,7 @@ export function HomeProviders() {
               <p className="mt-1 text-xs font-light uppercase tracking-[0.12em] text-silver">
                 {provider.role}
               </p>
+              <ProviderInstagram name={provider.name} />
             </div>
           ))}
         </div>

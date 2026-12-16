@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { LocationHero } from "@/components/location/LocationHero";
 import Link from "next/link";
+import { ProviderInstagram } from "@/components/team/ProviderInstagram";
 import { BookTrigger } from "@/components/guided-booking/BookTrigger";
 import { locations } from "@/lib/data";
 import { localBusinessSchema } from "@/lib/schemas";
@@ -270,6 +271,7 @@ export default function VacavillePage() {
                 <p className="mt-1 text-xs font-light uppercase tracking-[0.12em] text-silver">
                   {person.role}
                 </p>
+                <ProviderInstagram name={person.name} />
               </li>
             ))}
           </ul>
