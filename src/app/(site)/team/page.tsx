@@ -267,10 +267,6 @@ export default function TeamPage() {
                 </li>
               ))}
           </ul>
-          <div className="mt-8 flex flex-wrap items-center gap-x-5 border-t border-ink/15 pt-4">
-            <h3 className="text-base font-medium text-ink">Elissa Flynn · Private events</h3>
-            <ProviderInstagram name="Elissa Flynn" />
-          </div>
         </div>
       </section>
 
