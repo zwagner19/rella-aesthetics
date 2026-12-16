@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { ProviderInstagram } from "@/components/team/ProviderInstagram";
 import { FaqAccordion, FaqSchema } from "@/components/blocks/FaqAccordion";
 import { TrustStrip } from "@/components/blocks/TrustStrip";
 import { Button } from "@/components/ui/Button";
@@ -184,6 +185,7 @@ export default function HormonePeptideTherapyPage() {
             <div className="absolute inset-x-4 bottom-4 rounded-2xl bg-white/95 px-5 py-4 shadow-[0_12px_40px_rgba(26,26,26,0.12)]">
               <p className="text-base font-medium text-ink">Warda Harchaoui, PA-C</p>
               <p className="text-sm font-light text-silver">Hormone optimization &middot; TRT &middot; Wellness</p>
+              <ProviderInstagram name="Warda Harchaoui" />
             </div>
           </div>
         </div>
