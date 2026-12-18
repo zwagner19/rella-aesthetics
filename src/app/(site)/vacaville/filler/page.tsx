@@ -8,6 +8,7 @@ import { TrustStrip } from "@/components/blocks/TrustStrip";
 import { resolveBookingHref } from "@/lib/booking-routes";
 import { locations } from "@/lib/data";
 import { localBusinessSchema } from "@/lib/schemas";
+import { additionalTeamMembers, teamRoleGroups } from "@/content/team";
 
 const CANONICAL = "https://experiencerella.com/vacaville/filler";
 const BOOKING_HREF = resolveBookingHref({
@@ -15,6 +16,23 @@ const BOOKING_HREF = resolveBookingHref({
   service: "dermal-fillers",
 });
 const clinic = locations.vacaville;
+
+type FillerInjector = {
+  readonly name: string;
+  readonly role: string;
+  readonly primaryLocation: string;
+};
+
+const injectorRoster: readonly FillerInjector[] = [
+  ...teamRoleGroups.flatMap((group) => group.members as readonly FillerInjector[]),
+  ...additionalTeamMembers,
+];
+
+const fillerInjectors = ["Anna Johnson", "Warda Harchaoui", "Devyn Pickett", "Marisa Avalos"].map((name) => {
+  const member = injectorRoster.find((entry) => entry.name === name);
+  if (!member) throw new Error(`Missing approved team member: ${name}`);
+  return member;
+});
 
 const defaultMetadata: Metadata = {
   title: "Lip & Dermal Filler in Vacaville | Pricing Guide",
@@ -40,7 +58,7 @@ const faqs = [
   {
     question: "How much does filler cost at Rella Vacaville?",
     answer:
-      "The current dermal-filler base service amount is $840. Active filler products range from $540 to $960. The selected product, amount, and treatment plan determine the expected total, which your provider reviews before treatment.",
+      "The current dermal-filler base service amount is $840. Filler products range from $540 to $960. The selected product, amount, and treatment plan determine the expected total, which your provider reviews before treatment.",
   },
   {
     question: "How much filler will I need?",
@@ -198,12 +216,12 @@ export default function VacavilleFillerPage() {
               <article className="border border-ink/12 bg-white p-7">
                 <p className="mb-3 text-4xl font-medium tracking-[-0.045em] text-ink">$840</p>
                 <h3 className="mb-4 text-xs font-bold uppercase tracking-[0.16em] text-rose-text">Base service amount</h3>
-                <p className="text-sm leading-7 text-ink/70">The current dermal-filler base amount in Rella&apos;s approved public pricing canon.</p>
+                <p className="text-sm leading-7 text-ink/70">Filler pricing depends on the product and amount selected. Your provider confirms the expected total with you before treatment.</p>
               </article>
               <article className="border border-rose bg-rose-blush p-7">
                 <p className="mb-3 text-4xl font-medium tracking-[-0.045em] text-ink">$540–$960</p>
-                <h3 className="mb-4 text-xs font-bold uppercase tracking-[0.16em] text-rose-text">Active product range</h3>
-                <p className="text-sm leading-7 text-ink/70">The selected active product and plan determine the expected treatment total.</p>
+                <h3 className="mb-4 text-xs font-bold uppercase tracking-[0.16em] text-rose-text">Product price range</h3>
+                <p className="text-sm leading-7 text-ink/70">The product and amount selected determine your expected treatment total.</p>
               </article>
             </div>
           </div>
@@ -239,6 +257,36 @@ export default function VacavilleFillerPage() {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="py-20 md:py-28" aria-labelledby="vacaville-filler-providers">
+        <div className="mx-auto max-w-[1120px] px-6 md:px-8">
+          <div className="mb-12 max-w-[760px]">
+            <p className="mb-4 text-[0.6875rem] font-bold uppercase tracking-[0.2em] text-rose-text">Who treats you</p>
+            <h2 id="vacaville-filler-providers" className="mb-5 text-3xl font-medium tracking-[-0.04em] text-rose-text md:text-5xl">
+              Your filler team in Vacaville.
+            </h2>
+            <p className="text-lg font-light leading-relaxed text-ink/70">
+              Meet Rella&apos;s injector team of registered nurses and a physician assistant. Choose an available professional when you book.
+            </p>
+          </div>
+          <div className="grid gap-5 md:grid-cols-2">
+            {fillerInjectors.map((injector) => (
+              <article key={injector.name} className="border border-ink/12 bg-white p-7">
+                <h3 className="mb-1 text-2xl font-medium tracking-[-0.03em] text-ink">{injector.name}</h3>
+                <p className="mb-4 text-xs font-bold uppercase tracking-[0.16em] text-rose-text">{injector.role}</p>
+                <p className="text-sm leading-7 text-ink/70">
+                  {injector.primaryLocation === "vacaville"
+                    ? "Based at Rella Vacaville."
+                    : "Based primarily in Napa; also sees patients in Vacaville on some days."}
+                </p>
+              </article>
+            ))}
+          </div>
+          <Link href="/team#team-location-vacaville" className="mt-8 inline-block text-sm font-semibold text-rose-text underline decoration-rose-light underline-offset-4 hover:text-rose-text">
+            Meet the Rella team and see their locations →
+          </Link>
         </div>
       </section>
 
