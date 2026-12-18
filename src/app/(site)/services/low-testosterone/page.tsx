@@ -5,6 +5,8 @@ import { ProviderInstagram } from "@/components/team/ProviderInstagram";
 import { FaqAccordion, FaqSchema } from "@/components/blocks/FaqAccordion";
 import { TrustStrip } from "@/components/blocks/TrustStrip";
 import { Button } from "@/components/ui/Button";
+import { HormoneSelfCheck } from "@/components/blocks/HormoneSelfCheck";
+import { HORMONE_LABS_LINE } from "@/lib/hormone-labs";
 import { additionalTeamMembers, teamRoleGroups } from "@/content/team";
 import { resolveBookingHref } from "@/lib/booking-routes";
 import { locations } from "@/lib/data";
@@ -95,11 +97,11 @@ const STEPS = [
   },
   {
     title: "Get your labs drawn",
-    body: "Labs come first, before any treatment decision. Your plan starts from your numbers, not a guess.",
+    body: `Labs come first, before any treatment decision. ${HORMONE_LABS_LINE}, so your plan starts from your numbers, not a guess.`,
   },
   {
-    title: "Review with your provider",
-    body: "Sit down with Warda to go over your results, symptoms, health history, and the risks that apply to you.",
+    title: "Review with Warda, PA-C",
+    body: "Sit down with Warda, PA-C, to go over your results, symptoms, health history, and the risks that apply to you.",
   },
   {
     title: "Decide on a plan",
@@ -111,7 +113,7 @@ const FAQS = [
   {
     question: "Do I need labs before testosterone therapy?",
     answer:
-      "Yes. Labs come first, before any treatment decision. Your provider reviews your results together with your symptoms and health history.",
+      `Yes. Labs come first, before any treatment decision. ${HORMONE_LABS_LINE}. Warda, PA-C, reviews your results together with your symptoms and health history.`,
   },
   {
     question: "Will I definitely get a prescription?",
@@ -319,14 +321,14 @@ export default function LowTestosteronePage() {
           <div>
             <p className="mb-4 text-sm font-medium italic text-ink">Who you see</p>
             <h2 id="low-t-provider" className={`${headingClass} mb-6 text-ink`}>
-              Warda, with Dr. Wagner directing your care
+              Warda, PA-C, with Dr. Wagner directing your care
             </h2>
             <p className="mb-5 text-lg font-light leading-relaxed text-ink/80">
               Your face-to-face visit is with {wardaName}. She reviews your symptoms, history, and labs with
               you and answers your questions.
             </p>
             <p className="mb-6 text-base font-light leading-relaxed text-ink/70">
-              Warda works under the direction of {LOW_T_PRESCRIBER}, Rella&rsquo;s owner and physician. If
+              Warda, PA-C, works under the direction of {LOW_T_PRESCRIBER}, Rella&rsquo;s owner and physician. If
               treatment is right for you, the prescription ultimately comes from Dr. Wagner.
             </p>
             <Link href="/team" className={linkClass}>
@@ -348,6 +350,16 @@ export default function LowTestosteronePage() {
           </div>
         </div>
       </section>
+
+      <HormoneSelfCheck
+        headingId="low-t-self-check"
+        depositNote={LOW_T_DEPOSIT.summary}
+        ctas={clinics.map((clinic) => ({
+          href: clinic.bookingHref,
+          label: `Book a consultation in ${clinic.name}`,
+          dataCta: "service-booking",
+        }))}
+      />
 
       {/* Clinics with booking */}
       <section id="clinics" className="scroll-mt-24 bg-paper py-20 md:py-28" aria-labelledby="low-t-clinics">

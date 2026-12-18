@@ -5,6 +5,9 @@ import { ProviderInstagram } from "@/components/team/ProviderInstagram";
 import { FaqAccordion, FaqSchema } from "@/components/blocks/FaqAccordion";
 import { TrustStrip } from "@/components/blocks/TrustStrip";
 import { Button } from "@/components/ui/Button";
+import { HormoneSelfCheck } from "@/components/blocks/HormoneSelfCheck";
+import { HORMONE_LABS_LINE } from "@/lib/hormone-labs";
+import { LOW_T_DEPOSIT } from "@/lib/low-testosterone-facts";
 import { ContactForm } from "@/app/(site)/contact/ContactForm";
 import { CONTACT_INTENTS } from "@/lib/contact-intents";
 import { withWebsiteSeo } from "@/lib/website-seo";
@@ -47,8 +50,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return withWebsiteSeo(PATH, BASE_METADATA);
 }
 
-const OFFER_TERMS =
-  "Complimentary baseline labs apply to new hormone and peptide wellness consults at Rella Vacaville or Napa, valid through December 31, 2026. Your provider selects the panel. Additional tests, follow-up visits, and any treatment are priced separately and reviewed with you before you begin.";
+const LABS_TERMS = `${HORMONE_LABS_LINE}. They're a standing part of every new hormone and peptide wellness consult at Rella Vacaville or Napa. Your provider selects the panel. Additional tests, follow-up visits, and any treatment are priced separately and reviewed with you before you begin.`;
 
 const CONCERNS = [
   "Low energy or fatigue you want looked at",
@@ -82,10 +84,10 @@ const STEPS = [
   },
   {
     title: "Get your labs drawn",
-    body: "Your baseline labs are complimentary with your consult, so your plan starts from real numbers.",
+    body: `${HORMONE_LABS_LINE}, so your plan starts from real numbers.`,
   },
   {
-    title: "Review your plan with Warda",
+    title: "Review your plan with Warda, PA-C",
     body: "Go over your results, options, and costs together. Treatment is prescribed only if it's right for you.",
   },
 ];
@@ -93,7 +95,7 @@ const STEPS = [
 const FAQS = [
   {
     question: "Are the labs really free?",
-    answer: OFFER_TERMS,
+    answer: LABS_TERMS,
   },
   {
     question: "Who will I see?",
@@ -160,7 +162,7 @@ export default function HormonePeptideTherapyPage() {
             </p>
             <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-rose bg-rose-blush px-5 py-2.5 text-sm font-medium text-ink">
               <span aria-hidden="true" className="h-2 w-2 rounded-full bg-rose" />
-              Complimentary baseline labs with your consult
+              {HORMONE_LABS_LINE}
             </div>
             <div className="flex flex-col gap-3 sm:flex-row">
               <Button href={`#${FORM_ID}`} data-cta="wellness-consult-form" className="whitespace-nowrap" disableHover>
@@ -285,7 +287,7 @@ export default function HormonePeptideTherapyPage() {
           </div>
           <div>
             <p className="mb-4 text-sm font-medium italic text-ink">Your provider</p>
-            <h2 className={`${headingClass} mb-6 text-ink`}>Meet Warda</h2>
+            <h2 className={`${headingClass} mb-6 text-ink`}>Meet Warda, PA-C</h2>
             <p className="mb-5 text-lg font-light leading-relaxed text-ink/80">
               Warda Harchaoui, PA-C, builds every plan around the person in front of her. She focuses on
               hormone optimization, testosterone replacement therapy, IV therapy, and vitamin injections.
@@ -298,11 +300,17 @@ export default function HormonePeptideTherapyPage() {
         </div>
       </section>
 
+      <HormoneSelfCheck
+        headingId="hormone-self-check"
+        depositNote={LOW_T_DEPOSIT.summary}
+        ctas={[{ href: `#${FORM_ID}`, label: "Request my consult", dataCta: "wellness-consult-form" }]}
+      />
+
       {/* Consult request form */}
       <section id={FORM_ID} className="scroll-mt-24 bg-white py-20 md:py-28">
         <div className="mx-auto grid max-w-[1100px] gap-12 px-6 md:px-8 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
-            <p className="mb-4 text-sm font-medium italic text-ink">Complimentary labs with your consult</p>
+            <p className="mb-4 text-sm font-medium italic text-ink">{HORMONE_LABS_LINE}</p>
             <h2 className={`${headingClass} mb-6 text-rose-text`}>Request your consult</h2>
             <p className="mb-6 text-lg font-light leading-relaxed text-ink/70">
               Tell us a little about your goals and your preferred clinic. Our team will reach out to
@@ -314,7 +322,7 @@ export default function HormonePeptideTherapyPage() {
                 Call {PHONE_DISPLAY}
               </a>
             </p>
-            <p className="border-l-2 border-rose pl-5 text-sm leading-relaxed text-ink/70">{OFFER_TERMS}</p>
+            <p className="border-l-2 border-rose pl-5 text-sm leading-relaxed text-ink/70">{LABS_TERMS}</p>
           </div>
           <div className="rounded-[1.25rem] border border-rule bg-ivory p-6 md:p-8">
             <ContactForm

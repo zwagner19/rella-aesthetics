@@ -3,7 +3,9 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { additionalTeamMembers, teamRoleGroups } from "@/content/team";
 import { resolveBookingHref } from "@/lib/booking-routes";
+import { HORMONE_LABS_LINE } from "@/lib/hormone-labs";
 import { LOW_T_DEPOSIT } from "@/lib/low-testosterone-facts";
+import { SELF_CHECK_PRIVACY_LINE } from "@/components/blocks/HormoneSelfCheck";
 import catalog from "@/lib/website-seo-catalog.json";
 import sitemapConfig from "../../../../../next-sitemap.config.js";
 import HormonePeptideTherapyPage from "../hormone-peptide-therapy/page";
@@ -53,9 +55,26 @@ describe("Low T page: owner facts", () => {
     expect(visibleText).not.toMatch(/Wagner (?:sees|examines|performs|does) (?:you|your visit)/i);
   });
 
+  it("always gives Warda her credential: full name or \"Warda, PA-C\"", () => {
+    const faqText = JSON.stringify(schemasOfType("FAQPage"));
+    for (const text of [visibleText, faqText, html]) {
+      expect(text.match(/Warda(?! Harchaoui)(?!, PA-C)/g) ?? []).toEqual([]);
+    }
+    expect(visibleText).toContain("Review with Warda, PA-C");
+    expect(visibleText).toContain("Warda, PA-C, with Dr. Wagner directing your care");
+    expect(faqText).toContain("Warda, PA-C, reviews your results");
+  });
+
+  it("uses the shared standing labs wording, with no end date", () => {
+    expect(HORMONE_LABS_LINE).toBe("Complimentary baseline labs with your hormone consult");
+    expect(visibleText).toContain(`${HORMONE_LABS_LINE}, so your plan starts from your numbers`);
+    expect(JSON.stringify(schemasOfType("FAQPage"))).toContain(`${HORMONE_LABS_LINE}.`);
+    expect(visibleText).not.toMatch(/12\/31|December 31|through 2026/i);
+  });
+
   it("says labs come first, before any treatment decision", () => {
     expect(visibleText).toContain("Labs come first, before any treatment decision.");
-    const steps = ["Book your consultation", "Get your labs drawn", "Review with your provider", "Decide on a plan"];
+    const steps = ["Book your consultation", "Get your labs drawn", "Review with Warda, PA-C", "Decide on a plan"];
     const positions = steps.map((step) => visibleText.indexOf(step));
     expect(positions.every((position) => position >= 0)).toBe(true);
     expect([...positions].sort((a, b) => a - b)).toEqual(positions);
@@ -92,7 +111,7 @@ describe("Low T page: careful copy", () => {
     expect(visibleText).not.toMatch(
       /guarantee|anti[- ]?aging|\bcures?\b|\bcured\b|\bbest\b|#1|top[- ]rated|fountain of youth|turn back|feel (?:younger|like new)|will (?:boost|increase|restore|improve)|proven/i,
     );
-    expect(visibleText).not.toMatch(/discount|% off|special offer|complimentary|free labs/i);
+    expect(visibleText).not.toMatch(/discount|% off|special offer|free labs|valid through|expires?/i);
   });
 
   it("says treatment is prescribed only when labs and an evaluation support it, and that risks are discussed", () => {
@@ -100,6 +119,21 @@ describe("Low T page: careful copy", () => {
     expect(visibleText).toContain("Testosterone therapy has risks and isn't right for everyone.");
     expect(visibleText).toContain("Risks are discussed with you before you decide.");
     expect(visibleText).toContain("low testosterone is only one possibility");
+  });
+});
+
+describe("Low T page: hormone self-check", () => {
+  it("renders the self-check before the clinic booking section with the privacy line", () => {
+    expect(visibleText).toContain(SELF_CHECK_PRIVACY_LINE);
+    expect(visibleText).toContain("Your answers stay on this page and aren't saved or sent.");
+    const quiz = html.indexOf('id="low-t-self-check"');
+    const clinicsSection = html.indexOf('id="clinics"');
+    expect(quiz).toBeGreaterThan(0);
+    expect(quiz).toBeLessThan(clinicsSection);
+    expect(html.match(/type="radio"/g)?.length).toBe(16);
+    expect(html).toContain('aria-live="polite"');
+    expect(source).toContain('dataCta: "service-booking"');
+    expect(source).toContain("bookingHref");
   });
 });
 
