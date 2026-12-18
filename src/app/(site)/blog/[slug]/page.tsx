@@ -7,6 +7,7 @@ import { urlFor } from "@/sanity/image";
 import { blogPostBySlugQuery, blogPostSlugsQuery } from "@/sanity/queries";
 import { BlogContent } from "@/components/blog/BlogContent";
 import { LocalEditorialPost } from "@/components/blog/LocalEditorialPost";
+import { NapaSkinConsultationPost } from "@/components/blog/NapaSkinConsultationPost";
 import { Button } from "@/components/ui/Button";
 import {
   getLocalEditorialPost,
@@ -44,7 +45,10 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
       title: localPost.seoTitle,
       description: localPost.seoDescription,
       alternates: { canonical: `/blog/${slug}` },
-      robots: { index: slug === "botox-cost-napa", follow: true },
+      robots: {
+        index: ["botox-cost-napa", "microneedling-or-chemical-peel-napa"].includes(slug),
+        follow: true,
+      },
       openGraph: {
         title: localPost.title,
         description: localPost.seoDescription,
@@ -96,7 +100,11 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = await params;
   const localPost = getLocalEditorialPost(slug);
-  if (localPost) return <LocalEditorialPost post={localPost} />;
+  if (localPost) {
+    return localPost.slug === "microneedling-or-chemical-peel-napa"
+      ? <NapaSkinConsultationPost post={localPost} />
+      : <LocalEditorialPost post={localPost} />;
+  }
 
   if (!client) notFound();
   let post;

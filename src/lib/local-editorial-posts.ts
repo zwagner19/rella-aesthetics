@@ -50,6 +50,35 @@ export type LocalEditorialPost = {
  */
 export const LOCAL_EDITORIAL_POSTS: readonly LocalEditorialPost[] = [
   {
+    slug: "microneedling-or-chemical-peel-napa",
+    title: "Microneedling or a Chemical Peel in Napa? A Consultation Guide",
+    seoTitle: "Microneedling vs Chemical Peels in Napa",
+    seoDescription:
+      "Comparing microneedling and chemical peels in Napa? Prepare questions about your skin goals, recovery, timing, and cost before choosing a treatment.",
+    excerpt:
+      "Compare the questions that matter before choosing microneedling or a chemical peel in Napa, from your skin goals to recovery, timing, and cost.",
+    category: "Skin Care",
+    publishedAt: "2026-12-18T12:29:00-08:00",
+    modifiedAt: "2026-12-18T12:29:00-08:00",
+    authorName: "Rella Aesthetics",
+    readingTime: "4 minute read",
+    coverImage: "/images/clinic/napa-treatment-room.jpg",
+    ogImage: "/images/clinic/napa-treatment-room.jpg",
+    coverAlt:
+      "Treatment room with a reclining chair and aesthetic devices at Napa House",
+    eyebrow: "Napa skin consultation guide",
+    dek:
+      "Questions to help you compare the actual treatment plans before choosing an appointment.",
+    answerFirst:
+      "Start with your skin goal, then discuss suitability, recovery, timing, and the full plan with your treating clinician.",
+    keyFacts: [],
+    priceRows: [],
+    sections: [],
+    faqs: [],
+    reviewedAgainst:
+      "General American Academy of Dermatology references checked December 18, 2026. No clinician review credit is asserted.",
+  },
+  {
     slug: "botox-cost-napa",
     title: "Botox in Napa: 2026 Pricing, Membership, and What to Expect",
     seoTitle: "Botox Cost in Napa: Prices & Membership",
