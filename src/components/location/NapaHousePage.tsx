@@ -39,10 +39,10 @@ export function NapaHousePage() {
         />
         <div className="relative z-10 mx-auto w-full max-w-[1440px] px-6 pb-16 pt-32 md:px-8 md:pb-24 lg:px-12 lg:pb-28">
           <p className="mb-4 text-[0.6875rem] font-medium uppercase tracking-[0.28em] text-rose">
-            {napaHouseIdentity.brand}
+            {napaHouseIdentity.brand} · {napaHouseIdentity.placeName}
           </p>
           <h1 className="max-w-[14ch] text-[clamp(2.4rem,6.5vw,4.75rem)] font-medium leading-[1.05] tracking-[-0.03em] text-white">
-            Welcome to Napa House
+            Medical Spa in Napa, CA
           </h1>
           <p className="mt-6 max-w-[26rem] text-base font-light leading-relaxed text-white/85 md:text-lg">
             Downtown Napa hospitality — consultation-led care in a house that

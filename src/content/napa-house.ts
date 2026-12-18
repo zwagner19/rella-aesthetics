@@ -109,7 +109,7 @@ export const napaHouseVisuals = {
  * Only treatments the repo confirms for Napa; notes are written for Napa only.
  */
 export const napaHouseTreatmentLinks = [
-  { label: "Botox & Dysport", href: "/napa/botox", note: "Wrinkle relaxers at Napa House, planned in a consult with an injector." },
+  { label: "Botox & Dysport", href: "/napa/botox", note: "See per-unit prices and what to expect when you meet your injector." },
   { label: "Dermal filler", href: "/napa/filler/", note: "Filler planned around facial balance after an injector consult." },
   { label: "Lip filler", href: "/services/lip-filler", note: "Lip consults that start small, with swelling and aftercare explained." },
   { label: "HydraFacial", href: "/napa/hydrafacial", note: "Signature, Deluxe and Platinum tiers in Napa's facial menu." },
