@@ -43,11 +43,11 @@ const facialOptions = [
   },
   {
     name: "Signature HydraFacial",
-    body: "A 45-minute HydraFacial currently available in Napa's online facial category. Review the included steps and any relevant preparation or aftercare before treatment.",
+    body: "The Signature HydraFacial includes cleansing, exfoliation, extractions and hydration. At Napa House, the listed service time is 45 minutes and the standard price is $240.",
   },
   {
     name: "Deluxe HydraFacial",
-    body: "A 45-minute HydraFacial currently available in Napa's online facial category. Compare its included steps with Signature before selecting an appointment.",
+    body: "Deluxe includes the Signature steps plus personalized boosters and LED light therapy. The standard Napa price is $300. Both services are listed at 45 minutes.",
   },
 ] as const;
 
@@ -84,7 +84,7 @@ const faqs = [
   {
     question: "How much is a facial at Rella Napa?",
     answer:
-      "Pricing depends on the selected facial and any appropriate enhancements. Review the current service and total before booking or treatment; this page does not publish an unverified starting price.",
+      "Signature HydraFacial is $240 and Deluxe HydraFacial is $300 at Napa House. Confirm the selected service and any enhancements before booking or treatment.",
   },
   {
     question: "How is a professional facial different from HydraFacial?",
