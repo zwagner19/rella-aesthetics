@@ -105,12 +105,12 @@ const faqs = [
   {
     question: "How do I know which Napa peel is right for me?",
     answer:
-      "The choice depends on your skin, sensitivities, current products, recent procedures, sun exposure, goals and how much recovery time you have. If you are not sure, book the peel that sounds closest or call the team, and Natalie will review the fit before treatment.",
+      "Ask Natalie how the three peels differ for your skin, what each visit involves and how much recovery time to allow. Tell her about your skin sensitivities, current products, recent treatments and sun exposure. You can call 707.358.2928 before choosing a peel.",
   },
   {
     question: "How much does a chemical peel cost at Rella Napa?",
     answer:
-      "The Napa booking menu shows the current total for the peel you select before you confirm. You can also call 707.358.2928 to ask about pricing and whether a single peel or a series is being considered.",
+      "Find your treatment by name under Peels in the Napa menu or call 707.358.2928 for the current price. Ask what one visit includes. If you’re considering a series, ask for the number of visits and total cost.",
   },
   {
     question: "How much downtime should I plan for after a peel?",
@@ -245,7 +245,7 @@ export default function NapaChemicalPeelPage() {
               Three peels to choose from.
             </h2>
             <p className="text-lg font-light leading-relaxed text-ink/70">
-              Each option is booked as its own treatment. Not sure which one fits? Pick the closest, or call first, and Natalie will review your skin before anything is applied.
+              Each peel has its own listing. Unsure which to choose? Call us first. Tell us what you’d like to address and whether you have an event or trip coming up.
             </p>
           </div>
           <div className="grid gap-5 md:grid-cols-3">

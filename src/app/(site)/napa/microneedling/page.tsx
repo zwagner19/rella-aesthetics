@@ -92,7 +92,7 @@ const faqs = [
   {
     question: "Does Rella's Napa House offer RF microneedling?",
     answer:
-      "Yes. Napa House offers both standard microneedling and RF microneedling. A licensed professional reviews your skin, history and goals during the consult before recommending either option.",
+      "Yes. Both standard and RF microneedling are available in Napa. Ask your provider which RF device they would use, what training they have with it and how the risks compare with other options.",
   },
   {
     question: "What is the difference between standard and RF microneedling?",
@@ -168,7 +168,7 @@ export default function NapaMicroneedlingPage() {
               Microneedling in Downtown Napa
             </h1>
             <p className="mb-8 max-w-[650px] text-lg font-light leading-relaxed text-silver-dark md:text-xl">
-              Napa House offers standard and RF microneedling. Your visit starts with a consult, so the modality, settings and recovery are planned around your skin rather than picked from a menu.
+              Napa House offers standard and RF microneedling. At a consultation, you can ask what each option would cost for the area you want to treat and how much recovery time to plan for.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
               <BookTrigger intent={BOOKING_INTENT} data-cta="service-booking" className={`${CTA_CLASS} whitespace-nowrap`}>
