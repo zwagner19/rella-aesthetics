@@ -102,8 +102,9 @@ export default function NapaBotoxLandingPage() {
         <div className="nb-wrap">
           <p className="nb-eyebrow"><span>Rella Aesthetics &middot; Downtown Napa</span></p>
           <h1 id="nb-h1" className="nb-h1" style={{ marginTop: 18 }}>
-            Napa, let&rsquo;s keep it natural.
+            Botox &amp; Dysport in Napa, CA
           </h1>
+          <p className="nb-body" style={{ marginTop: 12 }}>Napa, let&rsquo;s keep it natural.</p>
           <p className="nb-lede" style={{ marginTop: 18 }}>
             Botox&reg; &amp; Dysport from a physician-owned med spa on 3rd Street &mdash; subtle results that
             still look like you.
