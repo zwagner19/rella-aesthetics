@@ -121,7 +121,7 @@ export const servicePages: ServicePageData[] = [
     slug: "chemical-peels",
     title: "Chemical Peels",
     metaTitle: "Chemical Peels in Vacaville & Napa CA",
-    metaDescription: "Explore consultation-led chemical peel care in Vacaville and Napa. Browse Rella's live menu for current options and availability.",
+    metaDescription: "See what to expect during a chemical peel. Check Vacaville’s menu or explore MicroPeel Sensitive, MicroPeel Plus 30 and Universal Peel at Napa House.",
     heroEyebrow: "Skin Care",
     heroTitle: "Chemical Peels",
     heroDescription: "Consultation-led peel options in Vacaville and Napa, selected around your skin, goals, and expected recovery.",
