@@ -2,6 +2,7 @@ const publicRoutes = [
   "/",
   "/about",
   "/blog/botox-cost-napa",
+  "/blog/microneedling-or-chemical-peel-napa",
   "/cancellation-policy",
   "/contact",
   "/gallery",
