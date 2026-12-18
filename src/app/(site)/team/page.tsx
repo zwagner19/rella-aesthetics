@@ -133,7 +133,7 @@ export default function TeamPage() {
       <section className="relative -mt-[72px] flex min-h-[100svh] items-end overflow-hidden bg-charcoal text-white lg:-mt-[84px]">
         <Image
           src="/images/clinic/Warm%20Cozy%20Living%20Room%20Details.png"
-          alt="The Napa Transformation House and Rella Vacaville interiors"
+          alt="Two Rella lounge views with bay windows, a stone fireplace, a tan sofa, and pink flowers"
           fill
           priority
           unoptimized
