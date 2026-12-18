@@ -32,7 +32,11 @@ const navLinks = [...html.matchAll(/<a\b([^>]*)>/g)]
   .filter((h) => h && !h.startsWith("tel:") && h !== CANONICAL_NAPA_TOX && h !== "#main");
 
 describe("the complete non-booking link matrix targets verified public destinations", () => {
+  const napaTeam = "https://experiencerella.com/team#team-location-napa";
+  const costGuide = "https://experiencerella.com/blog/botox-cost-napa";
   const APPROVED = new Set([
+    napaTeam,
+    costGuide,
     "https://experiencerella.com/services/botox",
     "https://experiencerella.com/privacy-policy",
     "https://experiencerella.com/terms",
@@ -45,6 +49,12 @@ describe("the complete non-booking link matrix targets verified public destinati
     for (const href of navLinks) {
       expect(APPROVED.has(href), `unapproved destination: ${href}`).toBe(true);
     }
+  });
+
+  it("links Your provider to the Napa team and retains the Napa cost guide", () => {
+    const providerLinks = [...html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>Your provider<\/a>/g)];
+    expect(providerLinks.map((link) => link[1])).toEqual([napaTeam]);
+    expect(navLinks).toContain(costGuide);
   });
 
   it("privacy policy uses the canonical public URL", () => {
