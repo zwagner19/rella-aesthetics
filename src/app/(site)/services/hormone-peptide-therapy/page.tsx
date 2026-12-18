@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { ProviderInstagram } from "@/components/team/ProviderInstagram";
 import { FaqAccordion, FaqSchema } from "@/components/blocks/FaqAccordion";
 import { TrustStrip } from "@/components/blocks/TrustStrip";
@@ -58,7 +59,7 @@ const CONCERNS = [
   "You want numbers, not guesses",
 ];
 
-const OPTIONS = [
+const OPTIONS: { title: string; body: string; link?: { href: string; label: string } }[] = [
   {
     title: "Women's hormone therapy",
     body: "Support for perimenopause and menopause symptoms, planned around your labs, history, and goals.",
@@ -66,6 +67,7 @@ const OPTIONS = [
   {
     title: "Testosterone therapy (TRT)",
     body: "For men whose symptoms and lab results point to low testosterone, with ongoing monitoring when treatment is started.",
+    link: { href: "/services/low-testosterone", label: "Low T & TRT consults →" },
   },
   {
     title: "Peptide therapy",
@@ -255,6 +257,14 @@ export default function HormonePeptideTherapyPage() {
               <article key={option.title} className="rounded-[1.25rem] border border-rose/40 bg-white p-7">
                 <h3 className="mb-3 text-xl font-medium text-ink">{option.title}</h3>
                 <p className="font-light leading-relaxed text-ink/70">{option.body}</p>
+                {option.link ? (
+                  <Link
+                    href={option.link.href}
+                    className="mt-4 inline-block text-sm font-semibold text-rose-text underline decoration-rose-light underline-offset-4"
+                  >
+                    {option.link.label}
+                  </Link>
+                ) : null}
               </article>
             ))}
           </div>
