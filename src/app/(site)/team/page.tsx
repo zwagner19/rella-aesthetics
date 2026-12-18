@@ -1,6 +1,8 @@
+import { withWebsiteSeo } from "@/lib/website-seo";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ProviderInstagram } from "@/components/team/ProviderInstagram";
 import {
   additionalTeamMembers,
   leadershipMember,
@@ -9,7 +11,7 @@ import {
 } from "@/content/team";
 import { resolveBookingHref } from "@/lib/booking-routes";
 
-export const metadata: Metadata = {
+const defaultMetadata: Metadata = {
   title: "Meet the Rella Aesthetics Team | Vacaville & Napa",
   description:
     "Meet the Rella Aesthetics leadership and care team serving Vacaville and Napa.",
@@ -115,6 +117,7 @@ function DirectoryCard({ member }: { member: DirectoryMember }) {
           Also serves {locationName(member.alsoServes)}
         </p>
       ) : null}
+      <ProviderInstagram name={member.name} />
       <div className="mt-3 space-y-3 text-sm leading-relaxed text-ink/75">
         {member.bio.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
@@ -130,7 +133,7 @@ export default function TeamPage() {
       <section className="relative -mt-[72px] flex min-h-[100svh] items-end overflow-hidden bg-charcoal text-white lg:-mt-[84px]">
         <Image
           src="/images/clinic/Warm%20Cozy%20Living%20Room%20Details.png"
-          alt="The Napa Transformation House and Rella Vacaville interiors"
+          alt="Two Rella lounge views with bay windows, a stone fireplace, a tan sofa, and pink flowers"
           fill
           priority
           unoptimized
@@ -300,4 +303,8 @@ export default function TeamPage() {
       </section>
     </>
   );
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  return withWebsiteSeo("/team", defaultMetadata);
 }

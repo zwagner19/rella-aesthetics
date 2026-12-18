@@ -9,7 +9,7 @@ interface TreatmentHeroProps {
   imageAlt: string;
   ctaHref: string;
   ctaLabel: string;
-  ctaKind: "service-booking" | "phone";
+  ctaKind: "service-booking" | "phone" | "laser-clinics";
 }
 
 export function TreatmentHero({
@@ -48,6 +48,7 @@ export function TreatmentHero({
         </p>
         <Link
           href={ctaHref}
+          prefetch={ctaKind === "laser-clinics" ? false : undefined}
           className="rella-cta-rect rella-cta-rect--filled mt-12"
           data-cta={ctaKind}
         >

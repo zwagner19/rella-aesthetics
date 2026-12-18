@@ -102,6 +102,11 @@
   box-shadow: 0 7px 20px rgb(45 31 29 / 14%);
 }
 
+/* Keep the background settings shortcut out of active modal controls. */
+:global(body:has([role="dialog"][aria-modal="true"])) .reopen {
+  display: none;
+}
+
 @media (max-width: 640px) {
   .panel,
   .reopen {
@@ -115,6 +120,74 @@
       calc(100vw - 28px - env(safe-area-inset-left) - env(safe-area-inset-right))
     );
     max-height: calc(100dvh - 104px - env(safe-area-inset-top));
+  }
+}
+
+/* The location pages have quick actions up to the xl breakpoint. */
+@media (width < 1280px) {
+  :global(body:has([data-location-hero])) :is(.panel, .reopen) {
+    bottom: calc(78px + env(safe-area-inset-bottom));
+  }
+
+  :global(body:has([data-location-hero])) .panel {
+    max-height: calc(100dvh - 164px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  }
+
+  /* A booking request in the menu must still surface its consent prompt. */
+  :global(body:has([data-location-hero]):has(#mobile-navigation)) .panel:not(:has(.status)) {
+    z-index: 30;
+  }
+}
+
+/* Keep the notice and its shortcut in the photo below the 72px header
+   while the hero actions occupy the lower part of the screen. */
+@media (width < 768px) {
+  :global(body:has([data-location-hero="intro"])) :is(.panel, .reopen) {
+    top: calc(86px + env(safe-area-inset-top));
+    bottom: auto;
+  }
+
+  :global(body:has([data-location-hero])) .panel {
+    margin-inline: auto;
+    inset-inline: 0;
+  }
+}
+
+@media (width < 768px) and (height < 716px) {
+  :global(body:has([data-location-hero="intro"])) .panel {
+    top: calc(79px + env(safe-area-inset-top));
+  }
+
+  :global(body:has([data-location-hero])) .panel {
+    width: min(380px, calc(100vw - 16px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+    padding: 8px 10px;
+    font-size: 12.5px;
+    line-height: 1.3;
+
+    & :is(.title, .copy) {
+      display: inline;
+      font: inherit;
+    }
+
+    & .title {
+      margin-right: 6px;
+      font-weight: 750;
+    }
+
+    & .actions {
+      margin-top: 6px;
+    }
+  }
+}
+
+/* With too little room for two fixed rows, let the notice travel with
+   the photo. Keep an active booking prompt visible from any scroll depth. */
+@media (width < 768px) and (height < 552px) {
+  :global(body:has([data-location-hero]:not([data-location-hero="past"]))) :is(.panel:not(:has(.status)), .reopen) {
+    position: absolute;
+    top: calc(79px + env(safe-area-inset-top));
+    bottom: auto;
+    z-index: 30;
   }
 }
 

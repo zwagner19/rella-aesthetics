@@ -32,10 +32,15 @@ const navLinks = [...html.matchAll(/<a\b([^>]*)>/g)]
   .filter((h) => h && !h.startsWith("tel:") && h !== CANONICAL_NAPA_TOX && h !== "#main");
 
 describe("the complete non-booking link matrix targets verified public destinations", () => {
+  const napaTeam = "https://experiencerella.com/team#team-location-napa";
+  const costGuide = "https://experiencerella.com/blog/botox-cost-napa";
   const APPROVED = new Set([
+    napaTeam,
+    costGuide,
     "https://experiencerella.com/services/botox",
     "https://experiencerella.com/privacy-policy",
     "https://experiencerella.com/terms",
+    "https://experiencerella.com/promotional-terms",
     "https://experiencerella.com/cancellation-policy",
   ]);
 
@@ -44,6 +49,12 @@ describe("the complete non-booking link matrix targets verified public destinati
     for (const href of navLinks) {
       expect(APPROVED.has(href), `unapproved destination: ${href}`).toBe(true);
     }
+  });
+
+  it("links Your provider to the Napa team and retains the Napa cost guide", () => {
+    const providerLinks = [...html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>Your provider<\/a>/g)];
+    expect(providerLinks.map((link) => link[1])).toEqual([napaTeam]);
+    expect(navLinks).toContain(costGuide);
   });
 
   it("privacy policy uses the canonical public URL", () => {
@@ -62,14 +73,16 @@ describe("the complete non-booking link matrix targets verified public destinati
 });
 
 describe("exact-Napa browser marketing suppression", () => {
-  it("mounts the first-party consent controller and no marketing loader", () => {
+  it("inherits the persistent first-party controller and no marketing loader", () => {
     const campaign = readFileSync(join(APP, "(campaign)", "layout.tsx"), "utf8");
-    expect(campaign).toContain("AestheticsAttributionConsent");
+    expect(campaign).not.toContain("AestheticsAttributionConsent");
     expect(campaign).not.toMatch(
       /CampaignGtm|GoogleAnalytics|MetaPixel|GhlChatWidget|CallRail/,
     );
     const site = readFileSync(join(APP, "(site)", "layout.tsx"), "utf8");
     expect(site).not.toContain("AestheticsAttributionConsent");
+    const root = readFileSync(join(APP, "layout.tsx"), "utf8");
+    expect(root.match(/<AestheticsAttributionConsent\s*\/>/g)).toHaveLength(1);
   });
 
   it("has no browser tracker or conversion sink in any reachable source", () => {
@@ -136,13 +149,13 @@ describe("every Wave 3 contract is preserved", () => {
     expect(decoded).toContain("$18 / unit");
     expect(decoded).toContain("$6 / unit");
     expect(decoded).toMatch(/\$13\/unit/);
-    expect(decoded).toMatch(/\$4\.40\/unit/);
+    expect(decoded).toMatch(/\$4\.33\/unit/);
     expect(decoded).toMatch(/\$30\/month/);
-    expect(decoded).not.toContain("$4.33");
+    expect(decoded).not.toContain("$4.40");
   });
 
   it("deposit language unchanged and still separate from per-unit pricing", () => {
-    expect(decoded).toMatch(/Boulevard will charge a \$50 deposit when you confirm your appointment/);
+    expect(decoded).toMatch(/Boulevard will charge a \$100 deposit when you confirm your appointment/);
     expect(decoded).toContain("separate from per-unit treatment pricing");
   });
 

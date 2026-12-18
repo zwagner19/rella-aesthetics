@@ -17,7 +17,11 @@ describe("mobile conversion bar routing", () => {
   });
 
   it("preserves only safe location and category intent", () => {
-    expect(bookingIntentForPath("/locations/napa")).toEqual({ location: "napa" });
+    expect(bookingIntentForPath("/locations/napa")).toEqual({
+      location: "napa",
+      showConsultations: true,
+    });
+    expect(bookingIntentForPath("/locations/vacaville")).toEqual({ location: "vacaville" });
     expect(bookingIntentForPath("/napa/facials")).toEqual({
       location: "napa",
       service: "facials",

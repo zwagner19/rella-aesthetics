@@ -1,3 +1,5 @@
+import type { NapaDirectTreatment } from "./napa-direct-treatment";
+
 /**
  * Canonical public booking routes owned by Rella.
  *
@@ -18,6 +20,9 @@ export interface BookingIntent {
   location?: BookingLocation;
   service?: string;
   category?: BookingCategory;
+  /** Start the in-site menu with consultation choices visible. */
+  showConsultations?: boolean;
+  napaDirectTreatment?: NapaDirectTreatment;
 }
 
 export const AESTHETICS_BOOKING_ORIGIN =

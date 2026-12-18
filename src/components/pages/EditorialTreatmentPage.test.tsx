@@ -16,6 +16,28 @@ function renderSlug(slug: string) {
 }
 
 describe("EditorialTreatmentPage propagation", () => {
+  it("links the existing clinic names to matching local treatment details while retaining booking", () => {
+    const localPages = [
+      ["chemical-peels", "/vacaville/chemical-peels", "Vacaville"],
+      ["chemical-peels", "/napa/chemical-peel", "Napa House"],
+      ["facials", "/vacaville/facials", "Vacaville"],
+      ["facials", "/napa/facials", "Napa House"],
+      ["hydrafacial", "/vacaville/hydrafacial", "Vacaville"],
+      ["hydrafacial", "/napa/hydrafacial", "Napa House"],
+      ["laser-treatments", "/vacaville/laser", "Vacaville"],
+      ["laser-treatments", "/napa/laser/", "Napa House"],
+      ["microneedling", "/vacaville/microneedling", "Vacaville"],
+      ["microneedling", "/napa/microneedling", "Napa House"],
+      ["iv-hydration", "/vacaville/iv-therapy", "Vacaville"],
+    ];
+    for (const [slug, href, name] of localPages) {
+      const html = renderSlug(slug);
+      expect(html).toContain(`<a href="${href}">${name}</a>`);
+      expect(html).toMatch(/<a(?=[^>]*href="https:\/\/book\.experiencerella\.com\/)(?=[^>]*data-cta="service-booking")[^>]*>Book in Vacaville<\/a>/);
+      expect(html).toMatch(/<a(?=[^>]*href="https:\/\/book\.experiencerella\.com\/)(?=[^>]*data-cta="service-booking")[^>]*>Book in Napa<\/a>/);
+    }
+  });
+
   it("covers every non-locked individual treatment slug", () => {
     expect([...EDITORIAL_TREATMENT_SLUGS].sort()).toEqual(
       [
@@ -32,33 +54,49 @@ describe("EditorialTreatmentPage propagation", () => {
   it("adapts laser pages around modalities and verified device pricing", () => {
     const html = renderSlug("laser-treatments");
     expect(html).toContain("The device is only half the decision.");
+    expect(html.match(/data-cta="laser-clinics"/g)).toHaveLength(2);
+    expect(html.match(/href="#laser-clinics"/g)).toHaveLength(2);
+    expect(html.match(/data-cta="service-booking"/g)).toHaveLength(2);
     expect(html).toContain("What we can plan");
     expect(html).toContain("IPL Full Face");
     expect(html).toContain("$420");
     expect(html).toContain("CO2 CoolPeel Full Face");
     expect(html).toContain("$1,440");
+    expect(html).toContain("Phoenix CO2 · Napa only");
+    expect(html).toContain("Laser spot treatment · Napa only");
+    expect(html).toContain("4 square inches · Vacaville only");
+    for (const amount of ["$180", "$2,160", "$2,400", "$240", "$250"])
+      expect(html).toContain(amount);
+    expect(html).toContain("Erbium resurfacing · Vacaville only");
+    const prices = html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    expect(prices).toContain("Hair removal · Medium area $300–$720");
+    expect(prices).toContain("Hair removal · Large area $600–$900");
+    expect(prices).toContain("IPL · Face only · 3 treatments $1,100");
+    expect(prices).toContain("IPL · Rella Photoglow · 3 treatments $1,500");
+    expect(prices).toContain("each area costs $120 for IPL or $600 for CoolPeel or DEKA");
+    expect(html).not.toMatch(/spider vein|Ask for a quote|\$(?:50|350|975|980|1,080)\b/i);
     expect(html).toContain("CoolPeel");
   });
 
-  it("keeps IV hydration call-assisted and screening-led", () => {
+  it("offers IV hydration booking and keeps clinical screening guidance", () => {
     const html = renderSlug("iv-hydration");
     expect(html).toContain("Hydration with clinical judgment.");
-    expect(html).toContain("Call About IV Hydration");
-    expect(html).toContain("tel:+17073582928");
-    expect(html).toContain("data-cta=\"phone\"");
+    expect(html).toContain("Book IV Hydration");
+    expect(html).toContain("Clinical screening is still required before treatment.");
+    expect(html).toContain("data-cta=\"service-booking\"");
     expect(html).toContain("Suitability comes before the drip.");
     expect(html).not.toContain("The Transform House");
   });
 
-  it("keeps Vacaville-only peels and microneedling single-house", () => {
+  it("offers peels and microneedling at both clinics", () => {
     const peels = renderSlug("chemical-peels");
     expect(peels).toContain("Vacaville");
-    expect(peels).not.toContain("Vacaville · Napa House");
-    expect(peels).toContain("Universal Peel");
+    expect(peels).toContain("Vacaville · Napa House");
+    expect(peels).toContain("Browse the live menu");
 
     const micro = renderSlug("microneedling");
     expect(micro).toContain("Vacaville");
-    expect(micro).not.toContain("Vacaville · Napa House");
+    expect(micro).toContain("Vacaville · Napa House");
     expect(micro).toContain("Texture takes intention.");
   });
 
