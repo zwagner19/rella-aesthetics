@@ -149,7 +149,7 @@ export default function NapaBotoxLandingPage() {
           <p className="nb-lede" style={{ marginTop: 16, maxWidth: "62ch" }}>
             Botox&reg; and Dysport soften the lines your expressions leave behind &mdash; forehead, frown
             lines, crow&rsquo;s feet &mdash; while keeping every expression.{" "}
-            <a href="https://experiencerella.com/team" style={{ display: "inline", textDecoration: "underline" }}>Your provider</a>{" "}builds a plan around
+            <a href="https://experiencerella.com/team#team-location-napa" style={{ display: "inline", textDecoration: "underline" }}>Your provider</a>{" "}builds a plan around
             your features, not a trend.
           </p>
           <div className="nb-grid nb-grid--2" style={{ marginTop: 24 }}>
