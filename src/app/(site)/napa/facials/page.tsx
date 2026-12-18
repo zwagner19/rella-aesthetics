@@ -19,7 +19,7 @@ const clinic = locations.napa;
 const defaultMetadata: Metadata = {
   title: "Facials in Napa | Skin Consult & Options",
   description:
-    "Explore facials and HydraFacial at Rella Aesthetics in downtown Napa. Browse the live menu for current services and availability.",
+    "In downtown Napa, Signature HydraFacial is $240 and Deluxe is $300. Both visits take 45 minutes. A 15-minute skin consult can help you choose.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Professional Facials in Napa | Rella Aesthetics",
