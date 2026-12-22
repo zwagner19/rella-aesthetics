@@ -1,3 +1,4 @@
+import { GiftOfferPopup } from "@/components/gift-cards/GiftShop";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SkipNav } from "@/components/layout/SkipNav";
@@ -30,6 +31,7 @@ export default function SiteLayout({ children }: Readonly<{ children: React.Reac
       </main>
       <Footer />
       <MobileConversionBar />
+      <GiftOfferPopup />
     </>
   );
 }

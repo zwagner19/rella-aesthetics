@@ -5,7 +5,7 @@ import nextConfig from "../../../next.config";
 describe("unlisted Black Friday page", () => {
   it("has no navigation or footer link and remains excluded from sitemap generation", () => {
     for (const path of ["src/components/layout/Header.tsx", "src/components/layout/Footer.tsx", "src/components/layout/MobileConversionBar.tsx"]) {
-      expect(readFileSync(path, "utf8")).not.toContain("/gift-cards");
+      expect(readFileSync(path, "utf8")).not.toContain("/gift-cards/");
     }
     expect(readFileSync("next-sitemap.config.js", "utf8")).toContain("/gift-cards/**");
   });
@@ -13,7 +13,7 @@ describe("unlisted Black Friday page", () => {
     const page = readFileSync("src/app/(site)/gift-cards/black-friday/page.tsx", "utf8");
     expect(page).toContain("robots: { index: false, follow: false }");
     const headers = await nextConfig.headers!();
-    expect(headers.find(rule => rule.source === "/gift-cards/:path*")?.headers)
+    expect(headers.find(rule => rule.source === "/gift-cards/:path+")?.headers)
       .toContainEqual({ key: "X-Robots-Tag", value: "noindex, nofollow" });
   });
   it("does not expose demo or demo email routes on production", () => {

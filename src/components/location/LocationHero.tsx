@@ -3,8 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import styles from "./LocationHero.module.css";
 
-/** The location buttons sit at the foot of the first screen. Keep the
- * floating consent controls above them until there's room below them. */
+/** Track the first screen independently of the floating controls. */
 export function LocationHero({ children }: { children: ReactNode }) {
   const hero = useRef<HTMLElement>(null);
   const [position, setPosition] = useState<"intro" | "scrolled" | "past">("intro");

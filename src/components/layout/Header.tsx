@@ -17,6 +17,9 @@ export const navLinks = [
   { href: "/contact", label: "Contact" },
 ] as const;
 
+const giftCards = { href: "/gift-cards", label: "Gift Cards" } as const;
+const mobileLinks = [...navLinks, giftCards];
+
 const linkClass =
   "border-b border-transparent py-2 text-[0.6875rem] font-medium uppercase tracking-[0.16em] transition-colors hover:border-rose";
 
@@ -87,6 +90,7 @@ export function Header() {
           </Link>
 
           <div className={`flex items-center justify-end gap-6 ${navTone}`}>
+            <Link href={giftCards.href} className={linkClass}>{giftCards.label}</Link>
             <BookTrigger intent={{}} data-booking-fallback={bookingHref} className="rella-cta-rect rella-cta-rect--filled">
               Book
             </BookTrigger>
@@ -106,6 +110,12 @@ export function Header() {
             />
           </Link>
           <div className="flex items-center gap-2 sm:gap-3">
+            <Link
+              href={giftCards.href}
+              className={`hidden min-h-11 items-center whitespace-nowrap px-1 text-[0.625rem] font-medium uppercase tracking-[0.09em] min-[380px]:inline-flex ${navTone}`}
+            >
+              {giftCards.label}
+            </Link>
             <BookTrigger
               intent={{}}
               className="rella-cta-rect rella-cta-rect--filled px-4 py-3 text-[0.625rem] tracking-[0.12em]"
@@ -131,7 +141,7 @@ export function Header() {
         </div>
       </header>
 
-      <MobileNav links={navLinks} isOpen={mobileOpen} onClose={closeMobileNav} />
+      <MobileNav links={mobileLinks} isOpen={mobileOpen} onClose={closeMobileNav} />
     </>
   );
 }
