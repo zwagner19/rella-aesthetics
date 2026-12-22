@@ -14,6 +14,11 @@ class BookingRequestError extends Error {
   }
 }
 
+// This recovery is for the initial service/provider lookup only, never a hold
+// or checkout. Leave the original cart locked. Restart requires a new page.
+export const SELECTION_RESTART_MESSAGE =
+  "We couldn’t load providers or times for this visit. Start again to choose a treatment, or call Rella for help.";
+
 export function createSharedBookingBackend(): GuidedBookingBackend {
   let location: BookingLocation | null = null;
   let selected: string | undefined;
@@ -83,6 +88,7 @@ export function createSharedBookingBackend(): GuidedBookingBackend {
         headers: { "Content-Type": "application/json" },
         ...(body === undefined ? {} : { body: JSON.stringify(body) }),
         credentials: "same-origin",
+        referrerPolicy: "origin",
         cache: "no-store",
       });
       data = await response.json();
@@ -122,6 +128,7 @@ export function createSharedBookingBackend(): GuidedBookingBackend {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ phoneNumber: client.phone.trim() }),
         credentials: "same-origin",
+        referrerPolicy: "origin",
         cache: "no-store",
         keepalive: true,
       }).catch(() => undefined);
@@ -235,6 +242,13 @@ export function createSharedBookingBackend(): GuidedBookingBackend {
     } catch (error) {
       // Do not replay a selection mutation whose response may have been lost.
       if (providerSignature !== undefined) uncertain = true;
+      if (error instanceof BookingRequestError &&
+          ["selection_uncertain", "booking_unavailable", "session_expired", "restart_selection"].includes(error.reason) &&
+          !reservedSlot && !paymentAttached && !completion && !sessionOwnedPackageContext) {
+        uncertain = true;
+        uncertaintyMessage = SELECTION_RESTART_MESSAGE;
+        throw new Error(SELECTION_RESTART_MESSAGE);
+      }
       throw error;
     }
   }

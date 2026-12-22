@@ -303,13 +303,17 @@ export function updateClient(
   };
 }
 
+// The navigation shortcut must use the exact same rules as the form.
+export function missingContactField(client: GuidedBookingState["client"]) {
+  if (!client.firstName.trim()) return "firstName";
+  if (!client.lastName.trim()) return "lastName";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(client.email.trim())) return "email";
+  if (client.phone.replace(/\D/g, "").length < 10) return "phone";
+  return null;
+}
+
 export function contactFieldsLookComplete(client: GuidedBookingState["client"]): boolean {
-  return (
-    client.firstName.trim().length >= 1 &&
-    client.lastName.trim().length >= 1 &&
-    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(client.email.trim()) &&
-    client.phone.replace(/\D/g, "").length >= 10
-  );
+  return missingContactField(client) === null;
 }
 
 export function clientLooksComplete(client: GuidedBookingState["client"]): boolean {

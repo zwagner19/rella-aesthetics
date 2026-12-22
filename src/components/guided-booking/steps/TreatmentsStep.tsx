@@ -38,9 +38,9 @@ export function TreatmentsStep({
 }) {
   const groups = treatmentsByCategory(locationSlug, state.search, state.treatments);
   const query = state.search.trim().toLowerCase();
-  const showSearchMatches = locationSlug === "napa" && query !== "";
-  const consultationsOnly = showSearchMatches && isConsultationSearch(query);
-  const loadingNapaMenu = locationSlug === "napa" && loading && !state.treatments?.length;
+  const showSearchMatches = query !== "";
+  const consultationsOnly = locationSlug === "napa" && isConsultationSearch(query);
+  const loadingMenu = loading && !state.treatments?.length;
   const [collapsedSearchCategories, setCollapsedSearchCategories] = useState<string[]>([]);
   const offers = consultationsOnly ? [] : packageOfferings.filter(offering => !query || `${offering.displayName} ${offering.description}`.toLowerCase().includes(query));
   const showPackageActions = Boolean(onBuyPackage || onBookPackage) && (!query || offers.length > 0 || "book from my package".includes(query));
@@ -75,7 +75,7 @@ export function TreatmentsStep({
       </label>
 
       <div className="space-y-3">
-        {loadingNapaMenu ? (
+        {loadingMenu ? (
           <p className="text-sm text-silver" role="status">Loading treatments…</p>
         ) : null}
         {groups.map((group) => {
@@ -162,7 +162,7 @@ export function TreatmentsStep({
             </section>
           );
         })}
-        {groups.length === 0 && !loadingNapaMenu ? (
+        {groups.length === 0 && !loadingMenu ? (
           <p className="text-sm text-silver" role="status">{loading ? "Loading treatments…" : "No treatments match that search."}</p>
         ) : null}
       </div>

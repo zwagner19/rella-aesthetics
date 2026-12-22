@@ -447,6 +447,11 @@ export function hasAestheticsAnalyticsConsent(header: string, nowMs: number): bo
       === `${readCookie(header, AESTHETICS_CONSENT_COOKIE)}.${handle}`;
 }
 
+export function hasCurrentAestheticsConsent(header: string, nowMs: number): boolean {
+  return hasAestheticsAnalyticsConsent(header, nowMs)
+    && readCookie(header, INSIGHTS_COOKIE) === readCookie(header, AESTHETICS_ANALYTICS_CONSENT_COOKIE);
+}
+
 function hasDeniedSentinel(header: string): boolean {
   return readCookie(header, AD_USER_DATA_DENIED_COOKIE) === "1";
 }
@@ -592,7 +597,6 @@ export class AestheticsAttributionController {
     const eligibleEntry = this.pendingEntry !== null;
     const cookieHeader = this.runtime.cookieHeader();
     const receipt = readAestheticsConsentChoice(cookieHeader, this.runtime.now());
-    const sourceGranted = hasSourceConsent(cookieHeader, this.runtime.now());
     const sentinelPresent = hasDeniedSentinel(cookieHeader);
     const handlePresent = readRevocationHandle(cookieHeader) !== null;
     this.active = true;
@@ -614,9 +618,7 @@ export class AestheticsAttributionController {
       return;
     }
 
-    if (receipt === "granted" && sourceGranted
-      && hasAestheticsAnalyticsConsent(cookieHeader, this.runtime.now())
-      && readCookie(cookieHeader, INSIGHTS_COOKIE) === readCookie(cookieHeader, AESTHETICS_ANALYTICS_CONSENT_COOKIE)) {
+    if (hasCurrentAestheticsConsent(cookieHeader, this.runtime.now())) {
       this.cancelDenialRetry();
       this.choice = "granted";
       if (eligibleEntry) {
@@ -764,8 +766,18 @@ export class AestheticsAttributionController {
     this.reconcileNavigation();
   }
 
+  // An unanswered notice is not a denial or a grant. Do not queue the
+  // action for replay when the visitor later makes a choice. Keep the
+  // existing safeguards for changed receipts and in-flight withdrawals.
+  private canBookWithoutChoice(): boolean {
+    if (this.phase !== "choice" || this.capturePromise || this.denialPromise || this.pendingBookingHref) return false;
+    const header = this.runtime.cookieHeader();
+    return readAestheticsConsentChoice(header, this.runtime.now()) === "unknown"
+      && !readRevocationHandle(header) && !hasDeniedSentinel(header);
+  }
+
   guardBookingNavigation(href: string, continueInSite?: () => void): boolean {
-    if (!isAestheticsBookingHref(href) || !this.active) return false;
+    if (!isAestheticsBookingHref(href) || !this.active || this.canBookWithoutChoice()) return false;
     if (
       this.phase !== "choice" &&
       this.phase !== "granting" &&
@@ -794,7 +806,8 @@ export class AestheticsAttributionController {
       awaited = this.capturePromise;
       await awaited;
     }
-    if (!this.active || this.destroyed || this.phase === "granted" || this.phase === "denied") return;
+    if (!this.active || this.destroyed || this.phase === "granted" || this.phase === "denied"
+      || this.canBookWithoutChoice()) return;
     throw new Error(this.view.status || "Choose whether to accept cookies, then booking will continue.");
   }
 

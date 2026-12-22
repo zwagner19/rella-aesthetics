@@ -41,7 +41,7 @@ function AestheticsAttributionConsentClient() {
   const bookingOpen = useGuidedBooking()?.isOpen ?? false;
   const bookingOpenRef = useRef(bookingOpen);
   useEffect(() => { bookingOpenRef.current = bookingOpen; }, [bookingOpen]);
-  const acceptRef = useRef<HTMLButtonElement | null>(null);
+  const panelRef = useRef<HTMLElement | null>(null);
   const pathname = usePathname();
   const search = useSearchParams()?.toString();
   const openBooking = useGuidedBooking()?.open;
@@ -121,7 +121,7 @@ function AestheticsAttributionConsentClient() {
           : undefined;
         if (controller.guardBookingNavigation(clean, continueInSite)) {
           event.preventDefault();
-          window.requestAnimationFrame(() => acceptRef.current?.focus());
+          window.requestAnimationFrame(() => panelRef.current?.focus({ preventScroll: true }));
         }
         return;
       }
@@ -214,7 +214,8 @@ function AestheticsAttributionConsentClient() {
     analyticsRef.current?.reconcile(viewRef.current, bookingOpen);
   }, [bookingOpen, pathname, search]);
 
-  if (view.mode === "hidden") return null;
+  // Keep the controller mounted, but never cover the appointment form.
+  if (view.mode === "hidden" || bookingOpen) return null;
 
   if (view.mode === "reopen") {
     return (
@@ -233,17 +234,21 @@ function AestheticsAttributionConsentClient() {
   const busy = view.phase === "granting" || view.phase === "denying";
   return (
     <section
+      ref={panelRef}
+      tabIndex={-1}
       id="rella-aesthetics-cookie-panel"
       className={styles.panel}
       role="region"
       aria-labelledby="rella-aesthetics-cookie-title"
-      aria-describedby="rella-aesthetics-cookie-copy"
+      aria-describedby={view.status
+        ? "rella-aesthetics-cookie-status rella-aesthetics-cookie-copy"
+        : "rella-aesthetics-cookie-copy"}
       onKeyDown={(event) => {
         if (event.key === "Escape") controllerRef.current?.closeSettings();
       }}
     >
       <h2 id="rella-aesthetics-cookie-title" className={styles.title}>
-        Cookies
+        {view.phase === "choice" && view.status ? "Continue to booking" : "Cookies"}
       </h2>
       <p id="rella-aesthetics-cookie-copy" className={styles.copy}>
         Allow Google Analytics visits, ad attribution, and Rella’s click, scroll and
@@ -254,7 +259,6 @@ function AestheticsAttributionConsentClient() {
       </p>
       <div className={styles.actions}>
         <button
-          ref={acceptRef}
           type="button"
           className={`${styles.button} ${styles.accept}`}
           disabled={busy}
@@ -272,7 +276,7 @@ function AestheticsAttributionConsentClient() {
         </button>
       </div>
       {view.status ? (
-        <p className={styles.status} role="status" aria-live="polite">
+        <p id="rella-aesthetics-cookie-status" className={styles.status} role="status" aria-live="polite">
           {view.status}
         </p>
       ) : null}

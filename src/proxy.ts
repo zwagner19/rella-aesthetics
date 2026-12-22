@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { bookingShortcut } from "@/lib/booking-shortcut";
 import { isWeightLossHost } from "@/lib/site-hosts";
 import {
   PUBLIC_ANALYTICS_ORIGIN,
@@ -187,6 +188,15 @@ export function proxy(request: NextRequest) {
 
   if (!isReleaseOriginHost(host)) {
     const { pathname } = request.nextUrl;
+    if (pathname.startsWith("/book") && ["GET", "HEAD"].includes(request.method)) {
+      const target = bookingShortcut(request.nextUrl);
+      if (target) {
+        return NextResponse.redirect(target, {
+          status: 307,
+          headers: { "cache-control": "no-store", "referrer-policy": "no-referrer" },
+        });
+      }
+    }
     if (pathname.length > 1 && pathname.endsWith("/")) {
       const canonicalUrl = new URL(request.url);
       canonicalUrl.pathname = pathname.slice(0, -1);

@@ -37,13 +37,14 @@ import {
   type GuidedSlot,
   type GuidedTreatment,
 } from "@/lib/guided-booking";
+import { SELECTION_RESTART_MESSAGE } from "@/lib/guided-booking/shared-backend";
 import { VisitSummary } from "./VisitSummary";
 import { LocationStep } from "./steps/LocationStep";
 import { TreatmentsStep } from "./steps/TreatmentsStep";
 import { ReviewStep } from "./steps/ReviewStep";
 import { ProviderStep } from "./steps/ProviderStep";
 import { DateTimeStep } from "./steps/DateTimeStep";
-import { CompleteStep } from "./steps/CompleteStep";
+import { CompleteStep, completionTarget } from "./steps/CompleteStep";
 import { PackageExperience } from "./PackageExperience";
 
 export function BookingModal({
@@ -353,7 +354,19 @@ export function BookingModal({
     } finally { submittingRef.current = false; }
   }
 
+  const target = backend.mode === "live" ? completionTarget(state) : null;
+  function goToRequiredStep() {
+    if (!target || submittingRef.current) return;
+    const field = contentRef.current?.querySelector<HTMLElement>(target.selector);
+    if (!field) return;
+    field.focus({ preventScroll: true });
+    field.scrollIntoView({ block: field.tagName === "INPUT" ? "center" : "start" });
+  }
+
   const primaryLabel = state.step === "complete" ? null : "Continue";
+  const restartLookup = state.error === SELECTION_RESTART_MESSAGE && state.locationSlug &&
+    (state.step === "provider" || state.step === "datetime" || state.step === "treatments") &&
+    !state.busy && !state.reservationExpiresAt && !state.ownedPackageServiceKey && !reservationUncertain;
   const showDirectNapaStatus = state.step === "treatments" && state.locationSlug === "napa" &&
     Boolean(intent.napaDirectTreatment) && directNapaStatus !== "ready";
   const selectedTreatments = state.selectedTreatmentKeys.flatMap(key => {
@@ -456,9 +469,9 @@ export function BookingModal({
                   packageError={packageError}
                   onBuyPackage={offeringId => setPackageRequest({ intent: "buy", offeringId })}
                   onBookPackage={() => setPackageRequest({ intent: "redeem" })}
-                  onSearch={(value) => patch(setSearch(state, value))}
+                  onSearch={(value) => setState(prev => setSearch(prev, value))}
                   onToggleCategory={(category) =>
-                    patch(toggleCategory(state, category))
+                    setState(prev => toggleCategory(prev, category))
                   }
                   onToggleTreatment={(key) =>
                     patch(toggleTreatment(state, key))
@@ -473,7 +486,7 @@ export function BookingModal({
                   }
                 />
               ) : null}
-              {state.step === "provider" ? (
+              {state.step === "provider" && !restartLookup ? (
                 <ProviderStep
                   groups={providerGroups.map(group => ({ ...group,
                     displayName: state.treatments?.find(item => item.key === group.treatmentKey)?.displayName ?? "Selected treatment",
@@ -483,7 +496,7 @@ export function BookingModal({
                   onSelect={(key, id) => patch(selectProvider(state, key, id))}
                 />
               ) : null}
-              {state.step === "datetime" ? (
+              {state.step === "datetime" && !restartLookup ? (
                 <DateTimeStep
                   availability={availability}
                   times={times}
@@ -502,7 +515,8 @@ export function BookingModal({
                   mode={backend.mode}
                   submitting={state.busy}
                   onChange={(clientPatch) =>
-                    patch(updateClient(state, clientPatch))
+                    setState(prev => prev.busy || prev.confirmationId || !prev.quote && backend.mode === "live"
+                      ? prev : updateClient(prev, clientPatch))
                   }
                   onMockComplete={completeBooking}
                   cardFrameOrigin={backend.cardFrameOrigin?.()}
@@ -511,8 +525,11 @@ export function BookingModal({
                 </>
               ) : null}
               {state.error && !showDirectNapaStatus ? (
-                <p className="mt-4 text-sm text-rose" role="alert">
+                <p className="mt-4 text-sm text-ink" role="alert">
                   {state.error}
+                  {restartLookup && (
+                    <a href="tel:+17073582928" className="block py-2 underline">Call 707-358-2928</a>
+                  )}
                 </p>
               ) : null}
             </div>
@@ -568,7 +585,16 @@ export function BookingModal({
             >
               Back
             </button>
-            {primaryLabel ? (
+            {restartLookup ? (
+              // A document navigation creates a fresh controller with an empty menu.
+              // No selection, hold, card or checkout request is replayed.
+              <a
+                className="rella-cta-rect rella-cta-rect--filled"
+                href={`/locations/${state.locationSlug}?booking=open`}
+              >
+                Start again
+              </a>
+            ) : primaryLabel ? (
               <button
                 type="button"
                 onClick={primaryAction}
@@ -577,9 +603,19 @@ export function BookingModal({
               >
                 {primaryLabel}
               </button>
-            ) : (
-              <span className="text-xs text-silver">Finish below</span>
-            )}
+            ) : target ? (
+              <button
+                type="button"
+                onClick={goToRequiredStep}
+                className="min-h-11 px-2 text-sm font-bold text-ink underline underline-offset-4"
+              >
+                {target.label}
+              </button>
+            ) : state.confirmationPending || state.error ? (
+              <a className="py-3 text-sm font-bold text-ink underline" href="tel:+17073582928">Call Rella</a>
+            ) : state.busy ? (
+              <span className="text-xs text-ink" role="status">Confirming…</span>
+            ) : null}
           </div>
         </footer>
       </div>
