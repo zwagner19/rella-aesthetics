@@ -232,3 +232,10 @@ li::marker {
     & p + div .rella-cta-rect { min-height: 44px; padding: 5px; }
   }
 }
+
+/* Leave room for the notice to the left of the actions on tablet screens. */
+@media (768px <= width < 1240px) and (height >= 840px) {
+  body:has(#rella-aesthetics-cookie-panel) [aria-labelledby="home-hero-heading"] > div:first-child {
+    max-height: calc(100svh - 650px - env(safe-area-inset-bottom));
+  }
+}

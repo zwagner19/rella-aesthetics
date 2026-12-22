@@ -424,3 +424,13 @@
   }
   body:has(#rella-aesthetics-cookie-panel) .nb-hero .nb-h1 { font-size: 32px; }
 }
+
+/* Short laptop windows need less empty space above the two actions. */
+@media (width >= 768px) and (540px <= height < 850px) {
+  body:has(#rella-aesthetics-cookie-panel) .nb-hero {
+    padding-top: clamp(20px, 100svh - 670px, 72px);
+  }
+  body:has(#rella-aesthetics-cookie-panel) .nb-hero .nb-h1 {
+    font-size: clamp(34px, 8svh, 68px);
+  }
+}
