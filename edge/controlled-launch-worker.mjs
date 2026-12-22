@@ -91,9 +91,9 @@ function napaLanding(response, path) {
       },
     });
   if (path === "/napa/hyperhidrosis") {
-    stream.on('body.page-id-1207 .hero a.btn.ghost[href="tel:+17073582928"]', {
+    stream.on("body.page-id-1207 .hero p.addr", {
       element(tag) {
-        tag.after('<br><small>The consultation is free. A <a href="/cancellation-policy">$100 deposit</a> reserves your visit and becomes account credit.</small>', { html: true });
+        tag.append('<br>Free consultation · <a href="/cancellation-policy">$100 deposit</a> applied as account credit.', { html: true });
       },
     });
   }
@@ -149,6 +149,12 @@ export async function handleRequest(request, env = {}, fetcher = fetch) {
   if (publicUrl.hostname === "www.experiencerella.com" && read) {
     const canonical = new URL(publicUrl); canonical.hostname = "experiencerella.com";
     return new Response(null, { status: 308, headers: { Location: canonical.href, "Cache-Control": "no-store" } });
+  }
+  // WordPress includes this one script on its landing pages. Serving the site
+  // homepage for that asset causes a JavaScript parse error on every visit.
+  if (read && publicUrl.pathname === "/" && publicUrl.searchParams.size === 1 &&
+      /^\d{10}(?:\.\d{1,6})?$/.test(publicUrl.searchParams.get("wordfence_syncAttackData") ?? "")) {
+    return fetcher(request);
   }
   if (wordpressRequest(publicUrl)) {
     const path = publicUrl.pathname.replace(/\/$/, "");

@@ -302,3 +302,23 @@ test("does not transform WordPress previews, editor sessions, redirects, or unre
     assert.equal(await handleRequest(request, env, async () => html), html);
   }
 });
+
+test("only the legacy page's single timestamp script query reaches WordPress", async () => {
+  const host = "https://experiencerella.com/";
+  const asset = "?wordfence_syncAttackData=1797969503.12";
+  const original = new Request(host + asset);
+  const io = fixture(new Response("", { headers: { "content-type": "application/javascript" } }));
+  const script = await handleRequest(original, env, io.fetcher);
+  assert.equal(io.calls.length, 1);
+  assert.equal(io.calls[0], original);
+  assert.equal(script.headers.get("content-type"), "application/javascript");
+  for (const suffix of ["?wordfence_syncAttackData=other", asset + "&utm_source=fixture", "contact" + asset]) {
+    const path = new URL(host + suffix).pathname;
+    const next = fixture(page(path));
+    await handleRequest(new Request(host + suffix), env, next.fetcher);
+    assert.equal(new URL(next.calls[0].url).hostname, ORIGIN);
+  }
+  const post = fixture();
+  assert.equal((await handleRequest(new Request(host + asset, { method: "POST" }), env, post.fetcher)).status, 405);
+  assert.equal(post.calls.length, 0);
+});
