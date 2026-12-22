@@ -70,6 +70,36 @@ function privateHeaders(headers) {
   headers.delete("CDN-Cache-Control"); headers.delete("Cloudflare-CDN-Cache-Control"); headers.delete("Vercel-CDN-Cache-Control");
 }
 
+// Keep the two remaining campaign pages in WordPress. Stream the original HTML,
+// including its own scope proof, private headers, canonical and approved design.
+// Limit the script swap to the reviewed WordPress release. No tracking fallback.
+const WP_CONTROLLER = PUBLIC_ORIGIN + "/wp-content/plugins/rella-napa-botox-attribution-boundary/wordpress-napa-aesthetics-attribution-handoff.js?ver=2c3ecb990a364b64d1526c60e6d54b6a9686c8ad1c26aab338b18dd4c02fb6e3";
+const SHARE_IMAGE = PUBLIC_ORIGIN + "/_next/image?url=%2Fimages%2Fclinic%2Frella_two_locations_with_text_4k.png&amp;w=1200&amp;q=75";
+function napaLanding(response, path) {
+  if (response.status !== 200 || !/^text\/html\b/i.test(response.headers.get("content-type") ?? "")) return response;
+  const stream = new HTMLRewriter()
+    .on("script#rella-napa-aesthetics-consent-controller-js", {
+      element(tag) {
+        if (tag.getAttribute("src") !== WP_CONTROLLER || tag.hasAttribute("integrity")) return;
+        tag.setAttribute("src", "/napa/booking-consent-v2.js");
+        tag.setAttribute("defer", "");
+      },
+    })
+    .on('head meta[property="og:site_name"]', {
+      element(tag) {
+        tag.after(`<meta property="og:image" content="${SHARE_IMAGE}">`, { html: true });
+      },
+    });
+  if (path === "/napa/hyperhidrosis") {
+    stream.on('body.page-id-1207 .hero a.btn.ghost[href="tel:+17073582928"]', {
+      element(tag) {
+        tag.after('<br><small>The consultation is free. A <a href="/cancellation-policy">$100 deposit</a> reserves your visit and becomes account credit.</small>', { html: true });
+      },
+    });
+  }
+  return stream.transform(response);
+}
+
 export async function handleRequest(request, env = {}, fetcher = fetch) {
   if (env.EDGE_ENABLED !== "true") return fetcher(request); // Rollback to the existing zone origin, without replay.
   const publicUrl = new URL(request.url);
@@ -120,7 +150,14 @@ export async function handleRequest(request, env = {}, fetcher = fetch) {
     const canonical = new URL(publicUrl); canonical.hostname = "experiencerella.com";
     return new Response(null, { status: 308, headers: { Location: canonical.href, "Cache-Control": "no-store" } });
   }
-  if (wordpressRequest(publicUrl)) return fetcher(request);
+  if (wordpressRequest(publicUrl)) {
+    const path = publicUrl.pathname.replace(/\/$/, "");
+    const original = await fetcher(request);
+    if (request.method !== "GET" || !WORDPRESS_LANDINGS.includes(path) ||
+        WP_QUERIES.some(key => publicUrl.searchParams.has(key)) ||
+        /(?:^|;\s*)wordpress_(?:logged_in_|sec_)/.test(request.headers.get("cookie") ?? "")) return original;
+    return napaLanding(original, path);
+  }
   if (publicUrl.hostname !== "experiencerella.com") return failure(403);
   if (!read && !under(publicUrl.pathname, "/api")) return failure(405);
   if (typeof env.ORIGIN_HOST !== "string" || !ORIGIN_HOST.test(env.ORIGIN_HOST)) return failure(503);

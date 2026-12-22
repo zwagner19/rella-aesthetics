@@ -101,6 +101,15 @@ export function isConsultationSearch(search: string): boolean {
   return /^(consult|consults|consultation|consultations)$/i.test(search.trim());
 }
 
+// Match patient language only to items on the current clinic's live menu.
+export function patientSearch(value: string) {
+  const query = value.trim().toLowerCase().replace(/\s+/g, " ");
+  if (/^(?:labs?|lab draws?|lab ?work|lab tests?|blood ?work|blood draws?|blood tests?)$/.test(query)) return "lab";
+  if (/^(?:lips?|lip[ -]?fillers?|dermal fillers?)$/.test(query)) return "lip-filler";
+  if (/^(?:(?:christmas|holiday) )?(?:e[- ]?)?gift(?:[ -]?cards?| certificates?)?$|^(?:christmas|rellachristmas)$/.test(query)) return "gift";
+  return null;
+}
+
 const NAPA_AESTHETIC_CONSULT_CATEGORIES = new Set(["Injectables", "Laser", "Microneedling", "Facials"]);
 
 export function treatmentsByCategory(
@@ -108,10 +117,14 @@ export function treatmentsByCategory(
   search = "",
   catalog: readonly GuidedTreatment[] = [],
 ): { category: string; label: string; treatments: GuidedTreatment[] }[] {
-  const q = search.trim().toLowerCase();
+  const q = search.trim().toLowerCase().replace(/\s+/g, " ");
+  const intent = patientSearch(q);
   const consultationsOnly = locationSlug === "napa" && isConsultationSearch(q);
   const treatments = listTreatmentsForLocation(locationSlug, catalog).filter((t) => {
     if (!q) return true;
+    if (intent === "gift") return false;
+    if (intent === "lab") return /^lab draw$/i.test(t.displayName.trim());
+    if (intent === "lip-filler") return t.serviceSlug === "dermal-fillers" || /^(lip|dermal) fillers?$/i.test(t.displayName.trim());
     if (consultationsOnly) return t.isConsultation && !/\bafter\s+consult/i.test(t.displayName);
     return (
       t.displayName.toLowerCase().includes(q) ||
@@ -120,6 +133,10 @@ export function treatmentsByCategory(
     );
   });
 
+  if (q && !consultationsOnly) {
+    const rank = (t: GuidedTreatment) => t.displayName.toLowerCase().includes(q) ? 0 : 1;
+    treatments.sort((a, b) => rank(a) - rank(b));
+  }
   const categories = [...new Set(treatments.map(t => t.category))];
   if (consultationsOnly) {
     categories.sort((a, b) =>

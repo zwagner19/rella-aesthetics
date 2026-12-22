@@ -358,6 +358,7 @@ export default function NapaMicroneedlingPage() {
             <a href={clinic.mapUrl} className="underline decoration-rose-light underline-offset-4">Get directions →</a>
             <Link href="/locations/napa" className="underline decoration-rose-light underline-offset-4">Napa House clinic details →</Link>
             <Link href="/napa/facials" className="underline decoration-rose-light underline-offset-4">Facials in Napa →</Link>
+            <Link href="/blog/microneedling-or-chemical-peel-napa" className="underline decoration-rose-light underline-offset-4">Compare microneedling and chemical peels →</Link>
           </div>
         </div>
       </section>

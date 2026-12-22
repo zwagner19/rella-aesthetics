@@ -59,7 +59,7 @@ export function GiftShop() {
           <h1 id="gift-title">{active ? <>Give $200 <em>for $50</em></> : <>A gift <em>from Rella</em></>}</h1>
           {active ? (
             <>
-              <p>For gifts to <strong>new Rella clients only.</strong> Add a $200 card and use this code at checkout.</p>
+              <p>For gifts to <strong>new Rella clients only.</strong> Select “Add $200” in Boulevard. The full value appears first. Apply this code at checkout.</p>
               <Coupon />
               <p className={s.deadline}>Confirm a $50 total before paying. Offer ends {GIFT_DEADLINE}.</p>
             </>
@@ -83,7 +83,7 @@ const DISMISSED = "rella:christmas-2026:dismissed";
 let closedThisVisit = false;
 
 function ChristmasPopup() {
-  const active = useGiftOffer(3200);
+  const active = useGiftOffer(10_000);
   const [closed, setClosed] = useState(() => {
     if (typeof window === "undefined") return false;
     try {

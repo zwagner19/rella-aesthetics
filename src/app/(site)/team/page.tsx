@@ -179,7 +179,7 @@ export default function TeamPage() {
               id="leadership-heading"
               className="text-3xl font-bold uppercase leading-tight tracking-[0.06em] text-rose-text md:text-5xl"
             >
-              {leadershipMember.name}
+              <Link href="/about" aria-label={`About Rella and ${leadershipMember.name}`}>{leadershipMember.name}</Link>
             </h2>
             <p className="mt-4 text-sm font-bold uppercase tracking-[0.12em] text-silver-dark">
               {leadershipMember.credentials} · {leadershipMember.role}

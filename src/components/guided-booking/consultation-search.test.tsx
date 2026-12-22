@@ -6,12 +6,17 @@ import { TreatmentsStep } from "./steps/TreatmentsStep";
 
 const treatments = [
   ...backendTreatments("napa", [
+    { serviceSlug: "dermal-fillers", displayName: "Dermal Filler", category: "Injectables", description: "" },
+    { serviceSlug: "hrt-pickup", displayName: "Monthly pickup", category: "Hormones", description: "Labs and blood work." },
+    { serviceSlug: "lab-draw", displayName: "Lab Draw", category: "Labs", description: "" },
     { serviceSlug: "weight-loss-consult", displayName: "Weight Loss Phone Consultation", category: "Weight Loss", description: "" },
     { serviceSlug: "weight-loss-follow-up", displayName: "1st Weight Loss Appt (AFTER CONSULT)", category: "Weight Loss", description: "" },
     { serviceSlug: "laser-consult", displayName: "Laser Consultation", category: "Laser", description: "Discuss treatment options." },
     { serviceSlug: "hydrafacial", displayName: "HydraFacial", category: "Facials", description: "Consult your provider about suitability." },
   ]),
   ...backendTreatments("vacaville", [
+    { serviceSlug: "dermal-fillers", displayName: "Dermal Filler", category: "Injectables", description: "" },
+    { serviceSlug: "hrt-pickup", displayName: "Monthly pickup", category: "Hormones", description: "Labs and blood work." },
     { serviceSlug: "hydrafacial", displayName: "Vacaville HydraFacial", category: "Facials", description: "" },
   ]),
 ];
@@ -43,6 +48,25 @@ function render(search: string, {
 }
 
 describe("Napa consultation and treatment search", () => {
+  it.each(["lab draw", "labs", "blood work", "Bloodwork"])("shows %s only at the clinic offering a draw", search => {
+    const napa = render(search);
+    expect(napa).toContain('aria-label="Add Lab Draw"');
+    expect(napa).not.toContain("Monthly pickup");
+    const vacaville = render(search, { location: "vacaville" });
+    expect(vacaville).not.toContain("Monthly pickup");
+    expect(vacaville).not.toContain('aria-label="Add Lab Draw"');
+    expect(vacaville).toContain('href="tel:');
+  });
+
+  it.each(["napa", "vacaville"] as const)("matches filler and directs gift purchases to the store in %s", location => {
+    expect(render("lip filler", { location })).toContain('aria-label="Add Dermal Filler"');
+    for (const term of ["gift card", "Christmas", "RELLACHRISTMAS"]) {
+      const html = render(term, { location });
+      expect(html).toContain('href="/gift-cards"');
+      expect(html).not.toContain("Facial package");
+    }
+  });
+
   it("opens the in-site consultation list without preselecting a service", () => {
     expect(initial).toMatchObject({ step: "treatments", locationSlug: "napa", search: "consult", selectedTreatmentKeys: [] });
     expect(mapIntentToTreatmentKey({ ...bookingIntentForPath("/locations/napa"), service: "laser-consult", treatments })).toBeNull();

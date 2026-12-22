@@ -21,12 +21,19 @@ export function validPublishedSeo(value: unknown): value is PublishedSeo {
   );
 }
 
+// A missing HQ catalog entry has no override. Retry periodically without making
+// every regeneration wait on a known 404. Only finite, allowlisted paths reach here.
+const missingUntil = new Map<string, number>();
+const missingRetryMs = 15 * 60 * 1000;
+
 // Cache the handled result, not the raw fetch. Next's fetch revalidation runs
 // outside the caller's catch and drops its AbortSignal on background refreshes.
 // Keeping fetch uncached inside this callback bounds every attempt, including
 // response-body reads, and makes outages a short-lived fallback cache entry.
 const readPublishedSeo = unstable_cache(async (path: string): Promise<PublishedSeo | null> => {
-  const signal = AbortSignal.timeout(1200);
+  if ((missingUntil.get(path) ?? 0) > Date.now()) return null;
+  missingUntil.delete(path);
+  const signal = AbortSignal.timeout(850);
   try {
     const response = await fetch(
       `https://rella-hq.vercel.app/api/public/website-seo?path=${encodeURIComponent(path)}`,
@@ -37,6 +44,7 @@ const readPublishedSeo = unstable_cache(async (path: string): Promise<PublishedS
       },
     );
     if (!response.ok) {
+      if (response.status === 404) missingUntil.set(path, Date.now() + missingRetryMs);
       console.warn("[website-seo] Optional metadata unavailable", { path, reason: "http", status: response.status });
       return null;
     }

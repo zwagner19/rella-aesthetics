@@ -97,7 +97,7 @@ export function MobileConversionBar() {
   }
 
   const bookStyle =
-    "inline-flex min-h-12 items-center justify-center rounded-full border-[1.5px] border-rose bg-rose px-3 text-center text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-white";
+    "inline-flex min-h-12 items-center justify-center rounded-full border-[1.5px] border-rose bg-rose px-3 text-center text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-ink";
   const laserAction = laserActionForPath(pathname);
   const bookingHref = resolveBookingHref(bookingIntentForPath(pathname));
 

@@ -12,6 +12,7 @@ const defaults = {
 };
 beforeEach(() => vi.spyOn(console, "warn").mockImplementation(() => {}));
 afterEach(() => {
+  vi.useRealTimers();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
 });
@@ -26,11 +27,22 @@ describe("published metadata", () => {
     expect(console.warn).toHaveBeenCalledWith("[website-seo] Optional metadata unavailable", { path: "/locations/napa", reason: "request" });
   });
   it.each([503, 502, 404, 302])("keeps defaults on HTTP %i without consuming an error body", async (status) => {
+    if (status === 404) {
+      vi.useFakeTimers();
+      vi.setSystemTime(new Date("2025-01-01T12:00:00Z"));
+    }
     const response = new Response("private upstream detail", { status });
     const read = vi.spyOn(response, "json");
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(response));
     expect(await withWebsiteSeo("/locations/napa", defaults)).toBe(defaults);
     expect(read).not.toHaveBeenCalled();
+    if (status === 404) {
+      expect(await withWebsiteSeo("/locations/napa", defaults)).toBe(defaults);
+      expect(fetch).toHaveBeenCalledTimes(1);
+      vi.advanceTimersByTime(15 * 60 * 1000);
+      await withWebsiteSeo("/locations/napa", defaults);
+      expect(fetch).toHaveBeenCalledTimes(2);
+    }
     expect(console.warn).toHaveBeenCalledWith("[website-seo] Optional metadata unavailable", { path: "/locations/napa", reason: "http", status });
   });
   it("keeps defaults when the response body is malformed or closes after headers", async () => {

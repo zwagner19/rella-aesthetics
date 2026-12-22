@@ -188,6 +188,11 @@ export function proxy(request: NextRequest) {
 
   if (!isReleaseOriginHost(host)) {
     const { pathname } = request.nextUrl;
+    if ((pathname === "/vacaville" || pathname === "/vacaville/") && ["GET", "HEAD"].includes(request.method)) {
+      const location = request.nextUrl.clone();
+      location.pathname = "/locations/vacaville";
+      return NextResponse.redirect(location, 308);
+    }
     if (pathname.startsWith("/book") && ["GET", "HEAD"].includes(request.method)) {
       const target = bookingShortcut(request.nextUrl);
       if (target) {

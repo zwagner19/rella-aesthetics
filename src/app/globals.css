@@ -128,6 +128,12 @@ li::marker {
   color: var(--color-white);
 }
 
+/* Use the existing brand ink on small blush booking buttons. */
+header .rella-cta-rect--filled,
+#mobile-navigation .rella-cta-rect--filled {
+  color: var(--color-ink);
+}
+
 .rella-cta-rect--filled:hover {
   background: color-mix(in srgb, var(--color-rose) 85%, var(--color-ink));
 }

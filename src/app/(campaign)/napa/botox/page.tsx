@@ -48,6 +48,10 @@ export const metadata: Metadata = {
     description:
       "Natural-looking Botox® and Dysport from a physician-owned med spa on 3rd Street in downtown Napa.",
     url: CANONICAL,
+    images: [{
+      url: "/_next/image?url=%2Fimages%2Fclinic%2Frella_two_locations_with_text_4k.png&w=1200&q=75",
+      width: 1200, height: 675, alt: "Rella Aesthetics in Napa and Vacaville",
+    }],
     type: "website",
   },
   robots: { index: true, follow: true },

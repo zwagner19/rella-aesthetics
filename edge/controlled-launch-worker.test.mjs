@@ -288,3 +288,17 @@ test("the exact production alias is accepted as an origin", async () => {
   assert.equal(res.status, 200); assert.equal(io.calls.length, 1);
   assert.equal(new URL(io.calls[0].url ?? io.calls[0]).hostname, "rella-aesthetics.vercel.app");
 });
+
+test("does not transform WordPress previews, editor sessions, redirects, or unrelated HTML", async () => {
+  for (const [path, cookie, status] of [
+    ["/napa/filler/?preview=true", "", 200],
+    ["/napa/hyperhidrosis/?elementor-preview=1207", "", 200],
+    ["/napa/filler/", "wp=opaque; wordpress_logged_in_test=opaque", 200],
+    ["/napa/hyperhidrosis", "", 301],
+    ["/wp-admin/", "", 200],
+  ]) {
+    const html = new Response("<html>editor</html>", { status, headers: { "content-type": "text/html" } });
+    const request = new Request("https://experiencerella.com" + path, { headers: { cookie } });
+    assert.equal(await handleRequest(request, env, async () => html), html);
+  }
+});
