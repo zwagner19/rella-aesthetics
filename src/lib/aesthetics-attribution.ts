@@ -16,7 +16,7 @@ const AESTHETICS_PUBLIC_PATHS = new Set([
   "/vacaville/laser", "/vacaville/facials", "/vacaville/hydrafacial",
   "/vacaville/chemical-peels", "/vacaville/microneedling", "/vacaville/iv-therapy", "/blog", "/blog/botox-cost-napa",
   "/blog/microneedling-or-chemical-peel-napa",
-  "/giveaway-terms-and-conditions", "/promotional-terms", "/gift-cards/black-friday",
+  "/giveaway-terms-and-conditions", "/promotional-terms", "/gift-cards", "/gift-cards/black-friday",
 ]);
 const AESTHETICS_PUBLIC_HOSTS = new Set(["experiencerella.com", "www.experiencerella.com"]);
 type AcquisitionLocation = "napa" | "vacaville" | "unknown";

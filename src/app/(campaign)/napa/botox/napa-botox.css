@@ -384,3 +384,43 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* While the notice is open, preserve the hero booking and call targets. */
+@media (width < 768px) and (height < 725px) {
+  body:has(#rella-aesthetics-cookie-panel) .nb-hero {
+    padding-top: 22px;
+  }
+  body:has(#rella-aesthetics-cookie-panel) .nb-hero .nb-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  body:has(#rella-aesthetics-cookie-panel) .nb-hero .nb-btn {
+    padding: 8px;
+    font-size: 12px;
+    letter-spacing: .05em;
+  }
+}
+@media (width < 360px) and (height < 610px) {
+  body:has(#rella-aesthetics-cookie-panel) .nb-hero .nb-lede {
+    font-size: 15px;
+    line-height: 1.4;
+  }
+}
+@media (width < 360px) and (height < 610px) {
+  body:has(#rella-aesthetics-cookie-panel) .nb-hero {
+    padding-top: 12px;
+  }
+  body:has(#rella-aesthetics-cookie-panel) .nb-hero .nb-h1 {
+    font-size: 26px;
+    max-width: none;
+    letter-spacing: .04em;
+  }
+}
+@media (orientation: landscape) and (height < 540px) and (width >= 750px) {
+  body:has(#rella-aesthetics-cookie-panel) .nb-hero {
+    padding-left: 400px;
+    padding-top: 24px;
+  }
+  body:has(#rella-aesthetics-cookie-panel) .nb-hero .nb-h1 { font-size: 32px; }
+}

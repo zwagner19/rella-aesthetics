@@ -85,6 +85,12 @@ export function Footer() {
                     Book Online
                   </BookTrigger>
                 </li>
+                <li aria-hidden="true" className="hidden h-3.5 w-px shrink-0 bg-ink/20 md:block" />
+                <li>
+                  <Link href="/gift-cards" className={textLinkClass}>
+                    Gift Cards
+                  </Link>
+                </li>
               </ul>
             </nav>
           </div>
