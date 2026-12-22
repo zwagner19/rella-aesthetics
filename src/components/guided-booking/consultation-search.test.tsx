@@ -65,7 +65,10 @@ describe("Napa consultation and treatment search", () => {
     expect(render("hydra")).toContain('aria-label="Add HydraFacial"');
     expect(render("")).not.toContain('aria-label="Add HydraFacial"');
     expect(render("", { expandedCategories: ["Facials"] })).toContain('aria-label="Add HydraFacial"');
-    expect(render("hydra", { location: "vacaville" })).not.toContain('aria-label="Add Vacaville HydraFacial"');
+    expect(render("", { location: "vacaville" })).not.toContain('aria-label="Add Vacaville HydraFacial"');
+    const vacaville = render("hydra", { location: "vacaville" });
+    expect(vacaville).toContain('aria-label="Add Vacaville HydraFacial"');
+    expect(vacaville).not.toContain('aria-label="Add HydraFacial"');
     expect(render("weight loss")).toContain('aria-label="Add 1st Weight Loss Appt (AFTER CONSULT)"');
     expect(render("no-matching-treatment")).toContain("No treatments match that search.");
   });

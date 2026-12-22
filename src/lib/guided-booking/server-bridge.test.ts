@@ -1,13 +1,33 @@
 import { beforeEach, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
 import { bookingBridge, bookingCookies } from "./server-bridge";
+import {
+  AESTHETICS_CONSENT_COOKIE, AESTHETICS_SOURCE_CONSENT_COOKIE, AESTHETICS_ANALYTICS_CONSENT_COOKIE,
+} from "../aesthetics-attribution";
+import { INSIGHTS_COOKIE } from "../website-insights-contract";
 function request(operation: string, body: object, origin = "https://experiencerella.com", cookie = "") {
   return new NextRequest(`https://experiencerella.com/api/booking-v2/bridge/${operation}`, { method: "POST", headers: { origin, "content-type": "application/json", cookie }, body: JSON.stringify(body) });
 }
 beforeEach(() => { vi.restoreAllMocks(); delete process.env.RELLA_BOOKING_BACKEND_ORIGIN; });
-it("forwards opaque attribution, scope, withdrawal and denial while dropping unrelated cookies", () => {
+function grant(ageSeconds = 0) {
+  const receipt = `v1.granted.${Math.floor(Date.now() / 1000) - ageSeconds}`;
+  const handle = "rvh_" + "A".repeat(43);
+  const marker = receipt + "." + handle;
+  return `${AESTHETICS_CONSENT_COOKIE}=${receipt}; ${AESTHETICS_SOURCE_CONSENT_COOKIE}=${marker}; ${AESTHETICS_ANALYTICS_CONSENT_COOKIE}=${marker}; ${INSIGHTS_COOKIE}=${marker}; rella_ad_attribution_revoke=${handle}`;
+}
+it("forwards withdrawal and denial but drops stale attribution and unrelated cookies", () => {
   expect(bookingCookies("patient-name=private; rella_attribution_id=opaque; rella_ad_attribution_scope=scope; rella_ad_attribution_revoke=handle; rella_ad_user_data_denied=1; session=unrelated"))
-    .toBe("rella_attribution_id=opaque; rella_ad_attribution_scope=scope; rella_ad_attribution_revoke=handle; rella_ad_user_data_denied=1");
+    .toBe("rella_ad_attribution_revoke=handle; rella_ad_user_data_denied=1");
+});
+it("preserves the appointment session without attaching old ad evidence when consent is absent, expired or withdrawn", () => {
+  const functional = "rella_menu_visitor=visitor; rella_cart_auth=session";
+  const optional = "rella_attribution_id=opaque; rella_ad_attribution_scope=scope";
+  for (const evidence of ["", grant(31 * 86400), grant() + "; rella_ad_user_data_denied=1"]) {
+    const cookies = bookingCookies([functional, optional, evidence].join("; "));
+    expect(cookies).toContain(functional);
+    expect(cookies).not.toMatch(/rella_attribution_id|rella_ad_attribution_scope/);
+  }
+  expect(bookingCookies([functional, optional, grant()].join("; "))).toContain(optional);
 });
 it("binds consent recording to the authenticated cart rather than caller-supplied identity", async () => {
   const token = Buffer.from(JSON.stringify({ c: "urn:blvd:Cart:verified" })).toString("base64url") + ".signature";
@@ -27,11 +47,11 @@ it("rejects hostile origins and unknown operations before contacting the backend
 });
 it("forwards only booking cookies and hides raw cart identity while preserving HttpOnly auth", async () => {
   const network = vi.spyOn(globalThis, "fetch").mockResolvedValue(Response.json({ ok: true, cartId: "secret", services: [] }, { headers: { "set-cookie": "rella_cart_auth=signed; Domain=book.experiencerella.com; HttpOnly; Secure; Path=/; SameSite=Lax" } }));
-  const response = await bookingBridge(request("menu", { location: "napa" }, undefined, "unrelated=secret; rella_attribution_id=opaque"), "menu");
+  const response = await bookingBridge(request("menu", { location: "napa" }, undefined, "unrelated=secret; rella_attribution_id=opaque; " + grant()), "menu");
   const result = await response.json(); expect(result.cartId).toBeUndefined(); expect(result.cardFrameOrigin).toBe("https://book.experiencerella.com");
   expect(response.headers.get("set-cookie")).toContain("HttpOnly"); expect(response.headers.get("set-cookie")).not.toContain("Domain=");
   const init = network.mock.calls[0][1]!; expect(JSON.parse(String(init.body))).toEqual({ location: "napa", menu: true });
-  expect((init.headers as Record<string, string>).Cookie).toBe("rella_attribution_id=opaque");
+  expect((init.headers as Record<string, string>).Cookie).toBe("rella_attribution_id=opaque; rella_ad_attribution_revoke=rvh_" + "A".repeat(43));
   expect(bookingCookies("other=private; rella_cart_auth=x")).toBe("rella_cart_auth=x");
 });
 it("derives cart identity from the session and leaves signature verification to the booking backend", async () => {

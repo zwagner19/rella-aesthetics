@@ -113,7 +113,7 @@ describe("shared booking menu and state", () => {
 
 type Request = { operation: string; method: string; body?: Record<string, unknown>; query: URLSearchParams };
 type Choice = { service: string; provider?: string };
-function backendResponses(options: { confirmation?: string; failSelection?: boolean; failReserve?: boolean;
+function backendResponses(options: { confirmation?: string; failSelection?: boolean; selectionReason?: string; failReserve?: boolean;
   invalidConsent?: boolean; failConsent?: boolean;
   failCheckout?: boolean; ambiguousCheckout?: boolean; ambiguousCheckoutStatus?: number; rejectCheckout?: boolean;
   failRelease?: boolean; denyRelease?: boolean; unverifiedRelease?: boolean;
@@ -136,6 +136,9 @@ function backendResponses(options: { confirmation?: string; failSelection?: bool
       return Response.json({ ok: false, reason: "menu_session_required" }, { status: 403 });
     }
     const selections = (body?.selections ?? []) as Choice[];
+    if (operation === "selection" && options.selectionReason) {
+      return Response.json({ ok: false, reason: options.selectionReason }, { status: 502 });
+    }
     if (operation === "selection" && selections.some(item => item.provider)) {
       if (options.failSelection) throw new Error("Network interrupted after send");
       committed = selections;
@@ -483,6 +486,24 @@ describe("complete shared multi-treatment backend contract", () => {
     await backend.loadAvailability(multi);
     expect((await backend.complete!({ ...multi, slot, client })).ok).toBe(false);
     expect(calls.map(call => call.operation)).toEqual(["menu", "menu", "selection", "reserve", "release", "menu", "menu", "selection", "selection"]);
+  });
+  it.each(["selection_uncertain", "booking_unavailable", "session_expired", "restart_selection"])(
+    "offers a fresh visit before any hold and keeps the failed cart locked for %s", async selectionReason => {
+      for (const lookup of ["providers", "dates"]) {
+        const calls = backendResponses({ selectionReason });
+        const backend = createDefaultBackend();
+        const lookupResult = lookup === "dates" ? backend.loadAvailability(multi) : backend.listProviders(multi);
+        await expect(lookupResult).rejects.toThrow("Start again");
+        await expect(backend.listTreatments!("napa")).rejects.toThrow("Start again");
+        await expect(backend.loadAvailability(multi)).rejects.toThrow("Start again");
+        expect(calls.map(c => c.operation)).toEqual(["menu", "menu", "selection"]);
+        vi.restoreAllMocks();
+      }
+    },
+  );
+  it("retains the review message on a payment rule mismatch", async () => {
+    backendResponses({ selectionReason: "payment_rule_mismatch" });
+    await expect(createDefaultBackend().listProviders(multi)).rejects.toThrow("booking amount needs review");
   });
   it("does not replay an uncertain selection even after choosing a different provider", async () => {
     const calls = backendResponses({ failSelection: true }); const backend = createDefaultBackend();

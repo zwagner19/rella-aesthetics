@@ -167,7 +167,7 @@ async function settle() {
 }
 
 describe("clinic booking-link entry and source consent", () => {
-  it.each(["granted", "denied"] as const)("restores the existing Linktree anchor after a %s choice", async choice => {
+  it.each(["granted", "denied"] as const)("opens the Linktree entry immediately without replay after a later %s choice", async choice => {
     const runtime = new FakeRuntime();
     runtime.href = "https://experiencerella.com/#book-now";
     runtime.referringHref = "https://linktr.ee/experiencerella";
@@ -180,7 +180,8 @@ describe("clinic booking-link entry and source consent", () => {
       replaceHref: runtime.replaceHref,
       open: intent => { opened.push(intent); },
     });
-    expect(opened).toEqual([]);
+    expect(opened).toEqual([{}]);
+    expect(runtime.cookieWrites).toHaveLength(0);
     expect(runtime.requests).toHaveLength(0);
     if (choice === "granted") await controller.accept();
     else await controller.deny();
@@ -201,13 +202,13 @@ describe("clinic booking-link entry and source consent", () => {
     const opened: unknown[] = [];
     const entryRuntime = { currentHref: runtime.currentHref, replaceHref: runtime.replaceHref, open: (intent: unknown) => { opened.push(intent); } };
     controller.start();
+    const accepting = controller.accept();
     requestClinicBookingEntry(controller, entryRuntime);
     requestClinicBookingEntry(controller, entryRuntime);
     expect(runtime.requests).toHaveLength(0);
     expect(opened).toHaveLength(0);
     expect(runtime.href).toContain("booking=open");
 
-    const accepting = controller.accept();
     await settle();
     expect(runtime.requests[0].body).toMatchObject({ location, utm_source: "google_business_profile", utm_medium: "organic", consentAdUserData: "granted" });
     expect(opened).toHaveLength(0);
@@ -226,8 +227,9 @@ describe("clinic booking-link entry and source consent", () => {
     const controller = new AestheticsAttributionController(runtime);
     const opened: unknown[] = [];
     controller.start();
+    const declining = controller.deny();
     requestClinicBookingEntry(controller, { currentHref: runtime.currentHref, replaceHref: runtime.replaceHref, open: (intent: unknown) => { opened.push(intent); } });
-    await controller.deny();
+    await declining;
     expect(opened).toEqual([{ location }]);
     expect(runtime.requests.every(request => request.body.consentAdUserData === "denied" && !("utm_source" in request.body))).toBe(true);
     expect(runtime.href).not.toContain("booking=");
@@ -239,14 +241,15 @@ describe("clinic booking-link entry and source consent", () => {
     const controller = new AestheticsAttributionController(runtime);
     const opened: unknown[] = [];
     controller.start();
+    const declining = controller.deny();
     requestClinicBookingEntry(controller, { currentHref: runtime.currentHref, replaceHref: runtime.replaceHref, open: (intent: unknown) => { opened.push(intent); } });
     runtime.href = "https://experiencerella.com/services";
     controller.reconcileNavigation();
-    await controller.deny();
+    await declining;
     expect(opened).toHaveLength(0);
   });
 
-  it("keeps a pending entry through controller effect replay", async () => {
+  it("opens an undecided entry only once through controller effect replay", async () => {
     const runtime = new FakeRuntime();
     runtime.href = "https://experiencerella.com/locations/napa?booking=open&utm_source=sms&utm_medium=sms";
     const opened: unknown[] = [];
@@ -260,6 +263,26 @@ describe("clinic booking-link entry and source consent", () => {
     requestClinicBookingEntry(replayed, entryRuntime);
     await replayed.deny();
     expect(opened).toEqual([{ location: "napa" }]);
+  });
+
+  it.each(["napa", "vacaville"])("lets an undecided visitor use %s without a receipt, attribution or replay", async location => {
+    const runtime = new FakeRuntime();
+    runtime.href = `https://experiencerella.com/locations/${location}?booking=open&gclid=ignored`;
+    const controller = new AestheticsAttributionController(runtime);
+    const view = observe(controller);
+    const opened: unknown[] = [];
+    const entry = { currentHref: runtime.currentHref, replaceHref: runtime.replaceHref, open: (intent: unknown) => opened.push(intent) };
+    controller.start();
+    requestClinicBookingEntry(controller, entry);
+    await controller.prepareBooking();
+    requestClinicBookingEntry(controller, entry);
+    expect(opened).toEqual([{ location }]);
+    expect(runtime.cookieWrites).toEqual([]);
+    expect(runtime.requests).toEqual([]);
+    expect(runtime.publications).toEqual([]);
+    expect(view()).toMatchObject({ mode: "panel", phase: "choice", choice: "unknown", status: "" });
+    await controller.deny();
+    expect(opened).toHaveLength(1);
   });
 
   it("opens a same-document legacy entry once while sharing the in-flight source capture", async () => {
@@ -495,9 +518,9 @@ describe("consent-safe aesthetics capture", () => {
     runtime.responses.push(pending.promise);
     const controller = new AestheticsAttributionController(runtime);
     controller.start();
+    const accepting = controller.accept();
     let openedInSite = 0;
     expect(controller.guardBookingNavigation("https://book.experiencerella.com/book", () => { openedInSite += 1; })).toBe(true);
-    const accepting = controller.accept();
     await settle();
     let ready = false;
     const preparing = controller.prepareBooking().then(() => { ready = true; });
@@ -514,14 +537,21 @@ describe("consent-safe aesthetics capture", () => {
     expect(runtime.navigations).toHaveLength(0);
   });
 
-  it("does not prepare a cart while an advertising choice is unresolved", async () => {
+  it("allows direct and guided booking without requiring or recording an advertising choice", async () => {
     const runtime = new FakeRuntime();
     runtime.href = "https://experiencerella.com/?gclid=unresolved";
     const controller = new AestheticsAttributionController(runtime);
     controller.start();
-    await expect(controller.prepareBooking()).rejects.toThrow("Choose whether to accept cookies");
+    let replayed = 0;
+    const destination = "https://book.experiencerella.com/book";
+    expect(controller.guardBookingNavigation(destination)).toBe(false);
+    expect(controller.guardBookingNavigation(destination, () => { replayed += 1; })).toBe(false);
+    await expect(controller.prepareBooking()).resolves.toBeUndefined();
+    expect(runtime.cookieWrites).toHaveLength(0);
     expect(runtime.requests).toHaveLength(0);
     await controller.deny();
+    expect(runtime.navigations).toEqual([]);
+    expect(replayed).toBe(0);
     await expect(controller.prepareBooking()).resolves.toBeUndefined();
     expect(runtime.requests[0].body).not.toHaveProperty("gclid");
   });
@@ -764,13 +794,13 @@ describe("consent-safe aesthetics capture", () => {
     runtime.responses.push(pending.promise);
     const controller = new AestheticsAttributionController(runtime);
     controller.start();
+    const accepting = controller.accept();
 
     expect(
       controller.guardBookingNavigation(
         "https://book.experiencerella.com/book/napa/botox?gclid=must-not-cross&ref=sticky",
       ),
     ).toBe(true);
-    const accepting = controller.accept();
     await settle();
     expect(runtime.navigations).toHaveLength(0);
 
@@ -794,13 +824,14 @@ describe("consent-safe aesthetics capture", () => {
     const controller = new AestheticsAttributionController(runtime);
     const view = observe(controller);
     controller.start();
+    const declining = controller.deny();
     expect(
       controller.guardBookingNavigation(
         "https://book.experiencerella.com/book/napa/botox",
       ),
     ).toBe(true);
 
-    await controller.deny();
+    await declining;
 
     expect(runtime.navigations).toHaveLength(0);
     expect(view()).toMatchObject({ mode: "panel", phase: "error" });
@@ -960,9 +991,10 @@ describe("bounded all-channel source evidence", () => {
     const controller = new AestheticsAttributionController(runtime);
     const view = observe(controller);
     controller.start();
+    const accepting = controller.accept();
     let opened = 0;
     controller.guardBookingNavigation("https://book.experiencerella.com/book", () => { opened += 1; });
-    await controller.accept();
+    await accepting;
     expect(view()).toMatchObject({ mode: "panel", phase: "error" });
     expect(opened).toBe(0);
     await expect(controller.prepareBooking()).rejects.toThrow();
@@ -994,9 +1026,9 @@ describe("bounded all-channel source evidence", () => {
     const controller = new AestheticsAttributionController(runtime);
     const view = observe(controller);
     controller.start();
+    const accepting = controller.accept();
     let opened = 0;
     controller.guardBookingNavigation("https://book.experiencerella.com/book", () => { opened += 1; });
-    const accepting = controller.accept();
     await settle();
     expect(runtime.timers.size).toBe(1);
     for (const abort of runtime.timers.values()) abort();
@@ -1090,9 +1122,9 @@ describe("bounded all-channel source evidence", () => {
     const controller = new AestheticsAttributionController(runtime);
     const view = observe(controller);
     controller.start();
+    const accepting = controller.accept();
     let opened = 0;
     controller.guardBookingNavigation("https://book.experiencerella.com/book", () => { opened += 1; });
-    const accepting = controller.accept();
     await settle();
     const receipt = `v1.${nextChoice}.${Math.floor(NOW / 1000) - 1}`;
     const handle = `rvh_${"Z".repeat(43)}`;

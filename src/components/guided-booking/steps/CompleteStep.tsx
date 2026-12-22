@@ -5,10 +5,26 @@ import {
   MARKETING_CONSENT,
   clientLooksComplete,
   contactFieldsLookComplete,
+  missingContactField,
   type GuidedBookingState,
 } from "@/lib/guided-booking";
 
 import { SecureCardFrame } from "../SecureCardFrame";
+
+/** Navigation only. No checkbox, card action or submit is triggered here. */
+export function completionTarget(state: GuidedBookingState) {
+  if (state.step !== "complete" || state.confirmationId || state.confirmationPending ||
+    !state.quote || state.error || state.busy) return null;
+  const field = missingContactField(state.client);
+  if (field) {
+    const label = { firstName: "First name", lastName: "Last name", email: "Email address", phone: "Phone number" }[field];
+    return { label: "Go to " + label.toLowerCase(), selector: '[data-contact-field="' + field + '"]' };
+  }
+  if (!state.client.assessmentContactConsent) return { label: "Review contact consent", selector: 'input[type="checkbox"][required]' };
+  return state.quote.needsCard
+    ? { label: "Go to card form", selector: '[data-booking-payment]' }
+    : { label: "Go to confirmation", selector: '[data-booking-payment]' };
+}
 
 export function CompleteStep({
   state,
@@ -78,6 +94,7 @@ export function CompleteStep({
                       ? "given-name"
                       : "family-name"
               }
+              data-contact-field={key}
               value={state.client[key]}
               onChange={(e) => onChange({ [key]: e.target.value })}
               className="min-h-11 w-full rounded-sm border border-rule/70 bg-white px-3 py-2.5 text-base text-ink outline-none focus:border-ink sm:text-sm"
@@ -112,7 +129,7 @@ export function CompleteStep({
       </div>
 
       {mode === "live" ? (
-        <div className="space-y-4">
+        <div data-booking-payment tabIndex={-1} className="space-y-4">
           {state.quote ? (
             <p className="text-sm text-silver">
               Total booking deposit: {new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(state.quote.depositCents / 100)}

@@ -1,4 +1,5 @@
 import { NextRequest } from "next/server";
+import { hasCurrentAestheticsConsent } from "../aesthetics-attribution";
 
 export function bookingBackendOrigin(): string {
   const url = new URL(process.env.RELLA_BOOKING_BACKEND_ORIGIN ?? "https://book.experiencerella.com");
@@ -9,7 +10,14 @@ export function bookingBackendOrigin(): string {
 }
 const COOKIES = new Set(["rella_cart_auth", "rella_attribution_id", "rella_ad_attribution_scope", "rella_ad_attribution_revoke", "rella_ad_user_data_denied", "rella_menu_visitor", "rella_package_identity", "rella_owned_booking"]);
 export function bookingCookies(raw: string): string {
-  return raw.split(";").map(c => c.trim()).filter(c => COOKIES.has(c.split("=")[0])).join("; ");
+  // A stale HttpOnly ID can outlive the visible consent receipt. Forward
+  // functional, denial and revocation cookies independently of measurement.
+  const measure = hasCurrentAestheticsConsent(raw, Date.now());
+  return raw.split(";").map(c => c.trim()).filter(c => {
+    const name = c.split("=")[0];
+    if (!measure && (name === "rella_attribution_id" || name === "rella_ad_attribution_scope")) return false;
+    return COOKIES.has(name);
+  }).join("; ");
 }
 function cartId(cookie: string): string | null {
   const token = cookie.split(";").map(c => c.trim()).find(c => c.startsWith("rella_cart_auth="))?.slice(16);
