@@ -53,17 +53,17 @@ const napaPeels: ReadonlyArray<{
   {
     name: "MicroPeel Sensitive",
     treatment: "micropeel-sensitive",
-    body: "One of the MicroPeel options on the Napa menu. Tell Natalie about any reactivity, redness or products that have irritated your skin, so she can say whether this is the right place to start.",
+    body: "Napa House sets aside 60 minutes for this visit. Tell Natalie about any reactivity, redness or products that have irritated your skin, so she can say whether this is the right place to start.",
   },
   {
     name: "MicroPeel Plus 30",
     treatment: "micropeel-plus-30",
-    body: "A second MicroPeel option at Napa House. Ask how it differs from MicroPeel Sensitive for your skin, what the visit involves, and what recovery to expect before you choose it.",
+    body: "This Napa appointment lasts 60 minutes. Ask how it differs from MicroPeel Sensitive for your skin, what the visit involves, and what recovery to expect before you choose it.",
   },
   {
     name: "Universal Peel",
     treatment: "universal-peel",
-    body: "Also on the Napa House peel menu. Review the formulation, whether it suits your skin and goals, and the expected recovery with Natalie before you confirm.",
+    body: "Napa House lists a 45-minute visit. Review the formulation, whether it suits your skin and goals, and the expected recovery with Natalie before you confirm.",
   },
 ];
 
