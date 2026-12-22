@@ -10,6 +10,9 @@ const serviceEntries = new Set([
 
 export function bookingShortcut(url: Pick<URL, "pathname" | "searchParams">): string | null {
   const path = url.pathname.replace(/\/$/, "");
+  if (path === "/book/napa" || path === "/book/vacaville") {
+    return resolveBookingChooserHref({ location: path === "/book/napa" ? "napa" : "vacaville" });
+  }
   if (serviceEntries.has(path)) return AESTHETICS_BOOKING_ORIGIN + path;
   if (path !== "/book" && path !== "/book-now") return null;
   const clinics = url.searchParams.getAll("location");

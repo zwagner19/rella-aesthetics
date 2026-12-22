@@ -183,11 +183,12 @@ describe("ordinary marketing routes keep the global site chrome", () => {
   });
 
   it("the exception is scoped to the campaign group only", () => {
-    // Every ordinary route lives in (site); only the campaign group opts out.
+    // The standalone entry form is deliberately outside the marketing layouts.
     const groups = readdirSync(APP, { withFileTypes: true })
       .filter((e) => e.isDirectory() && e.name.startsWith("("))
       .map((e) => e.name);
-    expect(groups.sort()).toEqual(["(campaign)", "(site)"]);
+    expect(groups.sort()).toEqual(["(campaign)", "(events)", "(site)"]);
+    expect(readdirSync(join(APP, "(events)"))).toEqual(["merriment-on-main"]);
     const campaignRoutes = readdirSync(join(APP, "(campaign)"), { withFileTypes: true })
       .filter((e) => e.isDirectory())
       .map((e) => e.name);

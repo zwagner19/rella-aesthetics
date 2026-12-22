@@ -82,7 +82,7 @@ describe("PR14 visual recovery contract", () => {
     expect(homepage).not.toMatch(/Cormorant|font-serif/);
     expect(button).toContain("border-rose bg-rose text-white");
     expect(mobileBar).toContain("bg-rose");
-    expect(mobileBar).toContain("text-white");
+    expect(mobileBar).toMatch(/bg-rose [^"]*text-ink/);
     expect(mobileBar).toContain("resolveBookingHref(bookingIntentForPath(pathname))");
     expect(mobileBar).not.toMatch(/gclid|gbraid|wbraid|sessionStorage/);
   });

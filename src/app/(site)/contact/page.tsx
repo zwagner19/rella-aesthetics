@@ -1,4 +1,5 @@
 import { withWebsiteSeo } from "@/lib/website-seo";
+import Link from "next/link";
 import type { Metadata } from "next";
 import { LocationCard } from "@/components/blocks/LocationCard";
 import { ContactForm } from "./ContactForm";
@@ -32,8 +33,7 @@ export default async function ContactPage({
             Let&apos;s connect
           </h1>
           <p className="mt-4 max-w-[34rem] text-base font-light leading-relaxed text-white/90 md:text-lg">
-            Have a question or ready to book? We&apos;re here to help you feel confident in your
-            next step.
+            Have a question, ready to book, or <Link href="/private-parties" className="underline underline-offset-4">planning a private party</Link>? We&apos;re here to help.
           </p>
         </div>
       </section>

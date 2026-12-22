@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { resolveBookingHref } from "@/lib/booking-routes";
+import { resolveBookingHref, type BookingIntent } from "@/lib/booking-routes";
 import { BookTrigger } from "@/components/guided-booking/BookTrigger";
 import { MobileNav } from "./MobileNav";
 
@@ -40,7 +40,9 @@ export function Header() {
       mobileMenuButtonRef.current?.focus();
     });
   }, []);
-  const bookingHref = resolveBookingHref({});
+  const clinic = pathname?.match(/^\/locations\/(napa|vacaville)\/?$/)?.[1];
+  const bookingIntent: BookingIntent = clinic === "napa" || clinic === "vacaville" ? { location: clinic } : {};
+  const bookingHref = resolveBookingHref(bookingIntent);
 
   useEffect(() => {
     if (!isEditorialHeroRoute) {
@@ -91,7 +93,7 @@ export function Header() {
 
           <div className={`flex items-center justify-end gap-6 ${navTone}`}>
             <Link href={giftCards.href} className={linkClass}>{giftCards.label}</Link>
-            <BookTrigger intent={{}} data-booking-fallback={bookingHref} className="rella-cta-rect rella-cta-rect--filled">
+            <BookTrigger intent={bookingIntent} data-booking-fallback={bookingHref} className="rella-cta-rect rella-cta-rect--filled">
               Book
             </BookTrigger>
           </div>
@@ -117,7 +119,7 @@ export function Header() {
               {giftCards.label}
             </Link>
             <BookTrigger
-              intent={{}}
+              intent={bookingIntent}
               className="rella-cta-rect rella-cta-rect--filled px-4 py-3 text-[0.625rem] tracking-[0.12em]"
             >
               Book
@@ -141,7 +143,7 @@ export function Header() {
         </div>
       </header>
 
-      <MobileNav links={mobileLinks} isOpen={mobileOpen} onClose={closeMobileNav} />
+      <MobileNav bookingIntent={bookingIntent} links={mobileLinks} isOpen={mobileOpen} onClose={closeMobileNav} />
     </>
   );
 }

@@ -10,6 +10,8 @@ function read(path: string, method = "GET", host = "experiencerella.com") {
 describe("public booking shortcuts", () => {
   it.each([
     ["/book", "/book"],
+    ["/book/napa?location=vacaville&email=drop", "/book?location=napa"],
+    ["/book/vacaville/", "/book?location=vacaville"],
     ["/book-now/", "/book"],
     ["/book?location=napa", "/book?location=napa"],
     ["/book-now?location=vacaville&category=laser&next=other", "/book?location=vacaville&category=laser"],
@@ -29,7 +31,7 @@ describe("public booking shortcuts", () => {
       expect(response.headers.get("referrer-policy")).toBe("no-referrer");
     }
   });
-  it.each(["/booking", "/book/private", "/book/napa", "/book/vacaville/unknown", "/booking/deposit", "/api/booking-v2/bridge/menu"])(
+  it.each(["/booking", "/book/private", "/book/other", "/book/vacaville/unknown", "/booking/deposit", "/api/booking-v2/bridge/menu"])(
     "leaves unrelated routes untouched: %s", path => expect(read(path).headers.get("location")).toBeNull(),
   );
   it("never forwards mutations and preserves separate host guards", () => {

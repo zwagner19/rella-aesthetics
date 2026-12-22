@@ -33,6 +33,7 @@ const primaryCategories: readonly Category[] = [
     label: "Injectables",
     description: "Botox, Dysport, and dermal fillers for lines, volume, and facial balance.",
     cta: "Explore Injectables",
+    link: { label: "Injectables treatment guide", href: "/services/injectables" },
     treatments: [
       {
         name: "Botox & Dysport",
@@ -53,6 +54,7 @@ const primaryCategories: readonly Category[] = [
     description:
       "Facials, HydraFacial, chemical peels, and microneedling for texture, clarity, and maintenance.",
     cta: "Explore Skin",
+    link: { label: "Skin treatment guide", href: "/services/skin" },
     treatments: [
       {
         name: "Facials",
@@ -67,12 +69,12 @@ const primaryCategories: readonly Category[] = [
       {
         name: "Chemical peels",
         summary:
-          "Controlled exfoliation for tone, texture, and dullness when the formulation and recovery fit. Offered in Vacaville.",
+          "Controlled exfoliation for tone, texture, and dullness when the formulation and recovery fit.",
       },
       {
         name: "Microneedling",
         summary:
-          "Controlled microchannels for texture and the appearance of acne scars, with candidacy and recovery planned first. Offered in Vacaville.",
+          "Controlled microchannels for texture and the appearance of acne scars, with candidacy and recovery planned first.",
       },
     ],
     consult: [{ label: "Book a Consultation", intent: {} }],

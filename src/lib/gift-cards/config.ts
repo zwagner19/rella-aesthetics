@@ -299,7 +299,7 @@ export function formatUsd(cents: number): string {
 export type WindowState = "before" | "open" | "closed";
 
 /** Server-side window check. Callers pass the server clock, never a browser value. */
-export function promoWindowState(now: number): WindowState {
+export function promoWindowState(now: number = Date.now()): WindowState {
   if (!Number.isSafeInteger(now) || now <= 0) return "closed";
   if (now < BLACK_FRIDAY_2026.window.startsAt) return "before";
   if (now > BLACK_FRIDAY_2026.window.endsAt) return "closed";

@@ -337,7 +337,7 @@ export default function VacavillePage() {
             </address>
             <div>
               <p className="text-[0.6875rem] font-medium uppercase tracking-[0.18em] text-silver">
-                Hours
+                Regular hours
               </p>
               <ul className="mt-3 space-y-2">
                 {loc.hours.map((line) => (
@@ -346,6 +346,7 @@ export default function VacavillePage() {
                   </li>
                 ))}
               </ul>
+              <p className="mt-3 text-sm font-light text-ink">Check the booking calendar for individual appointment times.</p>
             </div>
             <div className="flex flex-wrap gap-3 sm:col-span-2">
               <BookTrigger intent={{ location: "vacaville" }} className="rella-cta-rect rella-cta-rect--filled">
