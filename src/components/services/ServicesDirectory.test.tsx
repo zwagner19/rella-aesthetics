@@ -11,8 +11,8 @@ describe("ServicesDirectory", () => {
     expect(html).toContain("Explore Lasers");
     expect(html).toContain("Explore Wellness");
     expect(html).toContain("Explore Medical Weight Loss");
-    expect(html).not.toContain('href="/services/injectables"');
-    expect(html).not.toContain('href="/services/skin"');
+    expect(html).toContain('href="/services/injectables"');
+    expect(html).toContain('href="/services/skin"');
     expect(html).not.toContain('href="/services/lasers"');
     expect(html).not.toContain('href="/services/botox"');
     expect(html).not.toContain('href="/services/dermal-fillers"');

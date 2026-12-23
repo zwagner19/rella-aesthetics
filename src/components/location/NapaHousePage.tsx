@@ -1,13 +1,17 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ProviderInstagram } from "@/components/team/ProviderInstagram";
 import {
   napaHouseCategories,
+  napaHouseTreatmentLinks,
   napaHouseIdentity,
   napaHousePeople,
   napaHousePractical,
   napaHouseVisuals,
 } from "@/content/napa-house";
 import { NapaHouseBookCta } from "./NapaHouseBookCta";
+import { LocationHero } from "./LocationHero";
+import { LocationTreatmentLinks } from "@/components/location/LocationTreatmentLinks";
 
 /**
  * Napa House PLACE page — hospitality × beauty editorial × Rella.
@@ -19,7 +23,7 @@ export function NapaHousePage() {
   return (
     <>
       {/* 1. Hero */}
-      <section className="relative -mt-[72px] flex min-h-[100svh] items-end overflow-hidden bg-charcoal text-white lg:-mt-[84px]">
+      <LocationHero>
         <Image
           src={lounge.src}
           alt={lounge.alt}
@@ -35,10 +39,10 @@ export function NapaHousePage() {
         />
         <div className="relative z-10 mx-auto w-full max-w-[1440px] px-6 pb-16 pt-32 md:px-8 md:pb-24 lg:px-12 lg:pb-28">
           <p className="mb-4 text-[0.6875rem] font-medium uppercase tracking-[0.28em] text-rose">
-            {napaHouseIdentity.brand}
+            {napaHouseIdentity.brand} · {napaHouseIdentity.placeName}
           </p>
           <h1 className="max-w-[14ch] text-[clamp(2.4rem,6.5vw,4.75rem)] font-medium leading-[1.05] tracking-[-0.03em] text-white">
-            Welcome to Napa House
+            Medical Spa in Napa, CA
           </h1>
           <p className="mt-6 max-w-[26rem] text-base font-light leading-relaxed text-white/85 md:text-lg">
             Downtown Napa hospitality — consultation-led care in a house that
@@ -56,7 +60,7 @@ export function NapaHousePage() {
             </a>
           </div>
         </div>
-      </section>
+      </LocationHero>
 
       {/* 2. Arrival — copy beside the two existing portraits */}
       <section
@@ -119,7 +123,14 @@ export function NapaHousePage() {
           <p className="mt-6 max-w-[36rem] text-base font-light leading-relaxed text-silver md:text-lg">
             At Napa House, the visit is a conversation first: what you want,
             what fits, and what can wait. Treatment follows that clarity —
-            unhurried, in rooms that still feel like a house.
+            unhurried, in rooms that still feel like a house. Explore our{" "}
+            <a
+              href="/napa/hydrafacial"
+              className="underline underline-offset-4 hover:underline focus-visible:underline"
+            >
+              Napa HydraFacial options
+            </a>
+            .
           </p>
         </div>
       </section>
@@ -146,12 +157,23 @@ export function NapaHousePage() {
                 key={category.label}
                 className="border-b border-rule py-3.5 text-xl font-medium tracking-[-0.01em] text-ink md:py-4 md:text-2xl"
               >
-                {category.label}
+                {"href" in category ? (
+                  <a href={category.href} aria-label={category.ariaLabel} className="block">
+                    {category.label}
+                  </a>
+                ) : category.label}
               </li>
             ))}
           </ul>
         </div>
       </section>
+
+      <LocationTreatmentLinks
+        id="napa-treatments-heading"
+        eyebrow="Treatment guides"
+        heading="Treatments at Napa House"
+        links={napaHouseTreatmentLinks}
+      />
 
       {/* 5. People — Wagner, Warda, Devyn equal weight */}
       <section
@@ -189,6 +211,7 @@ export function NapaHousePage() {
                 <p className="mt-1 text-xs font-light uppercase tracking-[0.12em] text-silver">
                   {person.role}
                 </p>
+                <ProviderInstagram name={person.name} />
               </li>
             ))}
           </ul>

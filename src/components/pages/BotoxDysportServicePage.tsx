@@ -119,6 +119,17 @@ export function BotoxDysportServicePage() {
           <p className="max-w-[38rem] text-base font-light leading-relaxed text-silver md:text-lg">
             {service.whatItIs.body}
           </p>
+          <p className="mt-8 max-w-[38rem] text-base font-light leading-relaxed text-silver md:text-lg">
+            Looking for a specific clinic? See{" "}
+            <Link href="/vacaville/botox" className="text-ink underline underline-offset-4 hover:text-rose">
+              Botox in Vacaville
+            </Link>{" "}
+            or{" "}
+            <Link href="/napa/botox" className="text-ink underline underline-offset-4 hover:text-rose">
+              Botox in Napa
+            </Link>
+            .
+          </p>
         </div>
       </section>
 
@@ -383,7 +394,7 @@ export function BotoxDysportServicePage() {
           <div className="grid gap-16 lg:grid-cols-2 lg:gap-0">
             <article className="lg:border-r lg:border-rule lg:pr-12">
               <ClinicLocationPhoto visual={vacavilleVisual} />
-              <h3 className="text-2xl font-medium tracking-[-0.01em] text-ink">Vacaville</h3>
+              <h3 className="text-2xl font-medium tracking-[-0.01em] text-ink"><Link href="/vacaville/botox">Vacaville</Link></h3>
               <p className="mt-3 text-sm font-light leading-relaxed text-silver">
                 {locations.vacaville.address}
                 <br />
@@ -401,7 +412,7 @@ export function BotoxDysportServicePage() {
 
             <article className="lg:pl-12">
               <ClinicLocationPhoto visual={napaVisual} />
-              <h3 className="text-2xl font-medium tracking-[-0.01em] text-ink">Napa House</h3>
+              <h3 className="text-2xl font-medium tracking-[-0.01em] text-ink"><Link href="/napa/botox">Napa House</Link></h3>
               <p className="mt-3 text-sm font-light leading-relaxed text-silver">
                 {locations.napa.address}
                 <br />

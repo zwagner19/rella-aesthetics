@@ -3,8 +3,8 @@
   box-sizing: border-box;
   position: fixed;
   z-index: 2147483000;
-  right: 16px;
-  bottom: 16px;
+  left: calc(16px + env(safe-area-inset-left));
+  bottom: calc(16px + env(safe-area-inset-bottom));
   font-family: inherit;
 }
 
@@ -102,20 +102,41 @@
   box-shadow: 0 7px 20px rgb(45 31 29 / 14%);
 }
 
-@media (max-width: 640px) {
-  .panel,
-  .reopen {
-    right: calc(14px + env(safe-area-inset-right));
+/* Keep the background settings shortcut out of active modal controls. */
+:global(body:has([role="dialog"][aria-modal="true"])) .reopen {
+  display: none;
+}
+
+/* Leave the call and booking bar exposed, including landscape phones. */
+@media (width < 1280px) {
+  :global(body:has([aria-label="Quick booking actions"])) :is(.panel, .reopen) {
     bottom: calc(78px + env(safe-area-inset-bottom));
   }
+}
 
-  .panel {
-    width: min(
-      320px,
-      calc(100vw - 28px - env(safe-area-inset-left) - env(safe-area-inset-right))
-    );
-    max-height: calc(100dvh - 104px - env(safe-area-inset-top));
+@media (width < 1024px) {
+  :global(body:has(.nb-sticky)) :is(.panel, .reopen) {
+    bottom: calc(66px + env(safe-area-inset-bottom));
   }
+}
+
+:global(body:has(#mobile-navigation)) .panel:not(:has(.status)) {
+  display: none;
+}
+
+@media (width < 768px), (height < 805px) {
+  .panel, .reopen { left: calc(10px + env(safe-area-inset-left)); }
+  .panel {
+    width: min(360px, calc(100vw - 20px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+    max-height: calc(100dvh - 100px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    padding: 9px 11px;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  .title, .copy { display: inline; font: inherit; }
+  .title { margin-right: 6px; font-weight: 750; }
+  .actions { margin-top: 6px; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

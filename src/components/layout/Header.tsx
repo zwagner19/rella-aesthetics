@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { resolveBookingHref } from "@/lib/booking-routes";
+import { resolveBookingHref, type BookingIntent } from "@/lib/booking-routes";
 import { BookTrigger } from "@/components/guided-booking/BookTrigger";
 import { MobileNav } from "./MobileNav";
 
@@ -16,6 +16,9 @@ export const navLinks = [
   { href: "/locations/napa", label: "Napa" },
   { href: "/contact", label: "Contact" },
 ] as const;
+
+const giftCards = { href: "/gift-cards", label: "Gift Cards" } as const;
+const mobileLinks = [...navLinks, giftCards];
 
 const linkClass =
   "border-b border-transparent py-2 text-[0.6875rem] font-medium uppercase tracking-[0.16em] transition-colors hover:border-rose";
@@ -30,13 +33,21 @@ export function Header() {
   const mobileMenuButtonRef = useRef<HTMLButtonElement>(null);
   const closeMobileNav = useCallback(() => {
     setMobileOpen(false);
-    window.requestAnimationFrame(() => mobileMenuButtonRef.current?.focus());
+    window.requestAnimationFrame(() => {
+      if (document.querySelector(
+        '[role="dialog"][aria-modal="true"]:not(#mobile-navigation):not([hidden]):not([aria-hidden="true"])',
+      )) return;
+      mobileMenuButtonRef.current?.focus();
+    });
   }, []);
-  const bookingHref = resolveBookingHref({});
+  const clinic = pathname?.match(/^\/locations\/(napa|vacaville)\/?$/)?.[1];
+  const bookingIntent: BookingIntent = clinic === "napa" || clinic === "vacaville" ? { location: clinic } : {};
+  const bookingHref = resolveBookingHref(bookingIntent);
 
   useEffect(() => {
     if (!isEditorialHeroRoute) {
-      setScrolled(true);
+      // Scroll state only affects editorial heroes; ordinary pages already
+      // derive their solid header from isEditorialHeroRoute.
       return;
     }
 
@@ -81,7 +92,8 @@ export function Header() {
           </Link>
 
           <div className={`flex items-center justify-end gap-6 ${navTone}`}>
-            <BookTrigger intent={{}} data-booking-fallback={bookingHref} className="rella-cta-rect rella-cta-rect--filled">
+            <Link href={giftCards.href} className={linkClass}>{giftCards.label}</Link>
+            <BookTrigger intent={bookingIntent} data-booking-fallback={bookingHref} className="rella-cta-rect rella-cta-rect--filled">
               Book
             </BookTrigger>
           </div>
@@ -100,8 +112,14 @@ export function Header() {
             />
           </Link>
           <div className="flex items-center gap-2 sm:gap-3">
+            <Link
+              href={giftCards.href}
+              className={`hidden min-h-11 items-center whitespace-nowrap px-1 text-[0.625rem] font-medium uppercase tracking-[0.09em] min-[380px]:inline-flex ${navTone}`}
+            >
+              {giftCards.label}
+            </Link>
             <BookTrigger
-              intent={{}}
+              intent={bookingIntent}
               className="rella-cta-rect rella-cta-rect--filled px-4 py-3 text-[0.625rem] tracking-[0.12em]"
             >
               Book
@@ -125,7 +143,7 @@ export function Header() {
         </div>
       </header>
 
-      <MobileNav links={navLinks} isOpen={mobileOpen} onClose={closeMobileNav} />
+      <MobileNav bookingIntent={bookingIntent} links={mobileLinks} isOpen={mobileOpen} onClose={closeMobileNav} />
     </>
   );
 }

@@ -1,3 +1,6 @@
+import { extraAreaPricing, seriesAreas } from "@/lib/laser-pricing";
+import { MEMBER_TOUCH_UP } from "@/lib/napa-botox-facts";
+
 export interface ServicePageData {
   slug: string;
   title: string;
@@ -53,10 +56,11 @@ export const servicePages: ServicePageData[] = [
     },
     pricing: {
       heading: "Pricing",
-      body: "Botox is $18/unit and Dysport is $6/unit. The 2026 Tox Membership is $30/month with a one-year commitment; members pay $13/unit for Botox and $4.40/unit for Dysport.",
+      body: "Botox is $18/unit and Dysport is $6/unit. The 2026 Tox Membership is $30/month with a one-year commitment; members pay $13/unit for Botox and $4.33/unit for Dysport.",
       note: "Your provider will map the recommended units and total before treatment. Rella accepts Allē rewards for Botox and Aspire rewards for Dysport; bring your account information to the visit. Any booking deposit is separate from per-unit treatment pricing.",
     },
     faq: [
+      { question: MEMBER_TOUCH_UP.question, answer: MEMBER_TOUCH_UP.answer },
       { question: "Does Botox hurt?", answer: "Sensation varies by person and treatment area. The injections use fine needles, and your provider can discuss comfort needs and the expected visit length before treatment." },
       { question: "How long does Botox last?", answer: "Results typically last 3–4 months, but timing varies by person, treatment area, and plan." },
       { question: "Will I look frozen?", answer: "Your provider will discuss your desired movement, treatment areas, product-specific dosing, and placement before treatment. Individual results vary." },
@@ -116,14 +120,14 @@ export const servicePages: ServicePageData[] = [
   {
     slug: "chemical-peels",
     title: "Chemical Peels",
-    metaTitle: "Chemical Peels in Vacaville, CA",
-    metaDescription: "Review consultation-led peel care in Vacaville and book the Universal Peel currently listed in Rella's online category.",
+    metaTitle: "Chemical Peels in Vacaville & Napa CA",
+    metaDescription: "See what to expect during a chemical peel. Check Vacaville’s menu or explore MicroPeel Sensitive, MicroPeel Plus 30 and Universal Peel at Napa House.",
     heroEyebrow: "Skin Care",
     heroTitle: "Chemical Peels",
-    heroDescription: "Consultation-led peel options in Vacaville, selected around your skin, goals, and expected recovery.",
+    heroDescription: "Consultation-led peel options in Vacaville and Napa, selected around your skin, goals, and expected recovery.",
     whatItIs: {
       heading: "What Is a Chemical Peel?",
-      body: "Chemical peels use controlled solutions to exfoliate the skin. Rella's current Vacaville online category lists Universal Peel; call the team to ask about other formulations. The appropriate option depends on your skin, concerns, recent treatments, and expected recovery.",
+      body: "Chemical peels use controlled solutions to exfoliate the skin. At Napa House, MicroPeel Sensitive, MicroPeel Plus 30, and Universal Peel are offered with Natalie Molina, our licensed esthetician. She can help you choose an option based on your skin, concerns, recent treatments, and expected recovery.",
     },
     whoItsFor: {
       heading: "Who Is It For?",
@@ -149,7 +153,7 @@ export const servicePages: ServicePageData[] = [
     },
     pricing: {
       heading: "Pricing",
-      body: "Peel pricing depends on the selected product and whether a single treatment or series is appropriate. Rella will review the current Vacaville option and total before you book or treat.",
+      body: "Peel pricing depends on the selected product and whether a single treatment or series is appropriate. Rella will review the current options and total before you book or treat.",
     },
     faq: [
       { question: "How many peels do I need?", answer: "That depends on the selected product, your skin response, and your goals. The team will explain whether a single treatment or series is appropriate before you decide." },
@@ -158,7 +162,7 @@ export const servicePages: ServicePageData[] = [
     ],
     image: "/images/treatments/chemical-peel.webp",
     imageAlt: "A Rella provider applying an in-clinic facial treatment",
-    availableLocations: ["vacaville"],
+    availableLocations: ["vacaville", "napa"],
   },
   {
     slug: "facials",
@@ -255,14 +259,14 @@ export const servicePages: ServicePageData[] = [
   {
     slug: "microneedling",
     title: "Microneedling",
-    metaTitle: "Microneedling in Vacaville, CA",
+    metaTitle: "Microneedling in Vacaville & Napa CA",
     metaDescription: "Explore clinician-guided microneedling at Rella Aesthetics, with candidacy, device settings, recovery, and treatment planning reviewed first.",
     heroEyebrow: "Skin Care",
     heroTitle: "Microneedling",
     heroDescription: "A controlled microchannel treatment planned around candidacy, treatment area, skin response, and recovery.",
     whatItIs: {
       heading: "What Is Microneedling?",
-      body: "Microneedling uses small needles to create controlled microchannels in the skin. The device, treatment area, depth, number of procedures, and expected response require an individual plan; not everyone is an appropriate candidate.",
+      body: "Microneedling uses small needles to create controlled microchannels in the skin. The device, treatment area, depth, number of procedures, and expected response require an individual plan; not everyone is an appropriate candidate. At Napa House, options include SkinPen microneedling, radiofrequency (RF) microneedling, and an initial microneedling consultation.",
     },
     whoItsFor: {
       heading: "Who Is It For?",
@@ -297,7 +301,7 @@ export const servicePages: ServicePageData[] = [
     ],
     image: "/images/treatments/microneedling-aftercare.webp",
     imageAlt: "A patient checking her skin in a mirror after treatment",
-    availableLocations: ["vacaville"],
+    availableLocations: ["vacaville", "napa"],
   },
   {
     slug: "iv-hydration",
@@ -347,13 +351,13 @@ export const servicePages: ServicePageData[] = [
     slug: "laser-treatments",
     title: "Laser Treatments",
     metaTitle: "Laser Treatments in Vacaville & Napa CA",
-    metaDescription: "Explore consultation-led IPL, laser hair removal, spider-vein, and resurfacing options at Rella Aesthetics in Vacaville and Napa.",
+    metaDescription: "Explore consultation-led IPL, laser hair removal, and resurfacing options at Rella Aesthetics in Vacaville and Napa.",
     heroEyebrow: "Body & Wellness",
     heroTitle: "Laser Treatments",
     heroDescription: "Consultation-led laser and light-based options selected around your skin, goals, treatment area, and recovery needs.",
     whatItIs: {
       heading: "What Are Laser Treatments?",
-      body: "Rella's laser and light-based menu includes options such as IPL photofacials, laser hair removal, spider-vein treatment, Erbium resurfacing, and CO2 CoolPeel. The appropriate modality, settings, treatment area, and expected recovery depend on an individual assessment.",
+      body: "Both clinics offer IPL, laser hair removal, CoolPeel and DEKA Advance CO2 resurfacing. At Napa House, you can also ask about Phoenix CO2 and laser spot treatment. Erbium resurfacing and tattoo removal are available only in Vacaville. Start with a laser consultation to discuss either option.",
     },
     whoItsFor: {
       heading: "Who Is It For?",
@@ -361,8 +365,7 @@ export const servicePages: ServicePageData[] = [
       bullets: [
         "Sun damage, brown spots, and redness (IPL)",
         "Unwanted body and facial hair (laser hair removal)",
-        "Spider veins and broken capillaries",
-        "Acne scars and deep texture concerns (Erbium resurfacing)",
+        "Acne scars and texture concerns (CO2)",
         "General skin rejuvenation and tone improvement",
       ],
     },
@@ -379,7 +382,8 @@ export const servicePages: ServicePageData[] = [
     },
     pricing: {
       heading: "Pricing",
-      body: "IPL Full Face is $420 and CO2 CoolPeel Full Face is $1,440. Pricing for other laser services depends on the treatment area, device, and plan; Rella will review the current total before treatment.",
+      body: `Napa and Vacaville use the same prices for shared treatments. For hair removal, your provider will confirm the area and exact price at your consultation. ${seriesAreas}`,
+      note: extraAreaPricing,
     },
     faq: [
       { question: "How many laser sessions do I need?", answer: "The number and spacing of procedures depend on the modality, indication, treatment area, settings, individual response, and goals. Your provider will explain the proposed plan without promising a fixed series or result." },
@@ -426,12 +430,12 @@ export const servicePages: ServicePageData[] = [
     pricing: {
       heading: "Pricing",
       body: "Program cost depends on the care plan, medication choice, labs, and follow-up needs. Rella will explain the applicable options and costs before you decide.",
-      note: "The medical qualification consultation requires no card and does not guarantee treatment, a prescription, or a specific medication.",
+      note: "The medical qualification consultation requires a $100 reservation deposit and does not guarantee treatment, a prescription, or a specific medication. After the attended consultation, the deposit is applied toward treatment or account credit, or refunded if the patient is not a candidate or chooses not to proceed.",
     },
     faq: [
       { question: "What happens during the first consultation?", answer: "The 30-minute phone consultation with Zachary Wagner, DO, is used to review relevant history, goals, prior attempts, and safety considerations and determine whether you medically qualify to proceed. It does not guarantee a prescription or a specific medication." },
       { question: "Does Rella offer semaglutide or other GLP-1 options?", answer: "GLP-1 medications may be discussed when clinically appropriate. The appropriate medication, source, dosing, and availability depend on your history and current clinical circumstances." },
-      { question: "Do I need a card to see consultation times?", answer: "No. The 30-minute medical qualification phone consultation does not require a card." },
+      { question: "Is a reservation deposit required for the consultation?", answer: "Yes. A $100 reservation deposit is required when you book. After the attended consultation, it is applied toward treatment or account credit, or refunded if you are not a candidate or choose not to proceed." },
       { question: "How much weight can I lose?", answer: "Results vary by person, treatment plan, health factors, and follow-through. Rella does not promise a specific result and will discuss realistic expectations for the plan being considered." },
     ],
     image: "/images/treatments/medical-weight-loss.webp",

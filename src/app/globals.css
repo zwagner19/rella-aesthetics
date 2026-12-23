@@ -128,6 +128,12 @@ li::marker {
   color: var(--color-white);
 }
 
+/* Use the existing brand ink on small blush booking buttons. */
+header .rella-cta-rect--filled,
+#mobile-navigation .rella-cta-rect--filled {
+  color: var(--color-ink);
+}
+
 .rella-cta-rect--filled:hover {
   background: color-mix(in srgb, var(--color-rose) 85%, var(--color-ink));
 }
@@ -208,5 +214,34 @@ li::marker {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Keep the homepage actions above the bottom cookie notice on short phones. */
+@media (width < 768px) and (height < 815px) {
+  body:has(#rella-aesthetics-cookie-panel) [aria-labelledby="home-hero-heading"] {
+    & > div:first-child { max-height: max(104px, 100svh - 495px - env(safe-area-inset-bottom)); }
+    & > div:last-child { padding: 14px 14px 24px; }
+    & h1 { font-size: 29px; }
+    & h1 + p { margin-top: 8px; font-size: 15px; line-height: 1.4; }
+    & p + div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+    & p + div .rella-cta-rect { padding: 7px 10px; font-size: 10.5px; }
+  }
+}
+
+@media (width < 375px) and (height < 630px) {
+  body:has(#rella-aesthetics-cookie-panel) [aria-labelledby="home-hero-heading"] {
+    & > div:last-child { padding-top: 6px; }
+    & h1 { font-size: 25px; }
+    & h1 + p { margin-top: 5px; font-size: 13px; line-height: 1.3; }
+    & p + div { margin-top: 6px; }
+    & p + div .rella-cta-rect { min-height: 44px; padding: 5px; }
+  }
+}
+
+/* Leave room for the notice to the left of the actions on tablet screens. */
+@media (768px <= width < 1240px) and (height >= 840px) {
+  body:has(#rella-aesthetics-cookie-panel) [aria-labelledby="home-hero-heading"] > div:first-child {
+    max-height: calc(100svh - 650px - env(safe-area-inset-bottom));
   }
 }

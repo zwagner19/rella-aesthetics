@@ -1,5 +1,6 @@
 "use client";
 
+import { LASER_CLINICS } from "@/lib/lasers-category";
 import { usePathname } from "next/navigation";
 import { useSyncExternalStore } from "react";
 import {
@@ -17,6 +18,8 @@ const EXCLUDED_PATHS = new Set([
   "/giveaway-terms-and-conditions",
   "/napa/botox",
   "/privacy-policy",
+  "/promotional-terms",
+  "/services/hormone-peptide-therapy",
   "/services/weight-loss",
   "/terms",
   "/wpbc-booking-received",
@@ -39,8 +42,13 @@ const BOOKING_LOCATIONS = new Set<BookingLocation>(["napa", "vacaville"]);
 export function bookingIntentForPath(pathname: string): BookingIntent {
   const [section, first, second] = pathname.split("/").filter(Boolean);
 
-  if (section === "locations" && BOOKING_LOCATIONS.has(first as BookingLocation)) {
-    return { location: first as BookingLocation };
+  if (
+    section === "locations" &&
+    BOOKING_LOCATIONS.has(first as BookingLocation)
+  ) {
+    return first === "napa"
+      ? { location: "napa", showConsultations: true }
+      : { location: first as BookingLocation };
   }
 
   if (BOOKING_LOCATIONS.has(section as BookingLocation) && first && !second) {
@@ -54,8 +62,26 @@ export function bookingIntentForPath(pathname: string): BookingIntent {
   return {};
 }
 
-export function shouldShowMobileConversionBar(pathname: string, hostname: string): boolean {
+export function shouldShowMobileConversionBar(
+  pathname: string,
+  hostname: string,
+): boolean {
   return hostname !== WEIGHT_LOSS_HOST && !EXCLUDED_PATHS.has(pathname);
+}
+
+export function laserActionForPath(pathname: string) {
+  switch (pathname.replace(/\/$/, "")) {
+    case "/vacaville/laser":
+      return LASER_CLINICS.vacaville.booking;
+    case "/preview/napa/laser":
+    case "/napa/laser":
+      return LASER_CLINICS.napa.booking;
+    case "/services/lasers":
+    case "/services/laser-treatments":
+      return "#laser-clinics";
+    case "/services/co2-laser":
+      return "#co2-clinics";
+  }
 }
 
 export function MobileConversionBar() {
@@ -70,6 +96,9 @@ export function MobileConversionBar() {
     return null;
   }
 
+  const bookStyle =
+    "inline-flex min-h-12 items-center justify-center rounded-full border-[1.5px] border-rose bg-rose px-3 text-center text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-ink";
+  const laserAction = laserActionForPath(pathname);
   const bookingHref = resolveBookingHref(bookingIntentForPath(pathname));
 
   return (
@@ -84,14 +113,28 @@ export function MobileConversionBar() {
       >
         Call Rella
       </a>
-      <BookTrigger
-        intent={bookingIntentForPath(pathname)}
-        data-booking-fallback={bookingHref}
-        data-cta="site-booking"
-        className="inline-flex min-h-12 items-center justify-center rounded-full border-[1.5px] border-rose bg-rose px-3 text-center text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-white"
-      >
-        Book Consultation
-      </BookTrigger>
+      {laserAction ? (
+        <a
+          href={laserAction}
+          data-cta={
+            laserAction.startsWith("#") ? "laser-clinics" : "service-booking"
+          }
+          className={bookStyle}
+        >
+          {laserAction.startsWith("#")
+            ? "Choose your clinic"
+            : "Book Consultation"}
+        </a>
+      ) : (
+        <BookTrigger
+          intent={bookingIntentForPath(pathname)}
+          data-booking-fallback={bookingHref}
+          data-cta="site-booking"
+          className={bookStyle}
+        >
+          Book Consultation
+        </BookTrigger>
+      )}
     </nav>
   );
 }

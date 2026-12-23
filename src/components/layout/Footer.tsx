@@ -85,6 +85,12 @@ export function Footer() {
                     Book Online
                   </BookTrigger>
                 </li>
+                <li aria-hidden="true" className="hidden h-3.5 w-px shrink-0 bg-ink/20 md:block" />
+                <li>
+                  <Link href="/gift-cards" className={textLinkClass}>
+                    Gift Cards
+                  </Link>
+                </li>
               </ul>
             </nav>
           </div>
@@ -106,6 +112,9 @@ export function Footer() {
             </Link>
             <Link href="/terms" className="inline-flex min-h-11 items-center transition-opacity hover:opacity-70">
               Terms &amp; Conditions
+            </Link>
+            <Link href="/promotional-terms" className="inline-flex min-h-11 items-center transition-opacity hover:opacity-70">
+              Promotional Terms &amp; Conditions
             </Link>
             <Link href="/cancellation-policy" className="inline-flex min-h-11 items-center transition-opacity hover:opacity-70">
               Cancellation Policy

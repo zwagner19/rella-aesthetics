@@ -175,7 +175,7 @@ describe("the mobile header-phone hide rule actually wins the cascade", () => {
 });
 
 describe("ordinary marketing routes keep the global site chrome", () => {
-  it("still renders the site header, nav, footer, and chat widget", () => {
+  it("still renders the site header, nav, and footer", () => {
     expect(siteDoc).toMatch(/aria-label="Primary navigation"/);
     expect(siteDoc).toContain(">Book<"); // rectangular Book CTA in editorial header
     expect(siteDoc).toContain("Book Online");
@@ -183,18 +183,19 @@ describe("ordinary marketing routes keep the global site chrome", () => {
   });
 
   it("the exception is scoped to the campaign group only", () => {
-    // Every ordinary route lives in (site); only the campaign group opts out.
+    // The standalone entry form is deliberately outside the marketing layouts.
     const groups = readdirSync(APP, { withFileTypes: true })
       .filter((e) => e.isDirectory() && e.name.startsWith("("))
       .map((e) => e.name);
-    expect(groups.sort()).toEqual(["(campaign)", "(site)"]);
+    expect(groups.sort()).toEqual(["(campaign)", "(events)", "(site)"]);
+    expect(readdirSync(join(APP, "(events)"))).toEqual(["merriment-on-main"]);
     const campaignRoutes = readdirSync(join(APP, "(campaign)"), { withFileTypes: true })
       .filter((e) => e.isDirectory())
       .map((e) => e.name);
     expect(campaignRoutes).toEqual(["napa"]); // nothing else opted out
   });
 
-  it("the root layout owns the document and font — analytics moved to (site)", () => {
+  it("the document and both route groups have no browser marketing loaders", () => {
     // SUPERSEDED CONTRACT. This previously required GoogleAnalytics and
     // MetaPixel in the ROOT layout, which meant campaign routes inherited them;
     // they rendered null only because the env vars happen to be unset. Ownership
@@ -204,8 +205,8 @@ describe("ordinary marketing routes keep the global site chrome", () => {
     expect(root).not.toContain("GoogleAnalytics");
     expect(root).not.toContain("MetaPixel");
     const site = readFileSync(join(APP, "(site)", "layout.tsx"), "utf8");
-    expect(site).toContain("<GoogleAnalytics />");
-    expect(site).toContain("<MetaPixel />");
+    expect(site).not.toContain("<GoogleAnalytics />");
+    expect(site).not.toContain("<MetaPixel />");
   });
 
   it("the policy is expressed by the route tree, not by CSS hiding", () => {
@@ -285,10 +286,11 @@ describe("the campaign route adds no tracking of its own", () => {
     );
   });
 
-  it("the site layout's analytics are untouched by the campaign work", () => {
+  it("both layouts keep browser marketing off the booking document", () => {
     const site = readFileSync(join(APP, "(site)", "layout.tsx"), "utf8");
-    expect(site).toContain("GoogleAnalytics");
-    expect(site).toContain("MetaPixel");
+    expect(site).not.toContain("GoogleAnalytics");
+    expect(site).not.toContain("MetaPixel");
+    expect(site).not.toContain("GhlChatWidget");
     // And the campaign group gains none of them.
     const campaign = readFileSync(join(APP, "(campaign)", "layout.tsx"), "utf8");
     expect(campaign).not.toContain("GoogleAnalytics");
