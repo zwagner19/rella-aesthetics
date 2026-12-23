@@ -34,7 +34,7 @@ const vacavilleTreatmentLinks = [
   { label: "Dermal filler", href: "/vacaville/filler", note: "Filler for cheeks, chin and jawline, planned around facial balance." },
   { label: "Lip filler", href: "/services/lip-filler", note: "How a lip consult works, starting small and what swelling looks like." },
   { label: "HydraFacial", href: "/vacaville/hydrafacial", note: "Compare Signature, Deluxe and Platinum before you book." },
-  { label: "Microneedling", href: "/vacaville/microneedling", note: "Collagen-focused microneedling for texture, with recovery explained." },
+  { label: "Microneedling", href: "/vacaville/microneedling", note: "Compare standard and RF microneedling in a 30-minute consult." },
   { label: "Chemical peels", href: "/vacaville/chemical-peels", note: "Peel options chosen around your skin and the downtime you can take." },
   { label: "CO2 laser & CoolPeel", href: "/services/co2-laser", note: "CoolPeel and resurfacing from Vacaville's laser menu, after a consult." },
   { label: "Laser treatments", href: "/vacaville/laser", note: "Laser hair removal, IPL and resurfacing start with a consult." },
