@@ -25,6 +25,17 @@ export interface BookingIntent {
   napaDirectTreatment?: NapaDirectTreatment;
 }
 
+/** Broad treatment pages browse a clinic's live results, never a default tier. */
+export function bookingMenuSearch(service?: string): string {
+  switch (service) {
+    case "hydrafacial": return "HydraFacial";
+    case "facials": return "Facials";
+    case "iv-therapy":
+    case "iv-hydration": return "IV hydration";
+    default: return "";
+  }
+}
+
 export const AESTHETICS_BOOKING_ORIGIN =
   "https://book.experiencerella.com";
 export const BOOKING_LOCATION_CHOOSER =

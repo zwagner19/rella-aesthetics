@@ -120,7 +120,7 @@ describe("local pages describe the live booking catalog", () => {
         service: "hydrafacial",
         treatments: [{ key: "napa/hydrafacial" } as GuidedTreatment],
       }),
-    ).toBe("napa/hydrafacial");
+    ).toBeNull();
     for (const tier of ["Signature", "Deluxe", "Platinum"]) {
       expect(html).toContain(`${tier} HydraFacial`);
     }

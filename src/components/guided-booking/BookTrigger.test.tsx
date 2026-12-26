@@ -14,8 +14,9 @@ it("keeps a guarded mobile trigger mounted and opens its existing modal on resum
   expect(booking.open).not.toHaveBeenCalled();
 
   const preventDefault = vi.fn();
-  trigger.props.onClick({ defaultPrevented: false, button: 0, preventDefault } as unknown as MouseEvent<HTMLAnchorElement>);
+  const currentTarget = {} as HTMLAnchorElement;
+  trigger.props.onClick({ defaultPrevented: false, button: 0, preventDefault, currentTarget } as unknown as MouseEvent<HTMLAnchorElement>);
   expect(closeMenu).toHaveBeenCalledTimes(1);
   expect(preventDefault).toHaveBeenCalledTimes(1);
-  expect(booking.open).toHaveBeenCalledExactlyOnceWith(intent);
+  expect(booking.open).toHaveBeenCalledExactlyOnceWith(intent, currentTarget);
 });

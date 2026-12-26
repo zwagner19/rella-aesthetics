@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { bookingIntentForPath } from "@/components/layout/MobileConversionBar";
-import { backendTreatments, bootstrapFromIntent, mapIntentToTreatmentKey } from "@/lib/guided-booking";
+import { backendTreatments, bootstrapFromIntent, selectLocation, mapIntentToTreatmentKey } from "@/lib/guided-booking";
 import { TreatmentsStep } from "./steps/TreatmentsStep";
 
 const treatments = [
@@ -102,5 +102,27 @@ describe("Napa consultation and treatment search", () => {
     expect(html).toContain("Packages");
     expect(html).toContain("Loading treatments…");
     expect(html).not.toContain("No treatments match that search.");
+  });
+});
+
+describe("browse a live service menu without choosing a treatment", () => {
+  it.each([
+    ["hydrafacial", "HydraFacial"],
+    ["facials", "Facials"],
+    ["iv-hydration", "IV hydration"],
+    ["iv-therapy", "IV hydration"],
+  ])("opens %s at the right clinic and keeps the search editable", (service, search) => {
+    for (const location of ["napa", "vacaville"] as const) {
+      const intent = { location, service };
+      const state = bootstrapFromIntent(intent);
+      expect(state).toMatchObject({ locationSlug: location, search, selectedTreatmentKeys: [], step: "treatments" });
+      expect(mapIntentToTreatmentKey({ ...intent, treatments })).toBeNull();
+      const shared = bootstrapFromIntent({ service });
+      expect(shared.step).toBe("location");
+      expect(selectLocation(shared, location, { service })).toMatchObject({
+        search, locationSlug: location, selectedTreatmentKeys: [],
+      });
+      expect(selectLocation({ ...state, search: "" }, location, intent).search).toBe("");
+    }
   });
 });

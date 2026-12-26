@@ -5,15 +5,14 @@ import Link from "next/link";
 import { FaqAccordion, FaqSchema } from "@/components/blocks/FaqAccordion";
 import { TrustStrip } from "@/components/blocks/TrustStrip";
 import { Button } from "@/components/ui/Button";
-import { resolveBookingHref } from "@/lib/booking-routes";
 import { locations } from "@/lib/data";
 import { localBusinessSchema } from "@/lib/schemas";
 
 const CANONICAL = "https://experiencerella.com/vacaville/hydrafacial";
-const BOOKING_HREF = resolveBookingHref({
+const BOOKING_INTENT = {
   location: "vacaville",
   service: "hydrafacial",
-});
+} as const;
 const clinic = locations.vacaville;
 
 const defaultMetadata: Metadata = {
@@ -169,7 +168,7 @@ export default function VacavilleHydraFacialPage() {
               Compare Signature, Deluxe and Platinum HydraFacial, then browse the live menu for current services and availability.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
-              <Button disableHover href={BOOKING_HREF} data-cta="service-booking" className="rounded-full">
+              <Button disableHover bookingIntent={BOOKING_INTENT} data-cta="service-booking" className="rounded-full">
                 Browse Facial Booking
               </Button>
               <Button disableHover href="tel:+17073582928" data-cta="phone" variant="ghost" className="rounded-full bg-white/75">
@@ -275,7 +274,7 @@ export default function VacavilleHydraFacialPage() {
             <p className="mb-6 text-lg leading-8 text-silver-dark">
               The facial chooser shows the current services first. Select a tier to review its description, professionals, timing, and booking terms.
             </p>
-            <Button disableHover href={BOOKING_HREF} data-cta="service-booking" className="rounded-full">
+            <Button disableHover bookingIntent={BOOKING_INTENT} data-cta="service-booking" className="rounded-full">
               Browse Facial Booking
             </Button>
             <Link href="/services/hydrafacial" className="mt-6 block text-sm font-semibold text-rose-text underline decoration-rose-light underline-offset-4 hover:text-rose-text">
@@ -319,7 +318,7 @@ export default function VacavilleHydraFacialPage() {
             Open the live Vacaville facial chooser to compare tiers and their booking terms, or call Rella if you want help choosing.
           </p>
           <div className="flex flex-col justify-center gap-3 sm:flex-row">
-            <Button disableHover href={BOOKING_HREF} data-cta="service-booking" className="rounded-full bg-white !text-rose-text">
+            <Button disableHover bookingIntent={BOOKING_INTENT} data-cta="service-booking" className="rounded-full bg-white !text-rose-text">
               Browse Facial Booking
             </Button>
             <Button disableHover href="tel:+17073582928" data-cta="phone" variant="ghost">

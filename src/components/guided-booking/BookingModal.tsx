@@ -428,6 +428,9 @@ export function BookingModal({
             <p className="mt-1 text-xs text-silver">
               Step {stepNumber} of {GUIDED_BOOKING_STEPS.length} ·{" "}
               {progressLabel(state.step)}
+              {state.step === "treatments" && state.locationSlug && (
+                state.locationSlug === "napa" ? " · Napa" : " · Vacaville"
+              )}
             </p>
           </div>
           <button
@@ -447,7 +450,7 @@ export function BookingModal({
               {state.step === "location" ? (
                 <LocationStep
                   selected={state.locationSlug}
-                  onSelect={(slug) => patch(selectLocation(state, slug))}
+                  onSelect={(slug) => patch(selectLocation(state, slug, intent))}
                 />
               ) : null}
               {showDirectNapaStatus ? (

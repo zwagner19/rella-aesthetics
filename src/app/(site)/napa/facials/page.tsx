@@ -5,15 +5,14 @@ import Link from "next/link";
 import { FaqAccordion, FaqSchema } from "@/components/blocks/FaqAccordion";
 import { TrustStrip } from "@/components/blocks/TrustStrip";
 import { Button } from "@/components/ui/Button";
-import { resolveBookingHref } from "@/lib/booking-routes";
 import { locations } from "@/lib/data";
 import { localBusinessSchema } from "@/lib/schemas";
 
 const CANONICAL = "https://experiencerella.com/napa/facials";
-const BOOKING_HREF = resolveBookingHref({
+const BOOKING_INTENT = {
   location: "napa",
   service: "facials",
-});
+} as const;
 const clinic = locations.napa;
 
 const defaultMetadata: Metadata = {
@@ -163,7 +162,7 @@ export default function NapaFacialsPage() {
               Explore facial options around your skin, recent treatments, goals, and schedule—then browse the live menu for current services and availability.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
-              <Button disableHover href={BOOKING_HREF} data-cta="service-booking" className="rounded-full">
+              <Button disableHover bookingIntent={BOOKING_INTENT} data-cta="service-booking" className="rounded-full">
                 Browse Napa Facial Booking
               </Button>
               <Button disableHover href="tel:+17073582928" data-cta="phone" variant="ghost" className="rounded-full bg-white/75">
@@ -277,7 +276,7 @@ export default function NapaFacialsPage() {
             <p className="mb-6 text-lg leading-8 text-silver-dark">
               Review the recommended service, included steps, relevant preparation and aftercare, and current total before proceeding.
             </p>
-            <Button disableHover href={BOOKING_HREF} data-cta="service-booking" className="rounded-full">
+            <Button disableHover bookingIntent={BOOKING_INTENT} data-cta="service-booking" className="rounded-full">
               Browse Facial Options
             </Button>
             <Link href="/services/facials" className="mt-6 block text-sm font-semibold text-rose-text underline decoration-rose-light underline-offset-4 hover:text-rose-text">
@@ -324,7 +323,7 @@ export default function NapaFacialsPage() {
             Start with the verified Napa consult or call Rella with a question before choosing a service.
           </p>
           <div className="flex flex-col justify-center gap-3 sm:flex-row">
-            <Button disableHover href={BOOKING_HREF} data-cta="service-booking" className="rounded-full bg-white !text-rose-text">
+            <Button disableHover bookingIntent={BOOKING_INTENT} data-cta="service-booking" className="rounded-full bg-white !text-rose-text">
               Browse Napa Facial Booking
             </Button>
             <Button disableHover href="tel:+17073582928" data-cta="phone" variant="ghost" className="!border-white !bg-white !text-rose-text">

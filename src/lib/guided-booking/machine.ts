@@ -1,4 +1,4 @@
-import type { BookingLocation } from "@/lib/booking-routes";
+import { bookingMenuSearch, type BookingLocation } from "@/lib/booking-routes";
 import {
   ALLOWS_MULTI_TREATMENT,
   MAX_GUIDED_TREATMENTS,
@@ -84,7 +84,7 @@ export function bootstrapFromIntent(
       ...initialGuidedBookingState,
       step: "treatments",
       locationSlug: location,
-      search: intent.showConsultations ? "consult" : "",
+      search: intent.showConsultations ? "consult" : bookingMenuSearch(intent.service),
     };
   }
 
@@ -94,6 +94,7 @@ export function bootstrapFromIntent(
 export function selectLocation(
   state: GuidedBookingState,
   locationSlug: BookingLocation,
+  intent: GuidedBookingIntent = {},
 ): GuidedBookingState {
   if (!getGuidedLocation(locationSlug)) {
     return { ...state, error: "That location is not available for online booking." };
@@ -120,7 +121,7 @@ export function selectLocation(
     slot: null,
     availabilityUnverified: true,
     expandedCategories: sameLocation ? state.expandedCategories : [],
-    search: sameLocation ? state.search : "",
+    search: sameLocation ? state.search : bookingMenuSearch(intent.service),
     error: null,
     step: "treatments",
   };

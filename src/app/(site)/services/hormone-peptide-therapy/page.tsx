@@ -337,14 +337,14 @@ export default function HormonePeptideTherapyPage() {
         <a
           href={PHONE_HREF}
           data-cta="phone"
-          className="inline-flex min-h-12 items-center justify-center rounded-full border-[1.5px] border-rose bg-white px-3 text-[0.6875rem] font-bold uppercase tracking-[0.16em] text-rose"
+          className="inline-flex min-h-12 items-center justify-center rounded-full border-[1.5px] border-rose bg-white px-3 text-[0.6875rem] font-bold uppercase tracking-[0.16em] text-ink"
         >
           Call Rella
         </a>
         <a
           href={`#${FORM_ID}`}
           data-cta="wellness-consult-form"
-          className="inline-flex min-h-12 items-center justify-center rounded-full border-[1.5px] border-rose bg-rose px-3 text-center text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-white"
+          className="inline-flex min-h-12 items-center justify-center rounded-full border-[1.5px] border-rose bg-rose px-3 text-center text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-ink"
         >
           Request consult
         </a>

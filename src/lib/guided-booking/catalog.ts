@@ -1,4 +1,4 @@
-import type { BookingCategory, BookingIntent, BookingLocation } from "@/lib/booking-routes";
+import { bookingMenuSearch, type BookingCategory, type BookingIntent, type BookingLocation } from "@/lib/booking-routes";
 import { NAPA_DIRECT_TREATMENTS } from "@/lib/napa-direct-treatment";
 import { treatmentBookingNotes, treatmentDescription } from "./description";
 import type {
@@ -174,6 +174,8 @@ export function mapIntentToTreatmentKey(input: BookingIntent & {
     .trim()
     .replace(/\s+/g, "-");
 
+  if (bookingMenuSearch(service)) return null;
+
   if (service) {
     const aliases: Record<string, string> = {
       botox: "botox",
@@ -183,7 +185,6 @@ export function mapIntentToTreatmentKey(input: BookingIntent & {
       "napa-botox": "botox",
       filler: "dermal-fillers",
       "dermal-fillers": "dermal-fillers",
-      hydrafacial: "hydrafacial",
       peels: "universal-peel",
       peel: "universal-peel",
       "chemical-peels": "universal-peel",
@@ -199,7 +200,6 @@ export function mapIntentToTreatmentKey(input: BookingIntent & {
       "tox-established": "tox-established",
       "hydrafacial-deluxe": "hydrafacial-deluxe",
       facial: "skin-health-consult",
-      facials: "skin-health-consult",
     };
 
     const mapped = aliases[service] ?? service;
@@ -212,7 +212,6 @@ export function mapIntentToTreatmentKey(input: BookingIntent & {
       injectables: "botox",
       laser: "laser-consult",
       microneedling: "microneedling-consult",
-      facials: "skin-health-consult",
       peels: "universal-peel",
     };
     const slug = consultByCategory[input.category];

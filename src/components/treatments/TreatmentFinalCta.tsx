@@ -1,20 +1,15 @@
 import Image from "next/image";
-import Link from "next/link";
+import { TreatmentAction, type TreatmentActionProps } from "./TreatmentAction";
 
-interface TreatmentFinalCtaProps {
+interface TreatmentFinalCtaProps extends TreatmentActionProps {
   id: string;
   body: string;
-  ctaHref: string;
-  ctaLabel: string;
-  ctaKind: "service-booking" | "phone" | "laser-clinics";
 }
 
 export function TreatmentFinalCta({
   id,
   body,
-  ctaHref,
-  ctaLabel,
-  ctaKind,
+  ...action
 }: TreatmentFinalCtaProps) {
   return (
     <section
@@ -40,14 +35,7 @@ export function TreatmentFinalCta({
         <p className="mx-auto mt-7 max-w-[30rem] text-base font-light leading-relaxed text-white/80 md:text-lg">
           {body}
         </p>
-        <Link
-          href={ctaHref}
-          prefetch={ctaKind === "laser-clinics" ? false : undefined}
-          className="rella-cta-rect rella-cta-rect--filled mt-12"
-          data-cta={ctaKind}
-        >
-          {ctaLabel}
-        </Link>
+        <TreatmentAction {...action} />
       </div>
     </section>
   );

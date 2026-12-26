@@ -1,15 +1,12 @@
 import Image from "next/image";
-import Link from "next/link";
+import { TreatmentAction, type TreatmentActionProps } from "./TreatmentAction";
 
-interface TreatmentHeroProps {
+interface TreatmentHeroProps extends TreatmentActionProps {
   eyebrow: string;
   title: string;
   feelLine: string;
   image: string;
   imageAlt: string;
-  ctaHref: string;
-  ctaLabel: string;
-  ctaKind: "service-booking" | "phone" | "laser-clinics";
 }
 
 export function TreatmentHero({
@@ -18,9 +15,7 @@ export function TreatmentHero({
   feelLine,
   image,
   imageAlt,
-  ctaHref,
-  ctaLabel,
-  ctaKind,
+  ...action
 }: TreatmentHeroProps) {
   return (
     <section className="relative -mt-[72px] flex min-h-[92svh] items-end overflow-hidden bg-charcoal text-white lg:-mt-[84px]">
@@ -46,14 +41,7 @@ export function TreatmentHero({
         <p className="mt-8 max-w-[28rem] text-[1.05rem] font-light leading-[1.55] text-white/88 md:text-xl">
           {feelLine}
         </p>
-        <Link
-          href={ctaHref}
-          prefetch={ctaKind === "laser-clinics" ? false : undefined}
-          className="rella-cta-rect rella-cta-rect--filled mt-12"
-          data-cta={ctaKind}
-        >
-          {ctaLabel}
-        </Link>
+        <TreatmentAction {...action} />
       </div>
     </section>
   );
