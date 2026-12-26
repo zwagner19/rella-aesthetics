@@ -21,7 +21,8 @@ const CANONICAL = "https://experiencerella.com/vacaville/iv-therapy";
 const LOCATION_ID = "https://experiencerella.com/locations/vacaville#location";
 // Same booking path as /services/iv-hydration: the clinic-pinned live menu,
 // with no category or appointment preselected and no deposit on record.
-const BOOKING_HREF = resolveBookingHref({ location: "vacaville", service: "iv-hydration" });
+const BOOKING_INTENT = { location: "vacaville", service: "iv-hydration" } as const;
+const BOOKING_HREF = resolveBookingHref(BOOKING_INTENT);
 const clinic = locations.vacaville;
 
 type RosterSource = {
@@ -213,7 +214,7 @@ export default function VacavilleIvTherapyPage() {
               The full Vacaville drip and injection menu with prices, who places your IV, and how a visit at 542 Main St works. A health screening always comes first.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
-              <Button disableHover href={BOOKING_HREF} data-cta="service-booking" className="rounded-full">
+              <Button disableHover bookingIntent={BOOKING_INTENT} data-cta="service-booking" className="rounded-full">
                 Book IV Therapy in Vacaville
               </Button>
               <Button disableHover href="tel:+17073582928" data-cta="phone" variant="ghost" className="rounded-full bg-white/75">
@@ -382,7 +383,7 @@ export default function VacavilleIvTherapyPage() {
             <p className="mt-2 text-ink/70">Free street parking on Main St and a free public lot behind the building.</p>
           </div>
           <div className="flex flex-col gap-3">
-            <Button href={BOOKING_HREF} data-cta="service-booking" disableHover className="rounded-full">Book IV Therapy</Button>
+            <Button bookingIntent={BOOKING_INTENT} data-cta="service-booking" disableHover className="rounded-full">Book IV Therapy</Button>
             <Button href={clinic.mapUrl} variant="ghost" disableHover className="rounded-full bg-white">Get Directions</Button>
           </div>
         </div>
@@ -407,7 +408,7 @@ export default function VacavilleIvTherapyPage() {
             Open the live Vacaville booking menu, or call Rella if you&apos;d like help choosing between a drip and an injection.
           </p>
           <div className="flex flex-col justify-center gap-3 sm:flex-row">
-            <Button disableHover href={BOOKING_HREF} data-cta="service-booking" className="rounded-full bg-white !text-rose-text">
+            <Button disableHover bookingIntent={BOOKING_INTENT} data-cta="service-booking" className="rounded-full bg-white !text-rose-text">
               Book IV Therapy in Vacaville
             </Button>
             <Button disableHover href="tel:+17073582928" data-cta="phone" variant="ghost">

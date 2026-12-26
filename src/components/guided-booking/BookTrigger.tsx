@@ -46,7 +46,7 @@ export function BookTrigger({
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     if (event.button !== 0) return;
     event.preventDefault();
-    booking.open(intent);
+    booking.open(intent, event.currentTarget);
   }
 
   return (

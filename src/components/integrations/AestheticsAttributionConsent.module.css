@@ -109,7 +109,7 @@
 
 /* Leave the call and booking bar exposed, including landscape phones. */
 @media (width < 1280px) {
-  :global(body:has([aria-label="Quick booking actions"])) :is(.panel, .reopen) {
+  :global(body:has([aria-label="Quick booking actions"], [aria-label="Wellness consult actions"])) :is(.panel, .reopen) {
     bottom: calc(78px + env(safe-area-inset-bottom));
   }
 }

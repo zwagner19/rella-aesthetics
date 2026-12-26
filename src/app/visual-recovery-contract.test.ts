@@ -80,7 +80,7 @@ describe("PR14 visual recovery contract", () => {
     expect(homepage).toContain("FinalCta");
     expect(homepage).not.toContain("Ageless Beauty");
     expect(homepage).not.toMatch(/Cormorant|font-serif/);
-    expect(button).toContain("border-rose bg-rose text-white");
+    expect(button).toContain("border-rose bg-rose text-ink");
     expect(mobileBar).toContain("bg-rose");
     expect(mobileBar).toMatch(/bg-rose [^"]*text-ink/);
     expect(mobileBar).toContain("resolveBookingHref(bookingIntentForPath(pathname))");

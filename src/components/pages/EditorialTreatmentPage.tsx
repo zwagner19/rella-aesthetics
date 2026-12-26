@@ -13,6 +13,7 @@ import { TreatmentLocations } from "@/components/treatments/TreatmentLocations";
 import { TreatmentPricing } from "@/components/treatments/TreatmentPricing";
 import { TreatmentResults } from "@/components/treatments/TreatmentResults";
 import {
+  bookingMenuSearch,
   type BookingLocation,
   resolveBookingHref,
 } from "@/lib/booking-routes";
@@ -46,6 +47,8 @@ export function EditorialTreatmentPage({
         location: soleLocation,
         service: service.slug,
       });
+  const menuIntent = ctaKind === "service-booking" && bookingMenuSearch(service.slug)
+    ? { location: soleLocation, service: service.slug } : undefined;
   const primaryLabel = laser ? "Choose your clinic" : callAssisted
     ? "Call About IV Hydration"
     : service.slug === "iv-hydration"
@@ -73,6 +76,7 @@ export function EditorialTreatmentPage({
         feelLine={editorial.heroFeelLine}
         image={service.image}
         imageAlt={service.imageAlt}
+        menuIntent={menuIntent}
         ctaHref={primaryHref}
         ctaLabel={primaryLabel}
         ctaKind={ctaKind}
@@ -156,6 +160,7 @@ export function EditorialTreatmentPage({
       <TreatmentFinalCta
         id={`${prefix}-final-cta-heading`}
         body={editorial.finalCtaBody}
+        menuIntent={menuIntent}
         ctaHref={primaryHref}
         ctaLabel={primaryLabel}
         ctaKind={ctaKind}

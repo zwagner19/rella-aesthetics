@@ -5,6 +5,8 @@ import {
   useCallback,
   useContext,
   useMemo,
+  useRef,
+  useEffect,
   useState,
   type ReactNode,
 } from "react";
@@ -19,7 +21,7 @@ import {
 import { BookingModal } from "./BookingModal";
 
 interface GuidedBookingContextValue {
-  open: (intent?: BookingIntent) => void;
+  open: (intent?: BookingIntent, trigger?: HTMLElement) => void;
   close: () => void;
   isOpen: boolean;
   backend: GuidedBookingBackend;
@@ -47,7 +49,17 @@ export function BookingExperienceProvider({
     [backend],
   );
 
-  const open = useCallback((next: BookingIntent = {}) => {
+  const returnFocus = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    if (isOpen || !returnFocus.current) return;
+    const trigger = returnFocus.current;
+    returnFocus.current = null;
+    if (trigger.isConnected) trigger.focus({ preventScroll: true });
+  }, [isOpen]);
+
+  const open = useCallback((next: BookingIntent = {}, trigger?: HTMLElement) => {
+    const active = document.activeElement;
+    returnFocus.current = trigger ?? (active instanceof HTMLElement ? active : null);
     startBookingInsight();
     setPublicAnalyticsBookingState(true);
     resolvedBackend.setOwnedPackageContext?.(false);

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { BookTrigger } from "@/components/guided-booking/BookTrigger";
 import { ClinicLocationPhoto } from "@/components/home/ClinicLocationPhoto";
 import { HOME_LOCATION_VISUALS } from "@/components/home/home-location-visuals";
-import type { BookingLocation } from "@/lib/booking-routes";
+import { bookingMenuSearch, type BookingLocation } from "@/lib/booking-routes";
 import { LASER_CONSULT, LASER_CHANGES } from "@/lib/lasers-category";
 import { NAPA_LASER_HREF } from "@/lib/laser-pages";
 import { locations } from "@/lib/data";
@@ -15,9 +15,7 @@ const localTreatmentPages: Record<string, Partial<Record<BookingLocation, string
   "laser-treatments": { vacaville: "/vacaville/laser" },
   microneedling: { vacaville: "/vacaville/microneedling", napa: "/napa/microneedling" },
 };
-// Clinic links whose chooser category is missing from the old booking page.
-// These open the in-site booking menu instead, preselecting the service.
-const guidedLocationBooking = new Set(["napa/microneedling"]);
+// Keep the existing consultation shortcut separate from multi-option treatment menus.
 const wordpressNapaTreatmentPages: Record<string, string> = {
   "laser-treatments": NAPA_LASER_HREF,
 };
@@ -123,7 +121,7 @@ export function TreatmentLocations({
                   >
                     Call about availability
                   </Link>
-                ) : guidedLocationBooking.has(`${visual.slug}/${serviceSlug}`) ? (
+                ) : bookingMenuSearch(serviceSlug) || (visual.slug === "napa" && serviceSlug === "microneedling") ? (
                   <BookTrigger
                     intent={{ location: visual.slug, service: serviceSlug }}
                     className="mt-7 inline-flex text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-ink underline-offset-4 hover:text-rose hover:underline"
