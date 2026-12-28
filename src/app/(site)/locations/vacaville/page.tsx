@@ -195,9 +195,9 @@ export default function VacavillePage() {
             Your goals. Our expertise. A plan made for you
           </h2>
           <p className="mt-5 max-w-[36rem] text-base font-light leading-relaxed text-ink/75 md:text-lg">
-            At Rella Vacaville, great care begins with a conversation. We take time to understand
-            what matters to you, recommend treatments that fit your goals, and create a plan that
-            feels personal from start to finish.
+            We’ll help you decide between SkinPen and RF microneedling. Choose Book
+            Vacaville and search for “initial microneedling” to find a 30-minute
+            consultation. Bring your questions about timing and recovery.
           </p>
         </div>
       </section>

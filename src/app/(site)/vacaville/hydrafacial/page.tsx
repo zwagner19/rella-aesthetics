@@ -103,19 +103,19 @@ const tiers = [
     price: "$240",
     name: "Signature",
     timing: "45 minutes",
-    body: "The HydraFacial currently exposed in Vacaville's online facial category. Review the live details before selecting an appointment.",
+    body: "A Signature HydraFacial includes cleansing, exfoliation, extractions and hydration. The other two tiers include these same four steps.",
   },
   {
     price: "$300",
     name: "Deluxe",
     timing: "45 minutes",
-    body: "A HydraFacial option in Vacaville's live facial menu. Review the current details and availability before selecting an appointment.",
+    body: "For $60 more than Signature, Deluxe includes a personalized booster and LED light therapy without adding time to the visit.",
   },
   {
     price: "$390",
     name: "Platinum",
     timing: "75 minutes",
-    body: "A HydraFacial option in Vacaville's live facial menu. Review the current details and availability before selecting an appointment.",
+    body: "Platinum adds lymphatic drainage to the Deluxe treatment. Your visit takes 30 minutes longer and costs $90 more than Deluxe.",
   },
 ] as const;
 
@@ -216,7 +216,7 @@ export default function VacavilleHydraFacialPage() {
               Three HydraFacial tiers to compare.
             </h2>
             <p className="text-lg font-light leading-relaxed text-ink/70">
-              Signature, Deluxe and Platinum are listed in Vacaville&apos;s live facial menu. Review each tier&apos;s current details and availability before choosing.
+              Booking around your schedule? Signature and Deluxe each take 45 minutes. Platinum takes 75 minutes and includes lymphatic drainage.
             </p>
           </div>
           <div className="grid gap-5 md:grid-cols-3">
