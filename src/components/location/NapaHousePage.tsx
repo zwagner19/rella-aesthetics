@@ -121,9 +121,9 @@ export function NapaHousePage() {
             Care that starts at the front desk — and stays personal
           </h2>
           <p className="mt-6 max-w-[36rem] text-base font-light leading-relaxed text-silver md:text-lg">
-            At Napa House, the visit is a conversation first: what you want,
-            what fits, and what can wait. Treatment follows that clarity —
-            unhurried, in rooms that still feel like a house. Explore our{" "}
+            First time at Napa House for laser hair removal? Choose Book Napa and
+            search “initial laser” to find a 30-minute consultation. Bring your
+            questions about timing and cost by area. Explore our{" "}
             <a
               href="/napa/hydrafacial"
               className="underline underline-offset-4 hover:underline focus-visible:underline"
