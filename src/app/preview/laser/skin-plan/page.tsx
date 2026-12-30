@@ -1,75 +1,71 @@
 import { requireLaserReview } from "@/lib/laser-pages";
+import {
+  LASER_CITIES,
+  LASER_CLINICS,
+  LASER_CONSULT,
+  LASER_CHANGES,
+} from "@/lib/lasers-category";
+import { Planner } from "./Planner";
+import { steps } from "./plan";
+
 export function generateMetadata() {
   requireLaserReview();
-  return { title: "90-day skin plan · Draft" };
+  return { title: "Your 90-day skin plan · Draft" };
 }
-
-const steps = [
-  [
-    "Day one",
-    "Start with a consultation",
-    "Talk through your goals and your calendar. With your consent, your provider would take baseline photos and discuss whether treatment is appropriate.",
-  ],
-  [
-    "Between visits",
-    "Check in before moving forward",
-    "Your provider would choose the sequence, explain aftercare and check how you are doing. The next visit could change or be postponed.",
-  ],
-  [
-    "Midpoint",
-    "Review the plan together",
-    "With your permission, take a second set of photos in the same lighting. Discuss what you have noticed and whether to continue, adjust or pause.",
-  ],
-  [
-    "Day 90",
-    "Compare and decide",
-    "Review day 90 photos with your provider, if you consent. Talk about what has changed and whether any further care makes sense.",
-  ],
-];
 
 export default function SkinPlanDraft() {
   requireLaserReview();
   return (
     <>
-      <h1 className="mb-6 text-5xl font-medium tracking-[-0.045em] text-rose-text md:text-7xl">
-        Your 90-day skin plan.
+      <h1 className="mb-5 text-balance text-[clamp(2.25rem,6vw,4.35rem)] font-medium leading-[1.07] tracking-[-0.055em] print:text-3xl">
+        Your 90-day skin plan
+        <span aria-hidden="true" className="text-rose">
+          .
+        </span>
       </h1>
-      <p className="mb-12 max-w-[40rem] text-lg font-light leading-relaxed text-silver-dark">
-        A proposed way to plan care over three months at Napa House or
-        Vacaville. This draft is unavailable for purchase or booking. Results
-        vary.
+      <p className="mb-9 max-w-[39rem] text-base leading-7 text-ink/85 md:text-lg print:hidden">
+        Choose a goal. Get a question to bring to your provider and a calendar
+        for your next two check-ins.
       </p>
-      <ol className="divide-y divide-rule border-y border-rule">
-        {steps.map(([when, title, text]) => (
-          <li key={when} className="grid gap-4 py-9 md:grid-cols-[1fr_2fr]">
-            <p className="rella-editorial-eyebrow">{when}</p>
-            <div>
-              <h2 className="mb-3 text-2xl font-medium text-rose-text">
-                {title}
-              </h2>
-              <p className="leading-7 text-ink/80">{text}</p>
-            </div>
-          </li>
+      <Planner />
+      <noscript>
+        <p>
+          Turn on JavaScript to add dates, or print this outline to take with
+          you.
+        </p>
+        {steps.map((step) => (
+          <p className="my-5" key={step.day}>
+            <strong>{step.name}. </strong>
+            {step.text} {step.photo}
+          </p>
         ))}
-      </ol>
-      <section className="mt-12 bg-rose-blush p-7 md:p-10">
-        <h2 className="text-2xl font-medium text-rose-text">
-          Terms awaiting approval
-        </h2>
-        <dl className="mt-5 grid gap-4 sm:grid-cols-2">
-          {[
-            "Price",
-            "Included visits and services",
-            "Eligibility",
-            "End date",
-          ].map((term) => (
-            <div key={term}>
-              <dt className="font-medium">{term}</dt>
-              <dd>[Pending approval]</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
+        <p>
+          Check in with your provider between visits. Photos are optional and
+          require separate written consent. These prompts do not schedule any
+          visits.
+        </p>
+        <p className="mt-5">
+          {LASER_CONSULT} {LASER_CHANGES}
+        </p>
+        {LASER_CITIES.map((city) => (
+          <a
+            key={city}
+            className="my-4 block underline"
+            href={LASER_CLINICS[city].booking}
+            rel="noreferrer"
+          >
+            {LASER_CLINICS[city].name} Initial Laser Consult
+          </a>
+        ))}
+      </noscript>
+      <aside className="mt-10 border-t border-rule pt-6 text-sm leading-6 text-silver print:hidden">
+        <h2 className="mb-1 font-medium text-ink">For review only</h2>
+        <p>
+          This guide doesn’t enroll you or book visits. The plan name, price,
+          included visits and services, eligibility and end date are pending
+          approval. No package is for sale.
+        </p>
+      </aside>
     </>
   );
 }
