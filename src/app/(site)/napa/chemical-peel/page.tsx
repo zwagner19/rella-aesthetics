@@ -26,9 +26,9 @@ const clinic = locations.napa;
 const { receptionInterior } = napaHouseVisuals;
 
 const defaultMetadata: Metadata = {
-  title: "Chemical Peels in Napa, CA | MicroPeel & Universal Peel",
+  title: "Chemical Peels in Napa | 45 or 60 Minutes",
   description:
-    "MicroPeel Sensitive, MicroPeel Plus 30 and Universal Peel at Rella's Napa House in downtown Napa, with licensed esthetician Natalie Molina.",
+    "Compare chemical peels at Rella Napa House. MicroPeel Sensitive and MicroPeel Plus 30 take 60 minutes each. Universal Peel takes 45 minutes.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Chemical Peels at Napa House | Rella Aesthetics",
@@ -194,7 +194,7 @@ export default function NapaChemicalPeelPage() {
               Chemical Peels in Downtown Napa
             </h1>
             <p className="mb-8 max-w-[650px] text-lg font-light leading-relaxed text-silver-dark md:text-xl">
-              Three peels, one esthetician, and a plan that fits your skin and your calendar. At Napa House, <Link href="/team#team-location-napa" className="underline decoration-rose-light underline-offset-4">Natalie Molina</Link>, our licensed esthetician, offers MicroPeel Sensitive, MicroPeel Plus 30 and Universal Peel.
+              Set aside 60 minutes for either MicroPeel or 45 minutes for Universal Peel. At Napa House, <Link href="/team#team-location-napa" className="underline decoration-rose-light underline-offset-4">Natalie Molina</Link>, our licensed esthetician, offers MicroPeel Sensitive, MicroPeel Plus 30 and Universal Peel.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
               <BookTrigger intent={BOOKING_INTENT} data-cta="service-booking" className={`${CTA_CLASS} whitespace-nowrap`}>
@@ -205,7 +205,7 @@ export default function NapaChemicalPeelPage() {
               </Button>
             </div>
             <p className="mt-5 text-xs leading-6 text-ink/70">
-              Opens Rella Napa&apos;s live booking menu, where all three peels are listed under Peels. You choose the peel, professional and appointment.
+              In the Napa booking menu, search for “chemical peels” to see all three options. Choose your peel, provider and appointment time.
             </p>
           </div>
 

@@ -19,7 +19,7 @@ describe("EditorialTreatmentPage propagation", () => {
   it("links the existing clinic names to matching local treatment details while retaining booking", () => {
     const localPages = [
       ["chemical-peels", "/vacaville/chemical-peels", "Vacaville"],
-      ["chemical-peels", "/napa/chemical-peel", "Napa House"],
+      ["chemical-peels", "/napa/chemical-peel", "Peels at Napa House"],
       ["facials", "/vacaville/facials", "Vacaville"],
       ["facials", "/napa/facials", "Napa House"],
       ["hydrafacial", "/vacaville/hydrafacial", "Vacaville"],
@@ -27,7 +27,7 @@ describe("EditorialTreatmentPage propagation", () => {
       ["laser-treatments", "/vacaville/laser", "Vacaville"],
       ["laser-treatments", "/napa/laser/", "Napa House"],
       ["microneedling", "/vacaville/microneedling", "Vacaville"],
-      ["microneedling", "/napa/microneedling", "Napa House"],
+      ["microneedling", "/napa/microneedling", "Microneedling in Napa"],
       ["iv-hydration", "/vacaville/iv-therapy", "Vacaville"],
     ];
     for (const [slug, href, name] of localPages) {
