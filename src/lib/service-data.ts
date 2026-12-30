@@ -246,7 +246,7 @@ export const servicePages: ServicePageData[] = [
     },
     pricing: {
       heading: "Pricing",
-      body: "Signature HydraFacial is $240, Deluxe HydraFacial is $300, and Platinum HydraFacial is $390. Your provider can help you choose the appropriate tier.",
+      body: "In Napa and Vacaville, Signature and Deluxe take 45 minutes. Deluxe adds a booster and LED. Platinum takes 75 minutes and adds lymphatic drainage.",
     },
     faq: [
       { question: "How is a HydraFacial different from a regular facial?", answer: "HydraFacial uses a branded handpiece and solutions in a defined cleanse, exfoliate, extract, and hydrate process. Other facials may use different products, devices, and manual techniques; your provider can compare the exact options available at Rella." },
