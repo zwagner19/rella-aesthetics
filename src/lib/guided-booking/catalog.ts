@@ -101,12 +101,31 @@ export function isConsultationSearch(search: string): boolean {
   return /^(consult|consults|consultation|consultations)$/i.test(search.trim());
 }
 
-// Match patient language only to items on the current clinic's live menu.
+// Maps labels describe visits, not packages. Match only the clinic's live
+// category and (where applicable) the actual appointment name.
+const SERVICE_SEARCHES = [
+  { query: /^b[ -]?12(?: injections?)?$/, category: "Injectables", name: /^B-12 Injection$/i },
+  { query: /^(?:botox|dysport) treatments?$/, category: "Injectables", name: /^Botox\/Dysport (?:- (?:new|established) client|AND Filler)$/i },
+  { query: /^sculptra treatments?$/, category: "Injectables", name: /^Sculptra$/i },
+  { query: /^chemical peels?$/, category: "Peels" },
+  { query: /^iv therapy$/, category: "IV Hydration" },
+  { query: /^body contouring$/, category: "Laser", name: /^BodySculp['’]? Contouring\s*1x treatment$/i },
+  { query: /^(?:co[2₂] laser(?: treatments?)?|ipl photo ?facials?)$/, category: "Laser", name: /^Initial Laser Consult$/i },
+  { query: /^(?:weight loss injections?|glp[ -]?1s?)$/, category: "Weight Loss", name: /^Weight Loss Phone Consultation$/i },
+];
+
 export function patientSearch(value: string) {
-  const query = value.trim().toLowerCase().replace(/\s+/g, " ");
+  const query = value.trim().toLowerCase().replace(/\s+/g, " ").replace(/[‐‑–]/g, "-");
   if (/^(?:labs?|lab draws?|lab ?work|lab tests?|blood ?work|blood draws?|blood tests?)$/.test(query)) return "lab";
   if (/^(?:lips?|lip[ -]?fillers?|dermal fillers?)$/.test(query)) return "lip-filler";
   if (/^(?:(?:christmas|holiday) )?(?:e[- ]?)?gift(?:[ -]?cards?| certificates?)?$|^(?:christmas|rellachristmas)$/.test(query)) return "gift";
+  return SERVICE_SEARCHES.find(service => service.query.test(query)) ?? null;
+}
+
+// On broader searches keep returning clients' choices, but show the first visit first.
+function firstVisitName(query: string) {
+  if (query === "laser hair removal" || query === "ipl" || query === "co2") return "Initial Laser Consult";
+  if (query === "microneedling") return "Initial Microneedling Consult";
   return null;
 }
 
@@ -119,14 +138,17 @@ export function treatmentsByCategory(
 ): { category: string; label: string; treatments: GuidedTreatment[] }[] {
   const q = search.trim().toLowerCase().replace(/\s+/g, " ");
   const intent = patientSearch(q);
+  const firstVisit = firstVisitName(q);
   const consultationsOnly = locationSlug === "napa" && isConsultationSearch(q);
   const treatments = listTreatmentsForLocation(locationSlug, catalog).filter((t) => {
     if (!q) return true;
     if (intent === "gift") return false;
     if (intent === "lab") return /^lab draw$/i.test(t.displayName.trim());
     if (intent === "lip-filler") return t.serviceSlug === "dermal-fillers" || /^(lip|dermal) fillers?$/i.test(t.displayName.trim());
+    if (intent) return t.category === intent.category && (!intent.name || intent.name.test(t.displayName.trim()));
     if (consultationsOnly) return t.isConsultation && !/\bafter\s+consult/i.test(t.displayName);
     return (
+      t.displayName === firstVisit ||
       t.displayName.toLowerCase().includes(q) ||
       t.shortDescription.toLowerCase().includes(q) ||
       t.category.toLowerCase().includes(q)
@@ -134,7 +156,10 @@ export function treatmentsByCategory(
   });
 
   if (q && !consultationsOnly) {
-    const rank = (t: GuidedTreatment) => t.displayName.toLowerCase().includes(q) ? 0 : 1;
+    const rank = (t: GuidedTreatment) => {
+      if (t.displayName === firstVisit) return -1;
+      return t.displayName.toLowerCase().includes(q) ? 0 : 1;
+    };
     treatments.sort((a, b) => rank(a) - rank(b));
   }
   const categories = [...new Set(treatments.map(t => t.category))];
