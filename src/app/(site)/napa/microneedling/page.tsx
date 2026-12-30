@@ -22,9 +22,9 @@ const clinic = locations.napa;
 const { treatmentRoom } = napaHouseVisuals;
 
 const defaultMetadata: Metadata = {
-  title: "Microneedling in Napa, CA | Napa House Med Spa",
+  title: "Microneedling in Napa | 15-Minute Consult",
   description:
-    "Microneedling consults at Rella's Napa House in downtown Napa. Licensed professionals plan standard or RF microneedling around your skin and goals.",
+    "Compare standard and RF microneedling at Rella Napa House. Start with a 15-minute consultation to discuss cost, risks and recovery for your treatment area.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Microneedling in Downtown Napa | Rella Aesthetics Napa House",
@@ -168,7 +168,7 @@ export default function NapaMicroneedlingPage() {
               Microneedling in Downtown Napa
             </h1>
             <p className="mb-8 max-w-[650px] text-lg font-light leading-relaxed text-silver-dark md:text-xl">
-              Napa House offers standard and RF microneedling. At a consultation, you can ask what each option would cost for the area you want to treat and how much recovery time to plan for.
+              Start with a 15-minute consultation at Rella Napa House. Compare standard and RF microneedling. Ask about the cost for your treatment area and how much recovery time to plan for.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
               <BookTrigger intent={BOOKING_INTENT} data-cta="service-booking" className={`${CTA_CLASS} whitespace-nowrap`}>
@@ -179,7 +179,7 @@ export default function NapaMicroneedlingPage() {
               </Button>
             </div>
             <p className="mt-5 text-xs leading-6 text-ink/70">
-              Opens Rella Napa&apos;s live booking menu at the microneedling consult. You choose the service, professional and appointment.
+              The 15-minute Initial Microneedling Consult is already selected. Review the details, then choose your provider and time.
             </p>
           </div>
 
@@ -379,7 +379,7 @@ export default function NapaMicroneedlingPage() {
             Start at Napa House.
           </h2>
           <p className="mb-8 text-lg font-light leading-relaxed text-white">
-            Open the live Napa booking menu to review current microneedling services and availability, or call the team with a question first.
+            A treatment takes longer than the 15-minute consult. If you have a treatment plan, call Napa House to check which visit to book.
           </p>
           <div className="flex flex-col justify-center gap-3 sm:flex-row">
             <BookTrigger intent={BOOKING_INTENT} data-cta="service-booking" className={`${CTA_CLASS} !border-white !bg-white !text-rose-text`}>

@@ -7,6 +7,11 @@ import { LASER_CONSULT, LASER_CHANGES } from "@/lib/lasers-category";
 import { NAPA_LASER_HREF } from "@/lib/laser-pages";
 import { locations } from "@/lib/data";
 
+const napaTreatmentLabels: Partial<Record<string, string>> = {
+  "chemical-peels": "Peels at Napa House",
+  microneedling: "Microneedling in Napa",
+};
+
 const localTreatmentPages: Record<string, Partial<Record<BookingLocation, string>>> = {
   "chemical-peels": { vacaville: "/vacaville/chemical-peels", napa: "/napa/chemical-peel" },
   facials: { vacaville: "/vacaville/facials", napa: "/napa/facials" },
@@ -99,7 +104,9 @@ export function TreatmentLocations({
                   {wordpressHref ? (
                     <a href={wordpressHref}>{locationName}</a>
                   ) : detailsHref ? (
-                    <Link href={detailsHref}>{locationName}</Link>
+                    <Link href={detailsHref}>
+                      {visual.slug === "napa" ? (napaTreatmentLabels[serviceSlug] ?? locationName) : locationName}
+                    </Link>
                   ) : locationName}
                 </h3>
                 <p className="mt-3 text-sm font-light leading-relaxed text-silver">
