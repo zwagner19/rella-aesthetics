@@ -30,7 +30,7 @@ const categories = [
 
 /** Treatment pages for care offered in Vacaville; notes written for Vacaville only. */
 const vacavilleTreatmentLinks = [
-  { label: "Botox & Dysport", href: "/vacaville/botox", note: "Wrinkle relaxers on Main Street, dosed after a face-mapping consult." },
+  { label: "Botox & Dysport", href: "/vacaville/botox", note: "Allow 30 min for a first visit, 20 for a return visit or 65 if adding filler." },
   { label: "Dermal filler", href: "/vacaville/filler", note: "Filler for cheeks, chin and jawline, planned around facial balance." },
   { label: "Lip filler", href: "/services/lip-filler", note: "How a lip consult works, starting small and what swelling looks like." },
   { label: "HydraFacial", href: "/vacaville/hydrafacial", note: "Compare Signature, Deluxe and Platinum before you book." },
