@@ -12,7 +12,7 @@ import { resolveBookingHref } from "@/lib/booking-routes";
 import { locations } from "@/lib/data";
 import {
   LOW_T_CLINICS,
-  LOW_T_DEPOSIT,
+  HORMONE_CONSULT_DEPOSIT,
   LOW_T_PRESCRIBER,
   LOW_T_VISIT_PROVIDER,
 } from "@/lib/low-testosterone-facts";
@@ -93,7 +93,7 @@ const SYMPTOMS = [
 const STEPS = [
   {
     title: "Book your consultation",
-    body: `Choose Napa or Vacaville. ${LOW_T_DEPOSIT.amount} reserves your spot, and it goes toward treatment if you move forward.`,
+    body: `Choose Napa or Vacaville. ${HORMONE_CONSULT_DEPOSIT.amount} reserves your spot, and it goes toward treatment if you move forward.`,
   },
   {
     title: "Get your labs drawn",
@@ -117,15 +117,15 @@ const FAQS = [
   },
   {
     question: "Will I definitely get a prescription?",
-    answer: `No. Testosterone therapy is prescribed only if your labs and evaluation support it. If it isn't the right fit, you'll hear that clearly, and your ${LOW_T_DEPOSIT.amount} deposit is refundable.`,
+    answer: `No. Testosterone therapy is prescribed only if your labs and evaluation support it. If it isn't the right fit, you'll hear that clearly, and your ${HORMONE_CONSULT_DEPOSIT.amount} deposit is refundable.`,
   },
   {
     question: "Who will I see?",
     answer: `Your face-to-face visit is with ${wardaName}, under the direction of ${LOW_T_PRESCRIBER}. If treatment is right for you, the prescription comes from Dr. Wagner.`,
   },
   {
-    question: `How does the ${LOW_T_DEPOSIT.amount} deposit work?`,
-    answer: LOW_T_DEPOSIT.summary,
+    question: `How does the ${HORMONE_CONSULT_DEPOSIT.amount} deposit work?`,
+    answer: HORMONE_CONSULT_DEPOSIT.summary,
   },
   {
     question: "Are there risks with testosterone therapy?",
@@ -344,16 +344,16 @@ export default function LowTestosteronePage() {
           <div className="border-l-4 border-rose bg-rose-blush p-7 md:p-10">
             <p className="mb-4 text-sm font-medium italic text-ink">Reserving your consultation</p>
             <h2 id="low-t-deposit" className={`${headingClass} mb-5 text-rose-text`}>
-              The {LOW_T_DEPOSIT.amount} deposit
+              The {HORMONE_CONSULT_DEPOSIT.amount} deposit
             </h2>
-            <p className="max-w-[760px] text-lg font-light leading-relaxed text-ink/80">{LOW_T_DEPOSIT.summary}</p>
+            <p className="max-w-[760px] text-lg font-light leading-relaxed text-ink/80">{HORMONE_CONSULT_DEPOSIT.summary}</p>
           </div>
         </div>
       </section>
 
       <HormoneSelfCheck
         headingId="low-t-self-check"
-        depositNote={LOW_T_DEPOSIT.summary}
+        depositNote={HORMONE_CONSULT_DEPOSIT.summary}
         ctas={clinics.map((clinic) => ({
           href: clinic.bookingHref,
           label: `Book a consultation in ${clinic.name}`,

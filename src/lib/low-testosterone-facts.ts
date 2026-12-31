@@ -23,7 +23,8 @@ export const LOW_T_VISIT_PROVIDER = "Warda Harchaoui" as const;
 /** The physician who directs care and ultimately writes any prescription. */
 export const LOW_T_PRESCRIBER = "Zachary Wagner, DO" as const;
 
-export const LOW_T_DEPOSIT = {
+/** Applies to every hormone consult, not only low T (Zachary Wagner, DO, December 31, 2026). */
+export const HORMONE_CONSULT_DEPOSIT = {
   amount: "$100",
   summary:
     "A $100 deposit reserves your consultation. It goes toward your treatment, and it's refundable if you aren't medically qualified or you decide not to go forward.",

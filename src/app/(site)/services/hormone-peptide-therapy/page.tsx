@@ -7,7 +7,7 @@ import { TrustStrip } from "@/components/blocks/TrustStrip";
 import { Button } from "@/components/ui/Button";
 import { HormoneSelfCheck } from "@/components/blocks/HormoneSelfCheck";
 import { HORMONE_LABS_LINE } from "@/lib/hormone-labs";
-import { LOW_T_DEPOSIT } from "@/lib/low-testosterone-facts";
+import { HORMONE_CONSULT_DEPOSIT } from "@/lib/low-testosterone-facts";
 import { ContactForm } from "@/app/(site)/contact/ContactForm";
 import { CONTACT_INTENTS } from "@/lib/contact-intents";
 import { withWebsiteSeo } from "@/lib/website-seo";
@@ -96,6 +96,10 @@ const FAQS = [
   {
     question: "Are the labs really free?",
     answer: LABS_TERMS,
+  },
+  {
+    question: `How does the ${HORMONE_CONSULT_DEPOSIT.amount} deposit work?`,
+    answer: HORMONE_CONSULT_DEPOSIT.summary,
   },
   {
     question: "Who will I see?",
@@ -302,7 +306,7 @@ export default function HormonePeptideTherapyPage() {
 
       <HormoneSelfCheck
         headingId="hormone-self-check"
-        depositNote={LOW_T_DEPOSIT.summary}
+        depositNote={HORMONE_CONSULT_DEPOSIT.summary}
         ctas={[{ href: `#${FORM_ID}`, label: "Request my consult", dataCta: "wellness-consult-form" }]}
       />
 
@@ -323,6 +327,7 @@ export default function HormonePeptideTherapyPage() {
               </a>
             </p>
             <p className="border-l-2 border-rose pl-5 text-sm leading-relaxed text-ink/70">{LABS_TERMS}</p>
+            <p className="mt-5 border-l-2 border-rose pl-5 text-sm leading-relaxed text-ink/70">{HORMONE_CONSULT_DEPOSIT.summary}</p>
           </div>
           <div className="rounded-[1.25rem] border border-rule bg-ivory p-6 md:p-8">
             <ContactForm

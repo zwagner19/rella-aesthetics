@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { additionalTeamMembers, teamRoleGroups } from "@/content/team";
 import { resolveBookingHref } from "@/lib/booking-routes";
 import { HORMONE_LABS_LINE } from "@/lib/hormone-labs";
-import { LOW_T_DEPOSIT } from "@/lib/low-testosterone-facts";
+import { HORMONE_CONSULT_DEPOSIT } from "@/lib/low-testosterone-facts";
 import { SELF_CHECK_PRIVACY_LINE } from "@/components/blocks/HormoneSelfCheck";
 import catalog from "@/lib/website-seo-catalog.json";
 import sitemapConfig from "../../../../../next-sitemap.config.js";
@@ -81,10 +81,10 @@ describe("Low T page: owner facts", () => {
   });
 
   it("states the $100 deposit terms exactly and shows no other dollar amount", () => {
-    expect(LOW_T_DEPOSIT.summary).toBe(
+    expect(HORMONE_CONSULT_DEPOSIT.summary).toBe(
       "A $100 deposit reserves your consultation. It goes toward your treatment, and it's refundable if you aren't medically qualified or you decide not to go forward.",
     );
-    expect(visibleText).toContain(LOW_T_DEPOSIT.summary);
+    expect(visibleText).toContain(HORMONE_CONSULT_DEPOSIT.summary);
     expect(new Set(visibleText.match(/\$\d[\d,.]*/g))).toEqual(new Set(["$100"]));
     expect(source).not.toMatch(/\$\d/);
     // The deposit appears only in FAQ text; no structured data carries a treatment price or Offer.

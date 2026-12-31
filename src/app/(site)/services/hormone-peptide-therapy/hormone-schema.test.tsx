@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { SELF_CHECK_PRIVACY_LINE } from "@/components/blocks/HormoneSelfCheck";
 import { HORMONE_LABS_LINE } from "@/lib/hormone-labs";
+import { HORMONE_CONSULT_DEPOSIT } from "@/lib/low-testosterone-facts";
 import HormonePeptideTherapyPage from "./page";
 
 describe("hormone and peptide therapy discoverability", () => {
@@ -45,5 +46,12 @@ describe("hormone and peptide therapy discoverability", () => {
     expect(text).toContain(SELF_CHECK_PRIVACY_LINE);
     expect(html.indexOf('id="hormone-self-check"')).toBeGreaterThan(0);
     expect(html.indexOf('id="hormone-self-check"')).toBeLessThan(html.indexOf('id="consult"'));
+  });
+
+  it("states the consult deposit in the FAQ and beside the consult form", () => {
+    const html = renderToStaticMarkup(<HormonePeptideTherapyPage />);
+    const visible = html.replace(/<script[^>]*>.*?<\/script>/g, " ").replace(/&#x27;/g, "'");
+    expect(visible).toContain(`How does the ${HORMONE_CONSULT_DEPOSIT.amount} deposit work?`);
+    expect(visible.slice(visible.indexOf('id="consult"'))).toContain(HORMONE_CONSULT_DEPOSIT.summary);
   });
 });
