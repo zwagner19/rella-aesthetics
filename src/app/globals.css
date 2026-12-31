@@ -125,7 +125,7 @@ li::marker {
 .rella-cta-rect--filled {
   border: 1.5px solid var(--color-rose);
   background: var(--color-rose);
-  color: var(--color-white);
+  color: var(--color-ink);
 }
 
 .rella-cta-rect--filled:hover {
@@ -140,7 +140,7 @@ li::marker {
 
 .rella-cta-rect--ghost:hover {
   border-color: var(--color-rose);
-  color: var(--color-rose);
+  color: var(--color-ink);
 }
 
 .rella-cta-rect--ghost-light {
@@ -208,5 +208,132 @@ li::marker {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Keep the homepage actions above the bottom cookie notice on short phones. */
+@media (width < 768px) and (height < 815px) {
+  body:has(#rella-aesthetics-cookie-panel) [aria-labelledby="home-hero-heading"] {
+    & > div:first-child { max-height: max(104px, 100svh - 495px - env(safe-area-inset-bottom)); }
+    & > div:last-child { padding: 14px 14px 24px; }
+    & h1 { font-size: 29px; }
+    & h1 + p { margin-top: 8px; font-size: 15px; line-height: 1.4; }
+    & p + div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+    & p + div .rella-cta-rect { padding: 7px 10px; font-size: 10.5px; }
+  }
+}
+
+@media (width < 375px) and (height < 630px) {
+  body:has(#rella-aesthetics-cookie-panel) [aria-labelledby="home-hero-heading"] {
+    & > div:last-child { padding-top: 6px; }
+    & h1 { font-size: 25px; }
+    & h1 + p { margin-top: 5px; font-size: 13px; line-height: 1.3; }
+    & p + div { margin-top: 6px; }
+    & p + div .rella-cta-rect { min-height: 44px; padding: 5px; }
+  }
+}
+
+/* Leave room for the notice to the left of the actions on tablet screens. */
+@media (768px <= width < 1240px) and (height >= 840px) {
+  body:has(#rella-aesthetics-cookie-panel) [aria-labelledby="home-hero-heading"] > div:first-child {
+    max-height: calc(100svh - 650px - env(safe-area-inset-bottom));
+  }
+}
+
+/* Use the same ink as the header Book button on light, rounded actions.
+   Some individual page CTAs override the shared button's label utility. */
+:is(main, footer) :is(a, button).rounded-full:is(.bg-rose, .bg-white, .\!bg-white) {
+  color: var(--color-ink);
+}
+
+@layer utilities {
+  /* Match page-specific important utilities on the light closing buttons. */
+  :is(main, footer) :is(a, button).rounded-full:is(.bg-white, .\!bg-white):is(.\!text-rose-text, .\!text-rose) {
+    color: var(--color-ink) !important;
+  }
+}
+
+/* Keep focused actions clear of the dock when navigating by keyboard. */
+@media (width < 1280px) {
+  html:has(#rella-aesthetics-cookie-panel) {
+    scroll-padding-bottom: calc(218px + env(safe-area-inset-bottom));
+  }
+}
+
+/* On phones the cookie notice and bottom actions share the viewport.
+   Only adjust the first section while a choice is still outstanding.
+   Clinic and homepage heroes have their own safe-area spacing above. */
+@media (width < 768px) {
+  body:has(#rella-aesthetics-cookie-panel) main {
+    /* These image heroes are 92svh tall. Reserve the remainder above the dock. */
+    & section.items-end.bg-charcoal:not([data-location-hero]):has(h1) > div:last-child {
+      padding-top: 96px;
+      padding-bottom: calc(212px - 8svh + env(safe-area-inset-bottom));
+      @media (height < 780px) {
+        & h1 + p { margin-top: 16px; }
+        & h1 ~ :is(a, div) { margin-top: 20px; }
+        & p:first-child { margin-bottom: 12px; }
+      }
+      @media (height < 645px) {
+        padding-top: 82px;
+        padding-bottom: calc(222px - 8svh + env(safe-area-inset-bottom));
+        & h1 { font-size: 32px; }
+        & h1 + p { margin-top: 8px; line-height: 1.3; font-size: 15px; }
+        & h1 ~ :is(a, div) { margin-top: 10px; }
+      }
+    }
+    & article > header:has(h1) {
+      padding-top: 24px;
+      & nav, & p:has(+ h1) { margin-bottom: 12px; }
+      & h1 ~ :is(p, div) { margin-top: 12px; }
+      @media (height < 780px) {
+        padding-top: 12px;
+        & nav, & p:has(+ h1) { margin-bottom: 6px; }
+        & h1 ~ :is(p, div) { margin-top: 8px; }
+        & h1 ~ div { font-size: 12px; }
+      }
+      @media (height < 645px) {
+        & > div { display: flex; flex-direction: column; }
+        & nav { font-size: 11px; margin-bottom: 5px; }
+        & h1 ~ .flex-wrap { order: 1; }
+      }
+    }
+    & section:is(.py-16, .py-20):has(h1):has(a.rounded-full) {
+      @media (height < 866px) {
+        padding-top: clamp(14px, 42svh - 283px, 48px);
+        & p:has(+ h1), & h1 { margin-bottom: 10px; }
+        & h1 + p { margin-bottom: 14px; line-height: 1.4; }
+        & h1 ~ .flex-col { gap: 8px; }
+        & h1 ~ div.inline-flex { margin-bottom: 12px; }
+      }
+    }
+    & :is(section:is(.py-16, .py-20):has(a.rounded-full), article > header):has(h1) {
+      @media (height < 780px), (width < 375px) {
+        & h1 { font-size: clamp(28px, 5.1svh, 39px); }
+        & h1 + p { font-size: 16px; line-height: 1.33; }
+        & h1 ~ div.inline-flex { font-size: 13px; padding: 5px 9px; }
+        & a.rounded-full { padding: 12px 14px; min-height: 46px; }
+        & h1 ~ .flex-col { gap: 7px; }
+      }
+      @media (height < 700px) {
+        &:where(section:has(.inline-flex + .flex-col), header) {
+          & h1 { font-size: 28px; margin-bottom: 6px; }
+          & h1 + p { font-size: 15px; margin-block: 6px; }
+          & h1 ~ .inline-flex { margin-bottom: 8px; }
+        }
+        & h1 ~ .inline-flex + .flex-col { display: grid; grid-template-columns: 1fr 1fr; }
+        & h1 ~ .inline-flex + .flex-col a { padding: 7px; text-align: center; white-space: normal; }
+      }
+      @media (height < 645px) {
+        padding-top: 9px;
+        & > div { padding-inline: 14px; }
+        & p:has(+ h1) { margin-bottom: 6px; font-size: 10px; }
+        & h1 { font-size: 25px; margin-bottom: 5px; }
+        & h1 + p { font-size: 14px; line-height: 1.32; margin-block: 6px 8px; }
+        & h1 ~ .flex-col { display: grid; grid-template-columns: 1fr 1fr; }
+        & a.rounded-full { padding: 7px; min-height: 44px; text-align: center; white-space: normal; font-size: 10px; }
+        & h1 ~ div.inline-flex { font-size: 11px; padding: 4px 8px; margin-bottom: 6px; }
+      }
+    }
   }
 }

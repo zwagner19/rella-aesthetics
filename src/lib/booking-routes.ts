@@ -1,3 +1,5 @@
+import type { NapaDirectTreatment } from "./napa-direct-treatment";
+
 /**
  * Canonical public booking routes owned by Rella.
  *
@@ -18,6 +20,20 @@ export interface BookingIntent {
   location?: BookingLocation;
   service?: string;
   category?: BookingCategory;
+  /** Start the in-site menu with consultation choices visible. */
+  showConsultations?: boolean;
+  napaDirectTreatment?: NapaDirectTreatment;
+}
+
+/** Broad treatment pages browse a clinic's live results, never a default tier. */
+export function bookingMenuSearch(service?: string): string {
+  switch (service) {
+    case "hydrafacial": return "HydraFacial";
+    case "facials": return "Facials";
+    case "iv-therapy":
+    case "iv-hydration": return "IV hydration";
+    default: return "";
+  }
 }
 
 export const AESTHETICS_BOOKING_ORIGIN =

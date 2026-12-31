@@ -1,3 +1,4 @@
+import { withWebsiteSeo } from "@/lib/website-seo";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -15,15 +16,15 @@ const BOOKING_HREF = resolveBookingHref({
 });
 const clinic = locations.vacaville;
 
-export const metadata: Metadata = {
+const defaultMetadata: Metadata = {
   title: "Microneedling in Vacaville | Consult & Options",
   description:
-    "Compare microneedling pathways at Rella Aesthetics in Vacaville, then book the Initial Microneedling Consult currently available online.",
+    "Explore microneedling at Rella Aesthetics in Vacaville. Browse the live menu for current services, consultations and availability.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Microneedling in Vacaville | Rella Aesthetics",
     description:
-      "Consult-first Skin Stylus and RF microneedling planning with online booking for the Vacaville initial consultation.",
+      "Consultation-led microneedling planning with current services and availability in the live Vacaville booking menu.",
     url: CANONICAL,
     type: "website",
     images: [
@@ -41,7 +42,7 @@ const paths = [
     body: "The direct starting point from this page. A licensed professional reviews your skin, history, goals, expected response, and potential side effects before recommending a modality.",
   },
   {
-    title: "Skin Stylus Microneedling",
+    title: "Microneedling without RF",
     body: "A standard microneedling pathway to discuss during the consult. Availability, device settings, treatment area, comfort measures, recovery, and number of procedures require an individual plan.",
   },
   {
@@ -73,10 +74,10 @@ const faqs = [
   {
     question: "Which microneedling options are listed at Rella Vacaville?",
     answer:
-      "Rella's current Vacaville online microneedling category lists the Initial Microneedling Consult. Skin Stylus, RF microneedling, packages, and add-ons may be discussed with the team, but their availability should not be inferred from the online menu.",
+      "The general Vacaville booking menu lists SkinPen Microneedling and RF Microneedling. The buttons on this page open the 30-minute Initial Microneedling Consult. Ask your provider which device they would use.",
   },
   {
-    question: "What is the difference between Skin Stylus and RF microneedling?",
+    question: "How does standard microneedling differ from RF microneedling?",
     answer:
       "Standard microneedling uses small needles to create controlled microchannels. RF microneedling also delivers radiofrequency energy through a needle array. They use different technology and have different risks, so the exact device and plan need to be discussed during the consult.",
   },
@@ -108,7 +109,7 @@ const serviceSchema = {
   "@id": `${CANONICAL}#service`,
   name: "Microneedling in Vacaville",
   serviceType: "Microneedling consultation and treatment",
-  description: metadata.description,
+  description: defaultMetadata.description,
   url: CANONICAL,
   image: "https://experiencerella.com/images/service-microneedling.jpg",
   provider: {
@@ -159,7 +160,7 @@ export default function VacavilleMicroneedlingPage() {
               Microneedling in Vacaville.
             </h1>
             <p className="mb-8 max-w-[650px] text-lg font-light leading-relaxed text-silver-dark md:text-xl">
-              Compare Skin Stylus and RF microneedling, then start with a candidacy and recovery conversation—not a preset package.
+              Explore standard and RF microneedling during your 30-minute consultation in Vacaville. Find out what recovery could look like.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
               <Button disableHover href={BOOKING_HREF} data-cta="service-booking" className="rounded-full">
@@ -170,7 +171,7 @@ export default function VacavilleMicroneedlingPage() {
               </Button>
             </div>
             <p className="mt-5 text-xs leading-6 text-ink/70">
-              This button opens Vacaville&apos;s live microneedling category, which currently lists the Initial Microneedling Consult.
+              The next page lists the Initial Microneedling Consult at our Vacaville clinic. Select “See details and times” to check available appointments.
             </p>
           </div>
 
@@ -197,7 +198,7 @@ export default function VacavilleMicroneedlingPage() {
 
       <TrustStrip
         ariaLabel="Rella Vacaville microneedling visit facts"
-        items={["Initial consult online", "Modality selected later", "Individual recovery plan", "Downtown Vacaville"]}
+        items={["Live microneedling menu", "Modality selected later", "Individual recovery plan", "Downtown Vacaville"]}
       />
 
       <section className="py-20 md:py-28" aria-labelledby="vacaville-microneedling-options">
@@ -210,7 +211,7 @@ export default function VacavilleMicroneedlingPage() {
               One consult. Two different technologies.
             </h2>
             <p className="text-lg font-light leading-relaxed text-ink/70">
-              Skin Stylus and RF microneedling use different technology and carry different considerations. The current online category lists the Initial Microneedling Consult so the team can compare fit and availability first.
+              Standard and RF microneedling use different technologies. Each has its own risks. Tell your provider what you want to address and how much recovery time you have. Ask which option, if either, fits your skin and your plans.
             </p>
           </div>
           <div className="grid gap-5 lg:grid-cols-3">
@@ -285,7 +286,7 @@ export default function VacavilleMicroneedlingPage() {
               Start with the Initial Microneedling Consult.
             </h2>
             <p className="max-w-[700px] text-ink/70">
-              The live category currently lists the Initial Microneedling Consult. Select it to review details before choosing a professional or appointment.
+              Set aside 30 minutes for your appointment at 542 Main St in Vacaville. You can talk through your goals and ask your provider what to expect before deciding whether to pursue treatment.
             </p>
           </div>
           <Button disableHover href={BOOKING_HREF} data-cta="service-booking" className="rounded-full">
@@ -310,7 +311,7 @@ export default function VacavilleMicroneedlingPage() {
             Choose the modality after the assessment.
           </h2>
           <p className="mb-8 text-lg font-light leading-relaxed text-white">
-            Open the live Vacaville microneedling category to review the Initial Microneedling Consult, or call the team before choosing a treatment.
+            Check available times for your consultation at our Vacaville clinic, or call our team if you have questions about what to expect at your visit.
           </p>
           <div className="flex flex-col justify-center gap-3 sm:flex-row">
             <Button disableHover href={BOOKING_HREF} data-cta="service-booking" className="rounded-full bg-white !text-rose-text">
@@ -332,4 +333,8 @@ export default function VacavilleMicroneedlingPage() {
       </section>
     </>
   );
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  return withWebsiteSeo("/vacaville/microneedling", defaultMetadata);
 }

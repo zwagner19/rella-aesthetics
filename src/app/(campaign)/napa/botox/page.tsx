@@ -48,6 +48,10 @@ export const metadata: Metadata = {
     description:
       "Natural-looking Botox® and Dysport from a physician-owned med spa on 3rd Street in downtown Napa.",
     url: CANONICAL,
+    images: [{
+      url: "/_next/image?url=%2Fimages%2Fclinic%2Frella_two_locations_with_text_4k.png&w=1200&q=75",
+      width: 1200, height: 675, alt: "Rella Aesthetics in Napa and Vacaville",
+    }],
     type: "website",
   },
   robots: { index: true, follow: true },
@@ -102,8 +106,9 @@ export default function NapaBotoxLandingPage() {
         <div className="nb-wrap">
           <p className="nb-eyebrow"><span>Rella Aesthetics &middot; Downtown Napa</span></p>
           <h1 id="nb-h1" className="nb-h1" style={{ marginTop: 18 }}>
-            Napa, let&rsquo;s keep it natural.
+            Botox &amp; Dysport in Napa, CA
           </h1>
+          <p className="nb-body" style={{ marginTop: 12 }}>Napa, let&rsquo;s keep it natural.</p>
           <p className="nb-lede" style={{ marginTop: 18 }}>
             Botox&reg; &amp; Dysport from a physician-owned med spa on 3rd Street &mdash; subtle results that
             still look like you.
@@ -147,7 +152,8 @@ export default function NapaBotoxLandingPage() {
           <h2 id="nb-h-expect" className="nb-h2" style={{ marginTop: 10 }}>Subtle, never frozen</h2>
           <p className="nb-lede" style={{ marginTop: 16, maxWidth: "62ch" }}>
             Botox&reg; and Dysport soften the lines your expressions leave behind &mdash; forehead, frown
-            lines, crow&rsquo;s feet &mdash; while keeping every expression. Your provider builds a plan around
+            lines, crow&rsquo;s feet &mdash; while keeping every expression.{" "}
+            <a href="https://experiencerella.com/team#team-location-napa" style={{ display: "inline", textDecoration: "underline" }}>Your provider</a>{" "}builds a plan around
             your features, not a trend.
           </p>
           <div className="nb-grid nb-grid--2" style={{ marginTop: 24 }}>
@@ -180,7 +186,8 @@ export default function NapaBotoxLandingPage() {
                 Botox&reg; is {PRICING.botoxPerUnit}/unit and Dysport {PRICING.dysportPerUnit}/unit. With the
                 2026 Tox Membership &mdash; {PRICING.membershipMonthly}/month, a {PRICING.membershipCommitment}{" "}
                 commitment &mdash; Botox is {PRICING.memberBotoxPerUnit}/unit and Dysport{" "}
-                {PRICING.memberDysportPerUnit}/unit. Treatment is priced by the unit at your visit, separately
+                {PRICING.memberDysportPerUnit}/unit. Treatment is{" "}
+                <a href="https://experiencerella.com/blog/botox-cost-napa" style={{ display: "inline", textDecoration: "underline" }}>priced by the unit</a>{" "}at your visit, separately
                 from the booking deposit.
               </p>
             </div>
@@ -295,6 +302,7 @@ export default function NapaBotoxLandingPage() {
               <a href={PUBLIC_LINKS.treatments}>Explore treatments</a>
               <a href={PUBLIC_LINKS.privacy}>Privacy Policy</a>
               <a href={PUBLIC_LINKS.terms}>Terms &amp; Conditions</a>
+              <a href={PUBLIC_LINKS.promotionalTerms}>Promotional Terms &amp; Conditions</a>
               <span style={{ color: "var(--nb-muted)" }}>&copy; 2026 Rella Aesthetics</span>
             </div>
           </div>

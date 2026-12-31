@@ -3,19 +3,19 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { resolveBookingHref } from "@/lib/booking-routes";
+import { resolveBookingHref, type BookingIntent } from "@/lib/booking-routes";
 import { BookTrigger } from "@/components/guided-booking/BookTrigger";
 
 interface MobileNavProps {
+  bookingIntent?: BookingIntent;
   links: readonly { href: string; label: string }[];
   isOpen: boolean;
   onClose: () => void;
 }
 
-export function MobileNav({ links, isOpen, onClose }: MobileNavProps) {
+export function MobileNav({ links, isOpen, onClose, bookingIntent = {} }: MobileNavProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
-  const bookingHref = resolveBookingHref({});
 
   useEffect(() => {
     if (!isOpen) return;
@@ -27,7 +27,10 @@ export function MobileNav({ links, isOpen, onClose }: MobileNavProps) {
 
     return () => {
       document.body.style.overflow = previousOverflow;
-      if (previousActiveElement instanceof HTMLElement) {
+      const activeOverlay = document.querySelector(
+        '[role="dialog"][aria-modal="true"]:not(#mobile-navigation):not([hidden]):not([aria-hidden="true"])',
+      );
+      if (!activeOverlay && previousActiveElement instanceof HTMLElement) {
         previousActiveElement.focus();
       }
     };
@@ -118,12 +121,14 @@ export function MobileNav({ links, isOpen, onClose }: MobileNavProps) {
         ))}
       </nav>
 
-      <BookTrigger intent={{}}
+      <BookTrigger
+        intent={bookingIntent}
+        data-booking-fallback={resolveBookingHref(bookingIntent)}
         onClick={onClose}
         className="rella-cta-rect rella-cta-rect--filled mt-7 min-h-14 shrink-0"
       >
-          Book Consultation
-        </BookTrigger>
+        Book Consultation
+      </BookTrigger>
     </div>
   );
 }

@@ -1,0 +1,225 @@
+.hero {
+  background: var(--g-ivory);
+  overflow: hidden;
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 1fr 1.03fr;
+  align-items: center;
+  margin-inline: auto;
+  max-width: 1320px;
+  min-height: min(82svh, 860px);
+  padding: clamp(65px, 8vw, 118px) 6% 112px;
+  gap: 8%;
+}
+
+.details {
+  position: relative;
+  max-width: 480px;
+  color: var(--g-ink);
+  z-index: 1;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.eyebrow {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.details h1 {
+  font-size: clamp(48px, 5.8vw, 84px);
+  line-height: 1.06;
+  margin: 25px 0;
+  font-weight: 500;
+  letter-spacing: -.055em;
+}
+
+.details h1 em {
+  display: block;
+  font-family: var(--font-poppins-italic), var(--font-poppins), sans-serif;
+  font-weight: 500;
+  color: #9c4f49;
+}
+
+.coupon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 8px;
+  margin: 22px 0 14px;
+  padding: 4px 14px;
+  background: white;
+  border: 1px dashed #9c4f49;
+}
+
+.coupon strong {
+  letter-spacing: .08em;
+  font-size: 15px;
+  user-select: all;
+  -webkit-user-select: all;
+}
+
+.coupon button {
+  cursor: pointer;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #7d3e39;
+}
+
+.deadline, .vendor { font-size: 13px; line-height: 1.55; color: #544c47; }
+.vendor { margin-top: 10px; text-align: center; }
+
+.buy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  font-weight: 600;
+  background: var(--g-ink);
+  color: white;
+  padding: 15px;
+  margin-top: 22px;
+}
+
+.buy:hover { background: #733d38; }
+.buy span { font-size: 19px; line-height: 1.3; }
+
+.art {
+  position: relative;
+  isolation: isolate;
+  transform: rotate(7deg);
+}
+
+.art::before {
+  content: "";
+  position: absolute;
+  inset: -28% -11%;
+  background: radial-gradient(ellipse, #eabfb5 2%, transparent 68%);
+  z-index: -2;
+}
+
+.art::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  transform: translate(-5%, -4%) rotate(-15deg);
+  border: 1px solid #fff;
+  background: linear-gradient(140deg, #fff, #f8dad5);
+  border-radius: 18px;
+  box-shadow: 0 28px 55px -28px #934e404a;
+}
+
+.popup {
+  position: absolute;
+  top: calc(104px + env(safe-area-inset-top));
+  right: max(20px, env(safe-area-inset-right));
+  z-index: 35;
+  width: 340px;
+  max-width: calc(100% - 32px);
+  color: #221b19;
+  background: linear-gradient(108deg, #fff5ef, #ffd7d0);
+  border: 1px solid #ffffffab;
+  box-shadow: 0 12px 32px rgb(45 31 29 / 18%);
+  border-radius: 14px;
+}
+
+.popup a { display: grid; padding: 23px; font-size: 13px; line-height: 1.5; }
+.popup .eyebrow { font-size: 10px; }
+.popup strong { font-size: 31px; letter-spacing: -.045em; font-weight: 500; margin: 6px 0; line-height: 1.2; }
+.popup em { color: #88413d; }
+.shop { margin-top: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.shop span { padding-left: 4px; }
+.close {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  right: 0;
+  top: 0;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+
+:global(body:has([aria-modal="true"])) .popup,
+:global(body:has(#rella-aesthetics-cookie-panel [role="status"])) .popup {
+  display: none;
+}
+
+@media (width >= 900px) {
+  .art { grid-column: 1; grid-row: 1; }
+}
+
+@media (width < 900px) {
+  .inner { grid-template-columns: 1fr; padding: 42px 6% 140px; gap: 72px; }
+  .details { width: 100%; justify-self: center; }
+  .art { margin-inline: auto; width: min(86%, 425px); }
+}
+
+@media (width < 768px) {
+  .inner { padding-top: 28px; }
+  .details { font-size: 15px; }
+  .eyebrow { font-size: 10px; letter-spacing: .12em; }
+  .details h1 { margin: 15px 0; font-size: clamp(34px, 9.55vw, 51px); }
+  .details h1 em { display: inline; }
+  .coupon { margin: 14px 0 12px; }
+  .coupon strong { font-size: 13px; }
+  .buy { margin-top: 16px; }
+  .popup {
+    top: calc(84px + env(safe-area-inset-top));
+    right: 12px;
+    width: min(330px, calc(100vw - 24px));
+    max-width: none;
+  }
+  .popup a { padding: 12px 16px; font-size: 12px; }
+  .popup strong { font-size: 25px; margin: 3px 0; }
+  .shop { margin-top: 5px; }
+}
+
+@media (height < 660px) and (width < 768px) {
+  .inner { padding-top: 14px; }
+  .details { font-size: 14px; line-height: 1.35; }
+  .details h1 { font-size: 30px; margin: 8px 0; }
+  .coupon { margin: 8px 0; padding-block: 0; }
+  .deadline { font-size: 12px; line-height: 1.35; }
+  .buy { margin-top: 8px; padding: 10px; }
+  .vendor { margin-top: 5px; }
+}
+
+@media (height < 755px) and (width < 768px) {
+  .popup a { padding-block: 9px; }
+  .popup .eyebrow { display: none; }
+  .popup strong { margin: 0; font-size: 22px; }
+  .popup .shop { margin-top: 2px; }
+}
+
+/* Do not cover a short clinic hero where both fixed rows are showing. */
+@media (height < 680px) {
+  :global(body:has([data-location-hero]):has(#rella-aesthetics-cookie-panel)) .popup { display: none; }
+}
+
+@media (height < 540px) {
+  .popup { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .popup { animation: reveal .25s ease-out; }
+  @keyframes reveal { from { opacity: 0; transform: translateY(-6px); } }
+}
+
+@media (orientation: landscape) and (height < 540px) and (width >= 750px) {
+  .inner { padding-left: 400px; padding-top: 18px; }
+  .details h1 { font-size: 34px; margin: 10px 0; }
+  .details h1 em { display: inline; }
+}

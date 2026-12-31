@@ -1,3 +1,4 @@
+import { treatmentPriceRows } from "./laser-pricing";
 import type { PatientResultImage } from "@/content/results";
 import { approvedPatientResultImages } from "@/content/results";
 import type { BookingLocation } from "@/lib/booking-routes";
@@ -79,7 +80,7 @@ export const treatmentEditorialBySlug: Readonly<
     approachHeadline: "We read your skin before we treat it.",
     approachLead: RELLA_APPROACH_LEAD,
     approachBody:
-      "Peel selection follows assessment — your skin, recent treatments, and expected recovery — not a one-depth-fits-all menu. Universal Peel is currently listed for Vacaville online booking; ask the team about other formulations.",
+      "Peel selection follows assessment — your skin, recent treatments, and expected recovery — not a one-depth-fits-all menu. Browse the live menu at your preferred clinic for current peel options and availability.",
     experienceHeading: "How the visit unfolds",
     experienceSteps: [
       {
@@ -104,15 +105,15 @@ export const treatmentEditorialBySlug: Readonly<
       },
     ],
     glance: [
-      { label: "Location", value: "Vacaville online booking" },
-      { label: "Listed option", value: "Universal Peel" },
+      { label: "Locations", value: "Vacaville and Napa" },
+      { label: "Options", value: "Browse the live menu" },
       { label: "Downtime", value: "Varies by product and response" },
       { label: "Plan", value: "Single treatment or series" },
     ],
     focusImage: "/images/treatments/chemical-peel.webp",
     focusImageAlt: "A Rella provider applying an in-clinic facial treatment",
     finalCtaBody:
-      "Book in Vacaville to review whether a peel is appropriate for your skin and goals.",
+      "Choose a clinic to review whether a peel is appropriate for your skin and goals.",
   },
   facials: {
     slug: "facials",
@@ -252,7 +253,7 @@ export const treatmentEditorialBySlug: Readonly<
       },
     ],
     glance: [
-      { label: "Location", value: "Vacaville" },
+      { label: "Locations", value: "Vacaville and Napa" },
       { label: "Treatment", value: "Controlled microchannels" },
       { label: "Plan", value: "Device, depth, and area specific" },
       { label: "Recovery", value: "Redness and sensitivity possible" },
@@ -264,7 +265,7 @@ export const treatmentEditorialBySlug: Readonly<
       "Approved photography that includes microneedling, shared with permission. Individual results vary.",
     resultMatch: /microneedling/i,
     finalCtaBody:
-      "Book in Vacaville to learn whether microneedling is appropriate for your skin and goals.",
+      "Choose a clinic to learn whether microneedling is appropriate for your skin and goals.",
   },
   "iv-hydration": {
     slug: "iv-hydration",
@@ -305,13 +306,12 @@ export const treatmentEditorialBySlug: Readonly<
       { label: "Treatment", value: "Clinician-guided IV" },
       { label: "Screening", value: "Required before treatment" },
       { label: "Delivery", value: "Monitored infusion" },
-      { label: "Booking", value: "Call-assisted" },
+      { label: "Booking", value: "Browse the live menu" },
     ],
     focusImage: "/images/treatments/iv-hydration.webp",
     focusImageAlt: "A Rella-branded IV hydration bag prepared in the clinic",
-    callAssisted: true,
     finalCtaBody:
-      "Call Rella, name your preferred clinic, and ask about IV hydration availability and next steps.",
+      "Choose your preferred clinic to browse IV hydration services and availability. Clinical screening is still required before treatment.",
   },
   "laser-treatments": {
     slug: "laser-treatments",
@@ -321,10 +321,10 @@ export const treatmentEditorialBySlug: Readonly<
     introHeadline: "The device is only half the decision.",
     focusEyebrow: "Modalities",
     focusHeading: "What we can plan",
-    approachHeadline: "Settings follow assessment — not the other way around.",
+    approachHeadline: "Settings follow assessment.",
     approachLead: RELLA_APPROACH_LEAD,
     approachBody:
-      "IPL, laser hair removal, spider-vein care, Erbium resurfacing, and CO2 CoolPeel are different tools with different recovery profiles. Skin type, medications, recent sun, and event timing shape the recommendation.",
+      "IPL, laser hair removal and CO2 treatments have different recovery profiles. Skin type, medications, recent sun, and event timing shape the recommendation.",
     experienceHeading: "How the experience unfolds",
     experienceSteps: [
       {
@@ -349,17 +349,14 @@ export const treatmentEditorialBySlug: Readonly<
       },
     ],
     glance: [
-      { label: "Modalities", value: "IPL · LHR · veins · Erbium · CoolPeel" },
+      { label: "Modalities", value: "IPL · Hair removal · CO2" },
       { label: "Assessment", value: "Skin type and history first" },
       { label: "Recovery", value: "Varies substantially by modality" },
       { label: "Plan", value: "Area, device, and settings specific" },
     ],
     focusImage: "/images/treatments/laser-treatment.webp",
     focusImageAlt: "A Rella provider performing a device-based skin treatment",
-    pricingRows: [
-      { label: "IPL Full Face", amount: "$420" },
-      { label: "CO2 CoolPeel Full Face", amount: "$1,440" },
-    ],
+    pricingRows: treatmentPriceRows,
     resultsHeading: "Real results from light-based care.",
     resultsBody:
       "Approved before-and-after photography for CoolPeel and related laser care, shared with permission. Individual results vary.",

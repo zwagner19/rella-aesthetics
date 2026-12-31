@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { LASER_CLINICS } from "@/lib/lasers-category";
 import { FaqSchema } from "@/components/blocks/FaqAccordion";
 import { TreatmentApproach } from "@/components/treatments/TreatmentApproach";
 import { TreatmentExperience } from "@/components/treatments/TreatmentExperience";
@@ -11,6 +13,7 @@ import { TreatmentLocations } from "@/components/treatments/TreatmentLocations";
 import { TreatmentPricing } from "@/components/treatments/TreatmentPricing";
 import { TreatmentResults } from "@/components/treatments/TreatmentResults";
 import {
+  bookingMenuSearch,
   type BookingLocation,
   resolveBookingHref,
 } from "@/lib/booking-routes";
@@ -36,16 +39,21 @@ export function EditorialTreatmentPage({
   const soleLocation =
     availableLocations.length === 1 ? availableLocations[0] : undefined;
   const callAssisted = Boolean(editorial.callAssisted);
-  const ctaKind = callAssisted ? "phone" : "service-booking";
-  const primaryHref = callAssisted
+  const laser = service.slug === "laser-treatments";
+  const ctaKind = laser ? "laser-clinics" : callAssisted ? "phone" : "service-booking";
+  const primaryHref = laser ? "#laser-clinics" : callAssisted
     ? RELLA_PHONE_HREF
     : resolveBookingHref({
         location: soleLocation,
         service: service.slug,
       });
-  const primaryLabel = callAssisted
+  const menuIntent = ctaKind === "service-booking" && bookingMenuSearch(service.slug)
+    ? { location: soleLocation, service: service.slug } : undefined;
+  const primaryLabel = laser ? "Choose your clinic" : callAssisted
     ? "Call About IV Hydration"
-    : "Book a consultation";
+    : service.slug === "iv-hydration"
+      ? "Book IV Hydration"
+      : "Book a consultation";
 
   const results = matchingTreatmentResults(editorial.resultMatch);
   const showResultsSection = Boolean(editorial.resultsHeading);
@@ -54,7 +62,7 @@ export function EditorialTreatmentPage({
   const showMembershipLink = editorial.architecture === "injectable";
 
   const bookingHrefFor = (location: BookingLocation) =>
-    resolveBookingHref({ location, service: service.slug });
+    laser ? LASER_CLINICS[location].booking : resolveBookingHref({ location, service: service.slug });
 
   const prefix = service.slug;
 
@@ -68,6 +76,7 @@ export function EditorialTreatmentPage({
         feelLine={editorial.heroFeelLine}
         image={service.image}
         imageAlt={service.imageAlt}
+        menuIntent={menuIntent}
         ctaHref={primaryHref}
         ctaLabel={primaryLabel}
         ctaKind={ctaKind}
@@ -78,6 +87,13 @@ export function EditorialTreatmentPage({
         headline={editorial.introHeadline}
         body={service.whatItIs.body}
       />
+
+      {laser && (
+        <div className="mx-auto flex max-w-[1120px] flex-wrap justify-center gap-6 px-6 pb-10 text-sm font-medium text-ink underline underline-offset-4">
+          <Link href="/services/lasers#explore-by-concern">Explore the Laser Treatment Finder</Link>
+          <Link href="/services/co2-laser">Compare CoolPeel and deeper CO2 resurfacing</Link>
+        </div>
+      )}
 
       <TreatmentGlance
         id={`${prefix}-glance-heading`}
@@ -108,13 +124,13 @@ export function EditorialTreatmentPage({
         steps={editorial.experienceSteps}
       />
 
-      {showResultsSection && editorial.resultsHeading && editorial.resultsBody ? (
+      {showResultsSection && (!laser || results.length > 0) && editorial.resultsHeading && editorial.resultsBody ? (
         <TreatmentResults
           id={`${prefix}-results-heading`}
           heading={editorial.resultsHeading}
           body={editorial.resultsBody}
           results={results}
-          assetNeededNote={`Layout reserved for verified ${service.title} before-and-after photography. ASSET NEEDED — approved patient assets are required before this gallery can publish.`}
+          assetNeededNote={laser ? "" : `Layout reserved for verified ${service.title} before-and-after photography. ASSET NEEDED — approved patient assets are required before this gallery can publish.`}
         />
       ) : null}
 
@@ -128,6 +144,7 @@ export function EditorialTreatmentPage({
 
       <TreatmentLocations
         id={`${prefix}-locations-heading`}
+        serviceSlug={service.slug}
         availableLocations={availableLocations}
         bookingHrefFor={bookingHrefFor}
         callAssisted={callAssisted}
@@ -143,6 +160,7 @@ export function EditorialTreatmentPage({
       <TreatmentFinalCta
         id={`${prefix}-final-cta-heading`}
         body={editorial.finalCtaBody}
+        menuIntent={menuIntent}
         ctaHref={primaryHref}
         ctaLabel={primaryLabel}
         ctaKind={ctaKind}
