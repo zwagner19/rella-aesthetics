@@ -34,6 +34,7 @@ const publicRoutes = [
   "/services/laser-treatments",
   "/services/lasers",
   "/services/lip-filler",
+  "/services/low-testosterone",
   "/services/microneedling",
   "/services/skin",
   "/team",
